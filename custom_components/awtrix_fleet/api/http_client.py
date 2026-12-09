@@ -202,11 +202,70 @@ class AwtrixHttpClient:
     async def post_notification(self, payload: dict[str, Any]) -> dict[str, Any]:
         return await self._request_json("POST", "/api/v1/notifications", json_body=payload)
 
+    async def delete_notification(self, name: str = "active") -> dict[str, Any]:
+        return await self._request_json("DELETE", f"/api/v1/notifications/{name}")
+
+    async def put_apps_order(
+        self,
+        *,
+        order: list[str] | None = None,
+        disabled: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """Update app rotation order and disabled list (disabled is always required by NG)."""
+        body: dict[str, Any] = {"disabled": list(disabled or [])}
+        if order is not None:
+            body["order"] = list(order)
+        return await self._request_json("PUT", "/api/v1/apps/order", json_body=body)
+
+    async def put_app_enabled(self, app_name: str, enabled: bool) -> dict[str, Any]:
+        return await self._request_json(
+            "PUT",
+            f"/api/v1/apps/{app_name}/enabled",
+            json_body={"enabled": bool(enabled)},
+        )
+
     async def put_indicator(self, indicator_id: int, payload: dict[str, Any]) -> dict[str, Any]:
         return await self._request_json("PUT", f"/api/v1/indicators/{indicator_id}", json_body=payload)
 
     async def delete_indicator(self, indicator_id: int) -> dict[str, Any]:
         return await self._request_json("DELETE", f"/api/v1/indicators/{indicator_id}")
+
+    async def upload_file(
+        self,
+        file_bytes: bytes,
+        filename: str,
+        *,
+        directory: str = "/ICONS",
+        content_type: str = "image/gif",
+        timeout: float = 30.0,
+    ) -> dict[str, Any]:
+        """Upload an asset file via POST /api/v1/files?dir=<directory>."""
+        url = f"{self.base_url}/api/v1/files?dir={directory}"
+        form = aiohttp.FormData()
+        form.add_field("file", file_bytes, filename=filename, content_type=content_type)
+        try:
+            async with self._session.post(
+                url,
+                data=form,
+                auth=self._auth(),
+                timeout=aiohttp.ClientTimeout(total=timeout),
+            ) as resp:
+                raw = await resp.read()
+                text = raw.decode("utf-8", errors="replace")
+                if resp.status == 401:
+                    raise AwtrixAuthError("Authentication required", status=401, code="unauthorized")
+                if resp.status >= 400:
+                    raise AwtrixApiError(
+                        f"File upload failed (HTTP {resp.status}): {text[:240]}",
+                        status=resp.status,
+                    )
+                return json.loads(text) if text.strip() else {"ok": True}
+        except (aiohttp.ClientError, TimeoutError) as exc:
+            raise AwtrixConnectionError(f"File upload failed for {self.base_url}: {exc}") from exc
+
+    async def delete_file(self, path: str) -> dict[str, Any]:
+        """Delete an asset file via DELETE /api/v1/files?path=<path>."""
+        return await self._request_json("DELETE", f"/api/v1/files?path={path}")
 
     async def upload_firmware(
         self,

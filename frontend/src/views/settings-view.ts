@@ -22,6 +22,7 @@ export class AwtrixSettingsView extends LitElement {
   @state() private _mqttUser = "";
   @state() private _mqttPass = "";
   @state() private _udpBroadcast = "192.168.99.255";
+  @state() private _sleepModeEntity = "input_boolean.schlafmodus";
   @state() private _dirty = false;
   @state() private _saving = false;
 
@@ -50,6 +51,7 @@ export class AwtrixSettingsView extends LitElement {
       this._mqttPort = this.options.mqtt_port;
       this._mqttUser = this.options.mqtt_user;
       this._udpBroadcast = this.options.udp_broadcast;
+      this._sleepModeEntity = this.options.sleep_mode_entity || "input_boolean.schlafmodus";
     }
   }
 
@@ -69,6 +71,7 @@ export class AwtrixSettingsView extends LitElement {
         mqtt_user: this._mqttUser,
         mqtt_pass: this._mqttPass,
         udp_broadcast: this._udpBroadcast,
+        sleep_mode_entity: this._sleepModeEntity,
       });
       this._dirty = false;
       this._mqttPass = "";
@@ -120,6 +123,27 @@ export class AwtrixSettingsView extends LitElement {
               }}
             />
             <span class="muted">${t(this.lang, "settings_retention_help")}</span>
+          </div>
+
+          <div class="field">
+            <label for="set-sleep">
+              ${this.lang === "de" ? "Schlafmodus-Schalter (Ruhezeit)" : "Sleep mode entity"}
+            </label>
+            <input
+              id="set-sleep"
+              type="text"
+              placeholder="input_boolean.schlafmodus"
+              .value=${this._sleepModeEntity}
+              @input=${(e: Event) => {
+                this._sleepModeEntity = (e.target as HTMLInputElement).value;
+                this._markDirty();
+              }}
+            />
+            <span class="muted">
+              ${this.lang === "de"
+                ? "Wenn dieser Schalter aktiv ist, greifen Ruhe-Regeln bei Inhalten und Notifications."
+                : "When this entity is on, quiet rules apply to feeds and notifications."}
+            </span>
           </div>
 
           <label class="toggle-row">

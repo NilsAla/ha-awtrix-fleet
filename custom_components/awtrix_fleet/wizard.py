@@ -569,7 +569,10 @@ class OnboardingWizard:
         target_prefix_sensor = f"sensor.{room_code.lower()}_awtrix_mqtt_prefix"
 
         # 1. Remove any entities belonging to the old MQTT device identified by ('mqtt', uid)
-        mqtt_device = dev_reg.async_get_device(identifiers={("mqtt", uid_lower)})
+        if hasattr(dev_reg, "async_get_device_by_identifier"):
+            mqtt_device = dev_reg.async_get_device_by_identifier(("mqtt", uid_lower))
+        else:
+            mqtt_device = dev_reg.async_get_device(identifiers={("mqtt", uid_lower)})
         if mqtt_device is not None:
             for entry in list(er.async_entries_for_device(ent_reg, mqtt_device.id, include_disabled_entities=True)):
                 if entry.platform == "mqtt":

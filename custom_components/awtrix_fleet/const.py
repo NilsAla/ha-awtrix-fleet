@@ -56,6 +56,12 @@ CONF_MQTT_PASS: Final = "mqtt_pass"
 CONF_LOG_RETENTION_DAYS: Final = "log_retention_days"
 CONF_EXPERT_MODE: Final = "expert_mode"
 CONF_UDP_BROADCAST: Final = "udp_broadcast"
+CONF_SLEEP_MODE_ENTITY: Final = "sleep_mode_entity"
+DEFAULT_SLEEP_MODE_ENTITY: Final = "input_boolean.schlafmodus"
+
+# LaMetric public icon catalog & migration undo window
+LAMETRIC_ICONS_API: Final = "https://developer.lametric.com/api/v2/icons"
+MIGRATION_UNDO_DAYS: Final = 14
 
 # Clock subentry keys
 CONF_UID: Final = "uid"
@@ -132,6 +138,9 @@ SIGNAL_CLOCK_UPDATED: Final = f"{DOMAIN}_clock_updated_{{uid}}"
 SIGNAL_DISCOVERY_UPDATED: Final = f"{DOMAIN}_discovery_updated"
 SIGNAL_INVENTORY_UPDATED: Final = f"{DOMAIN}_inventory_updated"
 SIGNAL_LOGS_UPDATED: Final = f"{DOMAIN}_logs_updated"
+SIGNAL_FEEDS_UPDATED: Final = f"{DOMAIN}_feeds_updated"
+SIGNAL_NOTIFICATIONS_UPDATED: Final = f"{DOMAIN}_notifications_updated"
+SIGNAL_ICONS_UPDATED: Final = f"{DOMAIN}_icons_updated"
 
 # Supported HA platforms
 PLATFORMS: Final[list[str]] = [

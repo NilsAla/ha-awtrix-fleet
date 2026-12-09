@@ -313,10 +313,261 @@
         ],
       };
 
+      const mockFeeds = {
+        items: [
+          {
+            id: "feed_ki_temp",
+            name: "KI Temperatur anzeigen",
+            app_name: "ki_temp",
+            enabled: true,
+            entity_id: "sensor.ki_thermometer_temperatur",
+            attribute: "",
+            text_pattern: "{value}°",
+            decimals: 1,
+            color_mode: "fixed",
+            text_color: "#FFFFFF",
+            color_steps: [],
+            icon: "2422",
+            show_progress: false,
+            progress_entity_id: "",
+            progress_min: 0,
+            progress_max: 100,
+            progress_color: "#22C55E",
+            duration_s: 7,
+            update_mode: "on_change",
+            min_interval_s: 30,
+            time_window: { enabled: true, start: "07:00", end: "23:00", days: [0, 1, 2, 3, 4, 5, 6] },
+            hide_in_sleep_mode: true,
+            disappear_mode: "unavailable",
+            stale_minutes: 30,
+            visibility_entity_id: "",
+            visibility_state: "",
+            targets: { mode: "clocks", uids: ["8c4f0005e9e8"], area_ids: [] },
+            preview: {
+              visible: true,
+              reason: "ok",
+              text: "21.4°",
+              color: "#FFFFFF",
+              payload: { text: "21.4°", icon: "2422", textColor: "#FFFFFF", durationMs: 7000 },
+              target_uids: ["8c4f0005e9e8"],
+              topic_suffix: "cmd/apps/pushed/ki_temp",
+            },
+          },
+        ],
+        templates: [
+          {
+            template_id: "room_temperature",
+            title_de: "Raumtemperatur",
+            title_en: "Room temperature",
+            description_de: "Temperatur mit Farbverlauf",
+            description_en: "Temperature with gradient",
+            feed: { name: "Raumtemperatur", app_name: "raum_temp", text_pattern: "{value}°" },
+          },
+        ],
+      };
+
+      const mockNotifications = {
+        items: [
+          {
+            id: "notif_door",
+            slug: "wohnungstuer-offen",
+            name: "Wohnungstür offen gelassen",
+            enabled: true,
+            trigger: {
+              type: "state",
+              entity_id: "binary_sensor.wohnungstur",
+              to_state: "on",
+              for_seconds: 300,
+              operator: "above",
+              threshold: 0,
+              automation_entity_id: "",
+            },
+            tokens: [
+              { type: "text", value: "Wohnungstür seit " },
+              { type: "chip", chip: "duration" },
+              { type: "text", value: " offen – bitte schließen" },
+            ],
+            icon: "5453",
+            color: "#F59E0B",
+            sound: "",
+            wakeup: true,
+            stack: true,
+            priority: "normal",
+            also_mobile_service: "",
+            behavior: {
+              display_mode: "once",
+              duration_s: 20,
+              repeat_mode: "interval",
+              repeat_interval_min: 10,
+              repeat_max_count: 3,
+              dismiss_mode: "on_state_change",
+              dismiss_state: "off",
+              dismiss_entity_id: "",
+              dismiss_entity_state: "off",
+            },
+            targets: { mode: "all", uids: [], area_ids: [] },
+            quiet: {
+              cooldown_s: 60,
+              sleep_behavior: "indicator_only",
+              sleep_indicator_id: 1,
+              sleep_indicator_color: "#F59E0B",
+            },
+            preview: {
+              text: "Wohnungstür seit 7 min offen – bitte schließen",
+              payload: { name: "wohnungstuer-offen", text: "Wohnungstür seit 7 min offen – bitte schließen" },
+              jinja: "Wohnungstür seit {{ relative_time(states['binary_sensor.wohnungstur'].last_changed) }} offen",
+              summary: "Zeigt die Nachricht 20 s lang, erinnert alle 10 min (höchstens 3×), solange der Auslöser noch zutrifft und verschwindet sofort, sobald der Zustand zu „off“ wechselt.",
+              target_uids: ["e8db841e8148", "8c4f0005e9e8", "e8db841e68e0"],
+            },
+            stats: { count_30d: 14, last_fired: "2026-12-09T08:17:00Z" },
+          },
+        ],
+      };
+
+      const mockHistory = {
+        total: 2,
+        items: [
+          {
+            id: 12,
+            item_type: "notification",
+            item_id: "notif_door",
+            timestamp: "2026-12-09T08:17:00Z",
+            rendered_text: "Wohnungstür seit 6 min offen – bitte schließen",
+            target_uids: ["e8db841e8148", "8c4f0005e9e8"],
+            status: "sent",
+            reason: null,
+            trigger_context: null,
+          },
+          {
+            id: 11,
+            item_type: "notification",
+            item_id: "notif_door",
+            timestamp: "2026-12-09T02:10:00Z",
+            rendered_text: "Wohnungstür seit 5 min offen",
+            target_uids: ["e8db841e8148"],
+            status: "suppressed",
+            reason: "sleep_mode_indicator_only",
+            trigger_context: null,
+          },
+        ],
+      };
+
+      const mockTimeline = {
+        date: "2026-12-09",
+        now_minute: 1331,
+        now_label: "22:11",
+        deliveries_today: 4,
+        lanes: [
+          {
+            uid: "e8db841e68e0",
+            room_code: "WZ",
+            device_name: "WZ AWTRIX Ulanzi",
+            board_type: "TC001",
+            online: true,
+            blocks: [
+              {
+                id: "ha:spotify",
+                source_kind: "ha_automation",
+                entity_id: "automation.spotify_now_playing",
+                edit_url: "/config/automation/edit/1",
+                name: "Spotify Now Playing",
+                app_name: "spotify_now_playing",
+                start_min: 1100,
+                end_min: 1320,
+                conditional: true,
+                duration_s: 10,
+              },
+            ],
+            events: [
+              {
+                id: "ev:12",
+                record_id: 12,
+                notification_id: "notif_door",
+                name: "Wohnungstür offen",
+                minute: 497,
+                time_label: "08:17",
+                rendered_text: "Wohnungstür seit 6 min offen",
+                status: "sent",
+                reason: null,
+              },
+            ],
+            rotation: [
+              { name: "Time", origin: "builtin", in_loop: true },
+              { name: "spotify_now_playing", origin: "pushed", in_loop: true },
+            ],
+          },
+          {
+            uid: "8c4f0005e9e8",
+            room_code: "KI",
+            device_name: "KI AWTRIX Ulanzi",
+            board_type: "TC001",
+            online: true,
+            blocks: [
+              {
+                id: "feed:feed_ki_temp",
+                source_kind: "fleet_feed",
+                feed_id: "feed_ki_temp",
+                entity_id: "sensor.ki_thermometer_temperatur",
+                name: "KI Temperatur anzeigen",
+                app_name: "ki_temp",
+                start_min: 420,
+                end_min: 1380,
+                conditional: false,
+                duration_s: 7,
+              },
+            ],
+            events: [],
+            rotation: [
+              { name: "Time", origin: "builtin", in_loop: true },
+              { name: "ki_temp", origin: "pushed", in_loop: true },
+            ],
+          },
+        ],
+      };
+
+      const mockIcons = {
+        total: 1,
+        items: [
+          {
+            icon_id: "2422",
+            alias: "Thermometer",
+            source: "lametric",
+            sha256: "abc123",
+            size_bytes: 182,
+            animated: false,
+            tags: ["lametric"],
+            updated_at: "2026-12-09T21:00:00Z",
+            data_url: null,
+          },
+        ],
+      };
+
+      const mockMigration = {
+        summary: { direct: 1, partial: 1, manual: 1, migrated: 0 },
+        items: mockInventory.items.map((it, i) => ({
+          ...it,
+          source_entities: ["sensor.bu_temp"],
+          classification: i === 0 ? "direct" : i === 1 ? "partial" : "manual",
+          target_kind: i === 2 ? null : "feed",
+          reason_de: i === 0 ? "Zustand → Anzeige direkt übernehmbar." : "Anzeige übernehmbar.",
+          reason_en: "Adoptable as Fleet feed.",
+          proposal: i === 2 ? null : { name: it.name, app_name: it.pushed_apps[0] || "app" },
+          migration: null,
+          can_undo: false,
+        })),
+      };
+
       const panel = document.getElementById("panel");
       panel.hass = {
         language: lang,
         user: { is_admin: true, name: "Nils" },
+        states: {
+          "sensor.ki_thermometer_temperatur": {
+            entity_id: "sensor.ki_thermometer_temperatur",
+            state: "21.4",
+            attributes: { unit_of_measurement: "°C" },
+          },
+        },
         async callWS(msg) {
           switch (msg.type) {
             case "awtrix_fleet/fleet/get":
@@ -325,6 +576,26 @@
               return mockInventory;
             case "awtrix_fleet/logs/query":
               return mockLogs;
+            case "awtrix_fleet/feeds/list":
+              return mockFeeds;
+            case "awtrix_fleet/feeds/preview":
+              return mockFeeds.items[0].preview;
+            case "awtrix_fleet/apps/order/get":
+              return { uid: msg.uid, apps: mockFleet.clocks[0].apps };
+            case "awtrix_fleet/indicators/list":
+              return { items: [] };
+            case "awtrix_fleet/notifications/list":
+              return mockNotifications;
+            case "awtrix_fleet/notifications/preview":
+              return mockNotifications.items[0].preview;
+            case "awtrix_fleet/notifications/history":
+              return mockHistory;
+            case "awtrix_fleet/timeline/get":
+              return mockTimeline;
+            case "awtrix_fleet/icons/list":
+              return mockIcons;
+            case "awtrix_fleet/migration/analyze":
+              return mockMigration;
             default:
               return { ok: true };
           }

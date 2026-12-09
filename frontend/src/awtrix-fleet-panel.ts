@@ -11,8 +11,12 @@ import type {
 } from "./types";
 import "./components/pixel-preview";
 import "./views/clock-detail-view";
+import "./views/feeds-view";
+import "./views/icons-view";
 import "./views/inventory-view";
+import "./views/notifications-view";
 import "./views/settings-view";
+import "./views/timeline-view";
 import "./views/wizard-view";
 
 @customElement("awtrix-fleet-panel")
@@ -25,6 +29,7 @@ export class AwtrixFleetPanel extends LitElement {
   @state() private _loading = true;
   @state() private _scanning = false;
   @state() private _selectedClockUid: string | null = null;
+  @state() private _editFeedId: string | null = null;
   @state() private _wizardOpen = false;
   @state() private _wizardClock: DiscoveredClock | null = null;
   @state() private _toast: { message: string; isError: boolean } | null = null;
@@ -424,18 +429,6 @@ export class AwtrixFleetPanel extends LitElement {
     `;
   }
 
-  private _renderPlaceholder(titleKey: string, descKey: string) {
-    return html`
-      <div class="card stack" style="max-width:720px;">
-        <div class="between">
-          <h1>${t(this._lang, titleKey)}</h1>
-          <span class="badge badge-accent">${t(this._lang, "phase2_badge")}</span>
-        </div>
-        <p class="muted">${t(this._lang, descKey)}</p>
-      </div>
-    `;
-  }
-
   render() {
     const navItems: Array<{ id: PanelTab; label: string }> = [
       { id: "clocks", label: t(this._lang, "nav_clocks") },
@@ -454,6 +447,13 @@ export class AwtrixFleetPanel extends LitElement {
         @request-confirm=${(e: CustomEvent<{ message: string; onConfirm: () => void }>) =>
           (this._confirm = e.detail)}
         @refresh-fleet=${() => void this._loadFleet()}
+        @navigate-tab=${(e: CustomEvent<{ tab: PanelTab }>) => {
+          this._tab = e.detail.tab;
+        }}
+        @open-feed-editor=${(e: CustomEvent<{ feedId: string }>) => {
+          this._editFeedId = e.detail.feedId;
+          this._tab = "content";
+        }}
       >
         <header>
           <div class="brand">
@@ -471,6 +471,7 @@ export class AwtrixFleetPanel extends LitElement {
                   aria-current=${this._tab === item.id ? "page" : "false"}
                   @click=${() => {
                     this._tab = item.id;
+                    this._editFeedId = null;
                     if (item.id !== "clocks") {
                       this._selectedClockUid = null;
                       this._wizardOpen = false;
@@ -490,13 +491,38 @@ export class AwtrixFleetPanel extends LitElement {
             : this._tab === "clocks"
               ? this._renderClocksTab()
               : this._tab === "content"
-                ? html`<awtrix-inventory-view .hass=${this.hass} .lang=${this._lang}></awtrix-inventory-view>`
+                ? html`
+                    <awtrix-feeds-view
+                      .hass=${this.hass}
+                      .lang=${this._lang}
+                      .clocks=${this._fleet?.clocks || []}
+                      .expertMode=${Boolean(this._fleet?.options.expert_mode)}
+                      .editFeedId=${this._editFeedId}
+                    ></awtrix-feeds-view>
+                  `
                 : this._tab === "notifications"
-                  ? this._renderPlaceholder("phase2_notif_title", "phase2_notif_desc")
+                  ? html`
+                      <awtrix-notifications-view
+                        .hass=${this.hass}
+                        .lang=${this._lang}
+                        .clocks=${this._fleet?.clocks || []}
+                        .expertMode=${Boolean(this._fleet?.options.expert_mode)}
+                      ></awtrix-notifications-view>
+                    `
                   : this._tab === "schedule"
-                    ? this._renderPlaceholder("phase2_schedule_title", "phase2_schedule_desc")
+                    ? html`
+                        <awtrix-timeline-view
+                          .hass=${this.hass}
+                          .lang=${this._lang}
+                        ></awtrix-timeline-view>
+                      `
                     : this._tab === "icons"
-                      ? this._renderPlaceholder("phase2_icons_title", "phase2_icons_desc")
+                      ? html`
+                          <awtrix-icons-view
+                            .hass=${this.hass}
+                            .lang=${this._lang}
+                          ></awtrix-icons-view>
+                        `
                       : this._fleet
                         ? html`
                             <awtrix-settings-view

@@ -70,20 +70,41 @@ def main() -> int:
                     # 1. Clocks Overview
                     page.screenshot(path=str(OUT_DIR / f"01_clocks_{theme}_{vp_name}.png"), full_page=True)
 
-                    # 2. Clock Detail (BU clock with firmware warning, source attribution, logs)
+                    # 2. Clock Detail
                     page.locator("awtrix-fleet-panel").get_by_role("button", name="Details öffnen →").first.click()
-                    page.wait_for_timeout(300)
+                    page.wait_for_timeout(250)
                     page.screenshot(path=str(OUT_DIR / f"02_detail_{theme}_{vp_name}.png"), full_page=True)
 
-                    # 3. Inhalte / Bestandsaufnahme
-                    page.locator("awtrix-fleet-panel").get_by_role("button", name="Inhalte").click()
-                    page.wait_for_timeout(300)
-                    page.screenshot(path=str(OUT_DIR / f"03_inventory_{theme}_{vp_name}.png"), full_page=True)
-
-                    # 4. Einstellungen
-                    page.locator("awtrix-fleet-panel").get_by_role("button", name="Einstellungen").click()
+                    # 3. Inhalte (Feeds) + Feed Editor
+                    page.locator("awtrix-fleet-panel").get_by_role("button", name="Inhalte", exact=True).click()
                     page.wait_for_timeout(250)
-                    page.screenshot(path=str(OUT_DIR / f"04_settings_{theme}_{vp_name}.png"), full_page=True)
+                    page.screenshot(path=str(OUT_DIR / f"03_feeds_{theme}_{vp_name}.png"), full_page=True)
+
+                    page.locator("awtrix-fleet-panel").get_by_role("button", name="Bearbeiten").first.click()
+                    page.wait_for_timeout(250)
+                    page.screenshot(path=str(OUT_DIR / f"04_feed_editor_{theme}_{vp_name}.png"), full_page=True)
+
+                    # 4. Notifications + Notification Editor
+                    page.locator("awtrix-fleet-panel").get_by_role("button", name="Notifications", exact=True).click()
+                    page.wait_for_timeout(250)
+                    page.locator("awtrix-fleet-panel").get_by_role("button", name="Bearbeiten").first.click()
+                    page.wait_for_timeout(250)
+                    page.screenshot(path=str(OUT_DIR / f"05_notif_editor_{theme}_{vp_name}.png"), full_page=True)
+
+                    # 5. Zeitplan
+                    page.locator("awtrix-fleet-panel").get_by_role("button", name="Zeitplan", exact=True).click()
+                    page.wait_for_timeout(250)
+                    page.screenshot(path=str(OUT_DIR / f"06_timeline_{theme}_{vp_name}.png"), full_page=True)
+
+                    # 6. Icons
+                    page.locator("awtrix-fleet-panel").get_by_role("button", name="Icons", exact=True).click()
+                    page.wait_for_timeout(250)
+                    page.screenshot(path=str(OUT_DIR / f"07_icons_{theme}_{vp_name}.png"), full_page=True)
+
+                    # 7. Einstellungen
+                    page.locator("awtrix-fleet-panel").get_by_role("button", name="Einstellungen", exact=True).click()
+                    page.wait_for_timeout(250)
+                    page.screenshot(path=str(OUT_DIR / f"08_settings_{theme}_{vp_name}.png"), full_page=True)
 
                     context.close()
             browser.close()

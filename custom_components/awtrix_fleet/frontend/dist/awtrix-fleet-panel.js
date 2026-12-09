@@ -3,18 +3,18 @@
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const tt = globalThis, lt = tt.ShadowRoot && (tt.ShadyCSS === void 0 || tt.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, dt = Symbol(), pt = /* @__PURE__ */ new WeakMap();
-let At = class {
+const dt = globalThis, mt = dt.ShadowRoot && (dt.ShadyCSS === void 0 || dt.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, bt = Symbol(), yt = /* @__PURE__ */ new WeakMap();
+let Ft = class {
   constructor(t, i, s) {
-    if (this._$cssResult$ = !0, s !== dt) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, s !== bt) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = t, this.t = i;
   }
   get styleSheet() {
     let t = this.o;
     const i = this.t;
-    if (lt && t === void 0) {
+    if (mt && t === void 0) {
       const s = i !== void 0 && i.length === 1;
-      s && (t = pt.get(i)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), s && pt.set(i, t));
+      s && (t = yt.get(i)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), s && yt.set(i, t));
     }
     return t;
   }
@@ -22,33 +22,33 @@ let At = class {
     return this.cssText;
   }
 };
-const Pt = (e) => new At(typeof e == "string" ? e : e + "", void 0, dt), I = (e, ...t) => {
-  const i = e.length === 1 ? e[0] : t.reduce((s, a, r) => s + ((n) => {
-    if (n._$cssResult$ === !0) return n.cssText;
-    if (typeof n == "number") return n;
-    throw Error("Value passed to 'css' function must be a 'css' function result: " + n + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-  })(a) + e[r + 1], e[0]);
-  return new At(i, e, dt);
-}, Tt = (e, t) => {
-  if (lt) e.adoptedStyleSheets = t.map((i) => i instanceof CSSStyleSheet ? i : i.styleSheet);
+const Lt = (e) => new Ft(typeof e == "string" ? e : e + "", void 0, bt), D = (e, ...t) => {
+  const i = e.length === 1 ? e[0] : t.reduce((s, a, n) => s + ((o) => {
+    if (o._$cssResult$ === !0) return o.cssText;
+    if (typeof o == "number") return o;
+    throw Error("Value passed to 'css' function must be a 'css' function result: " + o + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
+  })(a) + e[n + 1], e[0]);
+  return new Ft(i, e, bt);
+}, Bt = (e, t) => {
+  if (mt) e.adoptedStyleSheets = t.map((i) => i instanceof CSSStyleSheet ? i : i.styleSheet);
   else for (const i of t) {
-    const s = document.createElement("style"), a = tt.litNonce;
+    const s = document.createElement("style"), a = dt.litNonce;
     a !== void 0 && s.setAttribute("nonce", a), s.textContent = i.cssText, e.appendChild(s);
   }
-}, _t = lt ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
+}, wt = mt ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
   let i = "";
   for (const s of t.cssRules) i += s.cssText;
-  return Pt(i);
+  return Lt(i);
 })(e) : e;
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Ut, defineProperty: Nt, getOwnPropertyDescriptor: Ot, getOwnPropertyNames: qt, getOwnPropertySymbols: Rt, getPrototypeOf: Dt } = Object, U = globalThis, ut = U.trustedTypes, It = ut ? ut.emptyScript : "", at = U.reactiveElementPolyfillSupport, B = (e, t) => e, et = { toAttribute(e, t) {
+const { is: qt, defineProperty: Ht, getOwnPropertyDescriptor: jt, getOwnPropertyNames: Vt, getOwnPropertySymbols: Zt, getPrototypeOf: Gt } = Object, q = globalThis, xt = q.trustedTypes, Jt = xt ? xt.emptyScript : "", ut = q.reactiveElementPolyfillSupport, et = (e, t) => e, ct = { toAttribute(e, t) {
   switch (t) {
     case Boolean:
-      e = e ? It : null;
+      e = e ? Jt : null;
       break;
     case Object:
     case Array:
@@ -73,44 +73,44 @@ const { is: Ut, defineProperty: Nt, getOwnPropertyDescriptor: Ot, getOwnProperty
       }
   }
   return i;
-} }, ct = (e, t) => !Ut(e, t), gt = { attribute: !0, type: String, converter: et, reflect: !1, useDefault: !1, hasChanged: ct };
-Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), U.litPropertyMetadata ?? (U.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
-let F = class extends HTMLElement {
+} }, ft = (e, t) => !qt(e, t), kt = { attribute: !0, type: String, converter: ct, reflect: !1, useDefault: !1, hasChanged: ft };
+Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), q.litPropertyMetadata ?? (q.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
+let Q = class extends HTMLElement {
   static addInitializer(t) {
     this._$Ei(), (this.l ?? (this.l = [])).push(t);
   }
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(t, i = gt) {
+  static createProperty(t, i = kt) {
     if (i.state && (i.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(t) && ((i = Object.create(i)).wrapped = !0), this.elementProperties.set(t, i), !i.noAccessor) {
       const s = Symbol(), a = this.getPropertyDescriptor(t, s, i);
-      a !== void 0 && Nt(this.prototype, t, a);
+      a !== void 0 && Ht(this.prototype, t, a);
     }
   }
   static getPropertyDescriptor(t, i, s) {
-    const { get: a, set: r } = Ot(this.prototype, t) ?? { get() {
+    const { get: a, set: n } = jt(this.prototype, t) ?? { get() {
       return this[i];
-    }, set(n) {
-      this[i] = n;
+    }, set(o) {
+      this[i] = o;
     } };
-    return { get: a, set(n) {
-      const d = a == null ? void 0 : a.call(this);
-      r == null || r.call(this, n), this.requestUpdate(t, d, s);
+    return { get: a, set(o) {
+      const h = a == null ? void 0 : a.call(this);
+      n == null || n.call(this, o), this.requestUpdate(t, h, s);
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(t) {
-    return this.elementProperties.get(t) ?? gt;
+    return this.elementProperties.get(t) ?? kt;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(B("elementProperties"))) return;
-    const t = Dt(this);
+    if (this.hasOwnProperty(et("elementProperties"))) return;
+    const t = Gt(this);
     t.finalize(), t.l !== void 0 && (this.l = [...t.l]), this.elementProperties = new Map(t.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(B("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(B("properties"))) {
-      const i = this.properties, s = [...qt(i), ...Rt(i)];
+    if (this.hasOwnProperty(et("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(et("properties"))) {
+      const i = this.properties, s = [...Vt(i), ...Zt(i)];
       for (const a of s) this.createProperty(a, i[a]);
     }
     const t = this[Symbol.metadata];
@@ -129,8 +129,8 @@ let F = class extends HTMLElement {
     const i = [];
     if (Array.isArray(t)) {
       const s = new Set(t.flat(1 / 0).reverse());
-      for (const a of s) i.unshift(_t(a));
-    } else t !== void 0 && i.push(_t(t));
+      for (const a of s) i.unshift(wt(a));
+    } else t !== void 0 && i.push(wt(t));
     return i;
   }
   static _$Eu(t, i) {
@@ -159,7 +159,7 @@ let F = class extends HTMLElement {
   }
   createRenderRoot() {
     const t = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Tt(t, this.constructor.elementStyles), t;
+    return Bt(t, this.constructor.elementStyles), t;
   }
   connectedCallback() {
     var t;
@@ -181,34 +181,34 @@ let F = class extends HTMLElement {
     this._$AK(t, s);
   }
   _$ET(t, i) {
-    var r;
+    var n;
     const s = this.constructor.elementProperties.get(t), a = this.constructor._$Eu(t, s);
     if (a !== void 0 && s.reflect === !0) {
-      const n = (((r = s.converter) == null ? void 0 : r.toAttribute) !== void 0 ? s.converter : et).toAttribute(i, s.type);
-      this._$Em = t, n == null ? this.removeAttribute(a) : this.setAttribute(a, n), this._$Em = null;
+      const o = (((n = s.converter) == null ? void 0 : n.toAttribute) !== void 0 ? s.converter : ct).toAttribute(i, s.type);
+      this._$Em = t, o == null ? this.removeAttribute(a) : this.setAttribute(a, o), this._$Em = null;
     }
   }
   _$AK(t, i) {
-    var r, n;
+    var n, o;
     const s = this.constructor, a = s._$Eh.get(t);
     if (a !== void 0 && this._$Em !== a) {
-      const d = s.getPropertyOptions(a), c = typeof d.converter == "function" ? { fromAttribute: d.converter } : ((r = d.converter) == null ? void 0 : r.fromAttribute) !== void 0 ? d.converter : et;
+      const h = s.getPropertyOptions(a), _ = typeof h.converter == "function" ? { fromAttribute: h.converter } : ((n = h.converter) == null ? void 0 : n.fromAttribute) !== void 0 ? h.converter : ct;
       this._$Em = a;
-      const f = c.fromAttribute(i, d.type);
-      this[a] = f ?? ((n = this._$Ej) == null ? void 0 : n.get(a)) ?? f, this._$Em = null;
+      const m = _.fromAttribute(i, h.type);
+      this[a] = m ?? ((o = this._$Ej) == null ? void 0 : o.get(a)) ?? m, this._$Em = null;
     }
   }
-  requestUpdate(t, i, s, a = !1, r) {
-    var n;
+  requestUpdate(t, i, s, a = !1, n) {
+    var o;
     if (t !== void 0) {
-      const d = this.constructor;
-      if (a === !1 && (r = this[t]), s ?? (s = d.getPropertyOptions(t)), !((s.hasChanged ?? ct)(r, i) || s.useDefault && s.reflect && r === ((n = this._$Ej) == null ? void 0 : n.get(t)) && !this.hasAttribute(d._$Eu(t, s)))) return;
+      const h = this.constructor;
+      if (a === !1 && (n = this[t]), s ?? (s = h.getPropertyOptions(t)), !((s.hasChanged ?? ft)(n, i) || s.useDefault && s.reflect && n === ((o = this._$Ej) == null ? void 0 : o.get(t)) && !this.hasAttribute(h._$Eu(t, s)))) return;
       this.C(t, i, s);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
   }
-  C(t, i, { useDefault: s, reflect: a, wrapped: r }, n) {
-    s && !(this._$Ej ?? (this._$Ej = /* @__PURE__ */ new Map())).has(t) && (this._$Ej.set(t, n ?? i ?? this[t]), r !== !0 || n !== void 0) || (this._$AL.has(t) || (this.hasUpdated || s || (i = void 0), this._$AL.set(t, i)), a === !0 && this._$Em !== t && (this._$Eq ?? (this._$Eq = /* @__PURE__ */ new Set())).add(t));
+  C(t, i, { useDefault: s, reflect: a, wrapped: n }, o) {
+    s && !(this._$Ej ?? (this._$Ej = /* @__PURE__ */ new Map())).has(t) && (this._$Ej.set(t, o ?? i ?? this[t]), n !== !0 || o !== void 0) || (this._$AL.has(t) || (this.hasUpdated || s || (i = void 0), this._$AL.set(t, i)), a === !0 && this._$Em !== t && (this._$Eq ?? (this._$Eq = /* @__PURE__ */ new Set())).add(t));
   }
   async _$EP() {
     this.isUpdatePending = !0;
@@ -228,21 +228,21 @@ let F = class extends HTMLElement {
     if (!this.isUpdatePending) return;
     if (!this.hasUpdated) {
       if (this.renderRoot ?? (this.renderRoot = this.createRenderRoot()), this._$Ep) {
-        for (const [r, n] of this._$Ep) this[r] = n;
+        for (const [n, o] of this._$Ep) this[n] = o;
         this._$Ep = void 0;
       }
       const a = this.constructor.elementProperties;
-      if (a.size > 0) for (const [r, n] of a) {
-        const { wrapped: d } = n, c = this[r];
-        d !== !0 || this._$AL.has(r) || c === void 0 || this.C(r, void 0, n, c);
+      if (a.size > 0) for (const [n, o] of a) {
+        const { wrapped: h } = o, _ = this[n];
+        h !== !0 || this._$AL.has(n) || _ === void 0 || this.C(n, void 0, o, _);
       }
     }
     let t = !1;
     const i = this._$AL;
     try {
       t = this.shouldUpdate(i), t ? (this.willUpdate(i), (s = this._$EO) == null || s.forEach((a) => {
-        var r;
-        return (r = a.hostUpdate) == null ? void 0 : r.call(a);
+        var n;
+        return (n = a.hostUpdate) == null ? void 0 : n.call(a);
       }), this.update(i)) : this._$EM();
     } catch (a) {
       throw t = !1, this._$EM(), a;
@@ -278,76 +278,76 @@ let F = class extends HTMLElement {
   firstUpdated(t) {
   }
 };
-F.elementStyles = [], F.shadowRootOptions = { mode: "open" }, F[B("elementProperties")] = /* @__PURE__ */ new Map(), F[B("finalized")] = /* @__PURE__ */ new Map(), at == null || at({ ReactiveElement: F }), (U.reactiveElementVersions ?? (U.reactiveElementVersions = [])).push("2.1.2");
+Q.elementStyles = [], Q.shadowRootOptions = { mode: "open" }, Q[et("elementProperties")] = /* @__PURE__ */ new Map(), Q[et("finalized")] = /* @__PURE__ */ new Map(), ut == null || ut({ ReactiveElement: Q }), (q.reactiveElementVersions ?? (q.reactiveElementVersions = [])).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const V = globalThis, ft = (e) => e, it = V.trustedTypes, vt = it ? it.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, zt = "$lit$", T = `lit$${Math.random().toFixed(9).slice(2)}$`, St = "?" + T, Mt = `<${St}>`, D = document, Z = () => D.createComment(""), X = (e) => e === null || typeof e != "object" && typeof e != "function", ht = Array.isArray, Ft = (e) => ht(e) || typeof (e == null ? void 0 : e[Symbol.iterator]) == "function", rt = `[ 	
-\f\r]`, j = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, bt = /-->/g, mt = />/g, O = RegExp(`>|${rt}(?:([^\\s"'>=/]+)(${rt}*=${rt}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), yt = /'/g, $t = /"/g, Et = /^(?:script|style|textarea|title)$/i, Wt = (e) => (t, ...i) => ({ _$litType$: e, strings: t, values: i }), l = Wt(1), W = Symbol.for("lit-noChange"), m = Symbol.for("lit-nothing"), wt = /* @__PURE__ */ new WeakMap(), q = D.createTreeWalker(D, 129);
-function Ct(e, t) {
-  if (!ht(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return vt !== void 0 ? vt.createHTML(t) : t;
+const it = globalThis, At = (e) => e, pt = it.trustedTypes, St = pt ? pt.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Mt = "$lit$", B = `lit$${Math.random().toFixed(9).slice(2)}$`, Wt = "?" + B, Xt = `<${Wt}>`, G = document, st = () => G.createComment(""), at = (e) => e === null || typeof e != "object" && typeof e != "function", $t = Array.isArray, Qt = (e) => $t(e) || typeof (e == null ? void 0 : e[Symbol.iterator]) == "function", _t = `[ 	
+\f\r]`, tt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Et = /-->/g, zt = />/g, j = RegExp(`>|${_t}(?:([^\\s"'>=/]+)(${_t}*=${_t}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), It = /'/g, Ct = /"/g, Ot = /^(?:script|style|textarea|title)$/i, Kt = (e) => (t, ...i) => ({ _$litType$: e, strings: t, values: i }), r = Kt(1), K = Symbol.for("lit-noChange"), w = Symbol.for("lit-nothing"), Tt = /* @__PURE__ */ new WeakMap(), V = G.createTreeWalker(G, 129);
+function Rt(e, t) {
+  if (!$t(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return St !== void 0 ? St.createHTML(t) : t;
 }
-const Ht = (e, t) => {
+const Yt = (e, t) => {
   const i = e.length - 1, s = [];
-  let a, r = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", n = j;
-  for (let d = 0; d < i; d++) {
-    const c = e[d];
-    let f, b, p = -1, v = 0;
-    for (; v < c.length && (n.lastIndex = v, b = n.exec(c), b !== null); ) v = n.lastIndex, n === j ? b[1] === "!--" ? n = bt : b[1] !== void 0 ? n = mt : b[2] !== void 0 ? (Et.test(b[2]) && (a = RegExp("</" + b[2], "g")), n = O) : b[3] !== void 0 && (n = O) : n === O ? b[0] === ">" ? (n = a ?? j, p = -1) : b[1] === void 0 ? p = -2 : (p = n.lastIndex - b[2].length, f = b[1], n = b[3] === void 0 ? O : b[3] === '"' ? $t : yt) : n === $t || n === yt ? n = O : n === bt || n === mt ? n = j : (n = O, a = void 0);
-    const y = n === O && e[d + 1].startsWith("/>") ? " " : "";
-    r += n === j ? c + Mt : p >= 0 ? (s.push(f), c.slice(0, p) + zt + c.slice(p) + T + y) : c + T + (p === -2 ? d : y);
+  let a, n = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = tt;
+  for (let h = 0; h < i; h++) {
+    const _ = e[h];
+    let m, p, l = -1, u = 0;
+    for (; u < _.length && (o.lastIndex = u, p = o.exec(_), p !== null); ) u = o.lastIndex, o === tt ? p[1] === "!--" ? o = Et : p[1] !== void 0 ? o = zt : p[2] !== void 0 ? (Ot.test(p[2]) && (a = RegExp("</" + p[2], "g")), o = j) : p[3] !== void 0 && (o = j) : o === j ? p[0] === ">" ? (o = a ?? tt, l = -1) : p[1] === void 0 ? l = -2 : (l = o.lastIndex - p[2].length, m = p[1], o = p[3] === void 0 ? j : p[3] === '"' ? Ct : It) : o === Ct || o === It ? o = j : o === Et || o === zt ? o = tt : (o = j, a = void 0);
+    const v = o === j && e[h + 1].startsWith("/>") ? " " : "";
+    n += o === tt ? _ + Xt : l >= 0 ? (s.push(m), _.slice(0, l) + Mt + _.slice(l) + B + v) : _ + B + (l === -2 ? h : v);
   }
-  return [Ct(e, r + (e[i] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), s];
+  return [Rt(e, n + (e[i] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), s];
 };
-class G {
+class nt {
   constructor({ strings: t, _$litType$: i }, s) {
     let a;
     this.parts = [];
-    let r = 0, n = 0;
-    const d = t.length - 1, c = this.parts, [f, b] = Ht(t, i);
-    if (this.el = G.createElement(f, s), q.currentNode = this.el.content, i === 2 || i === 3) {
-      const p = this.el.content.firstChild;
-      p.replaceWith(...p.childNodes);
+    let n = 0, o = 0;
+    const h = t.length - 1, _ = this.parts, [m, p] = Yt(t, i);
+    if (this.el = nt.createElement(m, s), V.currentNode = this.el.content, i === 2 || i === 3) {
+      const l = this.el.content.firstChild;
+      l.replaceWith(...l.childNodes);
     }
-    for (; (a = q.nextNode()) !== null && c.length < d; ) {
+    for (; (a = V.nextNode()) !== null && _.length < h; ) {
       if (a.nodeType === 1) {
-        if (a.hasAttributes()) for (const p of a.getAttributeNames()) if (p.endsWith(zt)) {
-          const v = b[n++], y = a.getAttribute(p).split(T), C = /([.?@])?(.*)/.exec(v);
-          c.push({ type: 1, index: r, name: C[2], strings: y, ctor: C[1] === "." ? jt : C[1] === "?" ? Bt : C[1] === "@" ? Vt : st }), a.removeAttribute(p);
-        } else p.startsWith(T) && (c.push({ type: 6, index: r }), a.removeAttribute(p));
-        if (Et.test(a.tagName)) {
-          const p = a.textContent.split(T), v = p.length - 1;
-          if (v > 0) {
-            a.textContent = it ? it.emptyScript : "";
-            for (let y = 0; y < v; y++) a.append(p[y], Z()), q.nextNode(), c.push({ type: 2, index: ++r });
-            a.append(p[v], Z());
+        if (a.hasAttributes()) for (const l of a.getAttributeNames()) if (l.endsWith(Mt)) {
+          const u = p[o++], v = a.getAttribute(l).split(B), k = /([.?@])?(.*)/.exec(u);
+          _.push({ type: 1, index: n, name: k[2], strings: v, ctor: k[1] === "." ? ee : k[1] === "?" ? ie : k[1] === "@" ? se : ht }), a.removeAttribute(l);
+        } else l.startsWith(B) && (_.push({ type: 6, index: n }), a.removeAttribute(l));
+        if (Ot.test(a.tagName)) {
+          const l = a.textContent.split(B), u = l.length - 1;
+          if (u > 0) {
+            a.textContent = pt ? pt.emptyScript : "";
+            for (let v = 0; v < u; v++) a.append(l[v], st()), V.nextNode(), _.push({ type: 2, index: ++n });
+            a.append(l[u], st());
           }
         }
-      } else if (a.nodeType === 8) if (a.data === St) c.push({ type: 2, index: r });
+      } else if (a.nodeType === 8) if (a.data === Wt) _.push({ type: 2, index: n });
       else {
-        let p = -1;
-        for (; (p = a.data.indexOf(T, p + 1)) !== -1; ) c.push({ type: 7, index: r }), p += T.length - 1;
+        let l = -1;
+        for (; (l = a.data.indexOf(B, l + 1)) !== -1; ) _.push({ type: 7, index: n }), l += B.length - 1;
       }
-      r++;
+      n++;
     }
   }
   static createElement(t, i) {
-    const s = D.createElement("template");
+    const s = G.createElement("template");
     return s.innerHTML = t, s;
   }
 }
-function H(e, t, i = e, s) {
-  var n, d;
-  if (t === W) return t;
-  let a = s !== void 0 ? (n = i._$Co) == null ? void 0 : n[s] : i._$Cl;
-  const r = X(t) ? void 0 : t._$litDirective$;
-  return (a == null ? void 0 : a.constructor) !== r && ((d = a == null ? void 0 : a._$AO) == null || d.call(a, !1), r === void 0 ? a = void 0 : (a = new r(e), a._$AT(e, i, s)), s !== void 0 ? (i._$Co ?? (i._$Co = []))[s] = a : i._$Cl = a), a !== void 0 && (t = H(e, a._$AS(e, t.values), a, s)), t;
+function Y(e, t, i = e, s) {
+  var o, h;
+  if (t === K) return t;
+  let a = s !== void 0 ? (o = i._$Co) == null ? void 0 : o[s] : i._$Cl;
+  const n = at(t) ? void 0 : t._$litDirective$;
+  return (a == null ? void 0 : a.constructor) !== n && ((h = a == null ? void 0 : a._$AO) == null || h.call(a, !1), n === void 0 ? a = void 0 : (a = new n(e), a._$AT(e, i, s)), s !== void 0 ? (i._$Co ?? (i._$Co = []))[s] = a : i._$Cl = a), a !== void 0 && (t = Y(e, a._$AS(e, t.values), a, s)), t;
 }
-class Lt {
+class te {
   constructor(t, i) {
     this._$AV = [], this._$AN = void 0, this._$AD = t, this._$AM = i;
   }
@@ -358,30 +358,30 @@ class Lt {
     return this._$AM._$AU;
   }
   u(t) {
-    const { el: { content: i }, parts: s } = this._$AD, a = ((t == null ? void 0 : t.creationScope) ?? D).importNode(i, !0);
-    q.currentNode = a;
-    let r = q.nextNode(), n = 0, d = 0, c = s[0];
-    for (; c !== void 0; ) {
-      if (n === c.index) {
-        let f;
-        c.type === 2 ? f = new Q(r, r.nextSibling, this, t) : c.type === 1 ? f = new c.ctor(r, c.name, c.strings, this, t) : c.type === 6 && (f = new Zt(r, this, t)), this._$AV.push(f), c = s[++d];
+    const { el: { content: i }, parts: s } = this._$AD, a = ((t == null ? void 0 : t.creationScope) ?? G).importNode(i, !0);
+    V.currentNode = a;
+    let n = V.nextNode(), o = 0, h = 0, _ = s[0];
+    for (; _ !== void 0; ) {
+      if (o === _.index) {
+        let m;
+        _.type === 2 ? m = new rt(n, n.nextSibling, this, t) : _.type === 1 ? m = new _.ctor(n, _.name, _.strings, this, t) : _.type === 6 && (m = new ae(n, this, t)), this._$AV.push(m), _ = s[++h];
       }
-      n !== (c == null ? void 0 : c.index) && (r = q.nextNode(), n++);
+      o !== (_ == null ? void 0 : _.index) && (n = V.nextNode(), o++);
     }
-    return q.currentNode = D, a;
+    return V.currentNode = G, a;
   }
   p(t) {
     let i = 0;
     for (const s of this._$AV) s !== void 0 && (s.strings !== void 0 ? (s._$AI(t, s, i), i += s.strings.length - 2) : s._$AI(t[i])), i++;
   }
 }
-class Q {
+class rt {
   get _$AU() {
     var t;
     return ((t = this._$AM) == null ? void 0 : t._$AU) ?? this._$Cv;
   }
   constructor(t, i, s, a) {
-    this.type = 2, this._$AH = m, this._$AN = void 0, this._$AA = t, this._$AB = i, this._$AM = s, this.options = a, this._$Cv = (a == null ? void 0 : a.isConnected) ?? !0;
+    this.type = 2, this._$AH = w, this._$AN = void 0, this._$AA = t, this._$AB = i, this._$AM = s, this.options = a, this._$Cv = (a == null ? void 0 : a.isConnected) ?? !0;
   }
   get parentNode() {
     let t = this._$AA.parentNode;
@@ -395,7 +395,7 @@ class Q {
     return this._$AB;
   }
   _$AI(t, i = this) {
-    t = H(this, t, i), X(t) ? t === m || t == null || t === "" ? (this._$AH !== m && this._$AR(), this._$AH = m) : t !== this._$AH && t !== W && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Ft(t) ? this.k(t) : this._(t);
+    t = Y(this, t, i), at(t) ? t === w || t == null || t === "" ? (this._$AH !== w && this._$AR(), this._$AH = w) : t !== this._$AH && t !== K && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Qt(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -404,33 +404,33 @@ class Q {
     this._$AH !== t && (this._$AR(), this._$AH = this.O(t));
   }
   _(t) {
-    this._$AH !== m && X(this._$AH) ? this._$AA.nextSibling.data = t : this.T(D.createTextNode(t)), this._$AH = t;
+    this._$AH !== w && at(this._$AH) ? this._$AA.nextSibling.data = t : this.T(G.createTextNode(t)), this._$AH = t;
   }
   $(t) {
-    var r;
-    const { values: i, _$litType$: s } = t, a = typeof s == "number" ? this._$AC(t) : (s.el === void 0 && (s.el = G.createElement(Ct(s.h, s.h[0]), this.options)), s);
-    if (((r = this._$AH) == null ? void 0 : r._$AD) === a) this._$AH.p(i);
+    var n;
+    const { values: i, _$litType$: s } = t, a = typeof s == "number" ? this._$AC(t) : (s.el === void 0 && (s.el = nt.createElement(Rt(s.h, s.h[0]), this.options)), s);
+    if (((n = this._$AH) == null ? void 0 : n._$AD) === a) this._$AH.p(i);
     else {
-      const n = new Lt(a, this), d = n.u(this.options);
-      n.p(i), this.T(d), this._$AH = n;
+      const o = new te(a, this), h = o.u(this.options);
+      o.p(i), this.T(h), this._$AH = o;
     }
   }
   _$AC(t) {
-    let i = wt.get(t.strings);
-    return i === void 0 && wt.set(t.strings, i = new G(t)), i;
+    let i = Tt.get(t.strings);
+    return i === void 0 && Tt.set(t.strings, i = new nt(t)), i;
   }
   k(t) {
-    ht(this._$AH) || (this._$AH = [], this._$AR());
+    $t(this._$AH) || (this._$AH = [], this._$AR());
     const i = this._$AH;
     let s, a = 0;
-    for (const r of t) a === i.length ? i.push(s = new Q(this.O(Z()), this.O(Z()), this, this.options)) : s = i[a], s._$AI(r), a++;
+    for (const n of t) a === i.length ? i.push(s = new rt(this.O(st()), this.O(st()), this, this.options)) : s = i[a], s._$AI(n), a++;
     a < i.length && (this._$AR(s && s._$AB.nextSibling, a), i.length = a);
   }
   _$AR(t = this._$AA.nextSibling, i) {
     var s;
     for ((s = this._$AP) == null ? void 0 : s.call(this, !1, !0, i); t !== this._$AB; ) {
-      const a = ft(t).nextSibling;
-      ft(t).remove(), t = a;
+      const a = At(t).nextSibling;
+      At(t).remove(), t = a;
     }
   }
   setConnected(t) {
@@ -438,62 +438,62 @@ class Q {
     this._$AM === void 0 && (this._$Cv = t, (i = this._$AP) == null || i.call(this, t));
   }
 }
-class st {
+class ht {
   get tagName() {
     return this.element.tagName;
   }
   get _$AU() {
     return this._$AM._$AU;
   }
-  constructor(t, i, s, a, r) {
-    this.type = 1, this._$AH = m, this._$AN = void 0, this.element = t, this.name = i, this._$AM = a, this.options = r, s.length > 2 || s[0] !== "" || s[1] !== "" ? (this._$AH = Array(s.length - 1).fill(new String()), this.strings = s) : this._$AH = m;
+  constructor(t, i, s, a, n) {
+    this.type = 1, this._$AH = w, this._$AN = void 0, this.element = t, this.name = i, this._$AM = a, this.options = n, s.length > 2 || s[0] !== "" || s[1] !== "" ? (this._$AH = Array(s.length - 1).fill(new String()), this.strings = s) : this._$AH = w;
   }
   _$AI(t, i = this, s, a) {
-    const r = this.strings;
-    let n = !1;
-    if (r === void 0) t = H(this, t, i, 0), n = !X(t) || t !== this._$AH && t !== W, n && (this._$AH = t);
+    const n = this.strings;
+    let o = !1;
+    if (n === void 0) t = Y(this, t, i, 0), o = !at(t) || t !== this._$AH && t !== K, o && (this._$AH = t);
     else {
-      const d = t;
-      let c, f;
-      for (t = r[0], c = 0; c < r.length - 1; c++) f = H(this, d[s + c], i, c), f === W && (f = this._$AH[c]), n || (n = !X(f) || f !== this._$AH[c]), f === m ? t = m : t !== m && (t += (f ?? "") + r[c + 1]), this._$AH[c] = f;
+      const h = t;
+      let _, m;
+      for (t = n[0], _ = 0; _ < n.length - 1; _++) m = Y(this, h[s + _], i, _), m === K && (m = this._$AH[_]), o || (o = !at(m) || m !== this._$AH[_]), m === w ? t = w : t !== w && (t += (m ?? "") + n[_ + 1]), this._$AH[_] = m;
     }
-    n && !a && this.j(t);
+    o && !a && this.j(t);
   }
   j(t) {
-    t === m ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
+    t === w ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 }
-class jt extends st {
+class ee extends ht {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(t) {
-    this.element[this.name] = t === m ? void 0 : t;
+    this.element[this.name] = t === w ? void 0 : t;
   }
 }
-class Bt extends st {
+class ie extends ht {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(t) {
-    this.element.toggleAttribute(this.name, !!t && t !== m);
+    this.element.toggleAttribute(this.name, !!t && t !== w);
   }
 }
-class Vt extends st {
-  constructor(t, i, s, a, r) {
-    super(t, i, s, a, r), this.type = 5;
+class se extends ht {
+  constructor(t, i, s, a, n) {
+    super(t, i, s, a, n), this.type = 5;
   }
   _$AI(t, i = this) {
-    if ((t = H(this, t, i, 0) ?? m) === W) return;
-    const s = this._$AH, a = t === m && s !== m || t.capture !== s.capture || t.once !== s.once || t.passive !== s.passive, r = t !== m && (s === m || a);
-    a && this.element.removeEventListener(this.name, this, s), r && this.element.addEventListener(this.name, this, t), this._$AH = t;
+    if ((t = Y(this, t, i, 0) ?? w) === K) return;
+    const s = this._$AH, a = t === w && s !== w || t.capture !== s.capture || t.once !== s.once || t.passive !== s.passive, n = t !== w && (s === w || a);
+    a && this.element.removeEventListener(this.name, this, s), n && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
   handleEvent(t) {
     var i;
     typeof this._$AH == "function" ? this._$AH.call(((i = this.options) == null ? void 0 : i.host) ?? this.element, t) : this._$AH.handleEvent(t);
   }
 }
-class Zt {
+class ae {
   constructor(t, i, s) {
     this.element = t, this.type = 6, this._$AN = void 0, this._$AM = i, this.options = s;
   }
@@ -501,17 +501,17 @@ class Zt {
     return this._$AM._$AU;
   }
   _$AI(t) {
-    H(this, t);
+    Y(this, t);
   }
 }
-const nt = V.litHtmlPolyfillSupport;
-nt == null || nt(G, Q), (V.litHtmlVersions ?? (V.litHtmlVersions = [])).push("3.3.3");
-const Xt = (e, t, i) => {
+const gt = it.litHtmlPolyfillSupport;
+gt == null || gt(nt, rt), (it.litHtmlVersions ?? (it.litHtmlVersions = [])).push("3.3.3");
+const ne = (e, t, i) => {
   const s = (i == null ? void 0 : i.renderBefore) ?? t;
   let a = s._$litPart$;
   if (a === void 0) {
-    const r = (i == null ? void 0 : i.renderBefore) ?? null;
-    s._$litPart$ = a = new Q(t.insertBefore(Z(), r), r, void 0, i ?? {});
+    const n = (i == null ? void 0 : i.renderBefore) ?? null;
+    s._$litPart$ = a = new rt(t.insertBefore(st(), n), n, void 0, i ?? {});
   }
   return a._$AI(e), a;
 };
@@ -520,8 +520,8 @@ const Xt = (e, t, i) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const R = globalThis;
-class S extends F {
+const Z = globalThis;
+class P extends Q {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -532,7 +532,7 @@ class S extends F {
   }
   update(t) {
     const i = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = Xt(i, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = ne(i, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     var t;
@@ -543,20 +543,20 @@ class S extends F {
     super.disconnectedCallback(), (t = this._$Do) == null || t.setConnected(!1);
   }
   render() {
-    return W;
+    return K;
   }
 }
-var kt;
-S._$litElement$ = !0, S.finalized = !0, (kt = R.litElementHydrateSupport) == null || kt.call(R, { LitElement: S });
-const ot = R.litElementPolyfillSupport;
-ot == null || ot({ LitElement: S });
-(R.litElementVersions ?? (R.litElementVersions = [])).push("4.2.2");
+var Dt;
+P._$litElement$ = !0, P.finalized = !0, (Dt = Z.litElementHydrateSupport) == null || Dt.call(Z, { LitElement: P });
+const vt = Z.litElementPolyfillSupport;
+vt == null || vt({ LitElement: P });
+(Z.litElementVersions ?? (Z.litElementVersions = [])).push("4.2.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const L = (e) => (t, i) => {
+const M = (e) => (t, i) => {
   i !== void 0 ? i.addInitializer(() => {
     customElements.define(e, t);
   }) : customElements.define(e, t);
@@ -566,31 +566,31 @@ const L = (e) => (t, i) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Gt = { attribute: !0, type: String, converter: et, reflect: !1, hasChanged: ct }, Qt = (e = Gt, t, i) => {
+const re = { attribute: !0, type: String, converter: ct, reflect: !1, hasChanged: ft }, oe = (e = re, t, i) => {
   const { kind: s, metadata: a } = i;
-  let r = globalThis.litPropertyMetadata.get(a);
-  if (r === void 0 && globalThis.litPropertyMetadata.set(a, r = /* @__PURE__ */ new Map()), s === "setter" && ((e = Object.create(e)).wrapped = !0), r.set(i.name, e), s === "accessor") {
-    const { name: n } = i;
-    return { set(d) {
-      const c = t.get.call(this);
-      t.set.call(this, d), this.requestUpdate(n, c, e, !0, d);
-    }, init(d) {
-      return d !== void 0 && this.C(n, void 0, e, d), d;
+  let n = globalThis.litPropertyMetadata.get(a);
+  if (n === void 0 && globalThis.litPropertyMetadata.set(a, n = /* @__PURE__ */ new Map()), s === "setter" && ((e = Object.create(e)).wrapped = !0), n.set(i.name, e), s === "accessor") {
+    const { name: o } = i;
+    return { set(h) {
+      const _ = t.get.call(this);
+      t.set.call(this, h), this.requestUpdate(o, _, e, !0, h);
+    }, init(h) {
+      return h !== void 0 && this.C(o, void 0, e, h), h;
     } };
   }
   if (s === "setter") {
-    const { name: n } = i;
-    return function(d) {
-      const c = this[n];
-      t.call(this, d), this.requestUpdate(n, c, e, !0, d);
+    const { name: o } = i;
+    return function(h) {
+      const _ = this[o];
+      t.call(this, h), this.requestUpdate(o, _, e, !0, h);
     };
   }
   throw Error("Unsupported decorator location: " + s);
 };
-function u(e) {
-  return (t, i) => typeof i == "object" ? Qt(e, t, i) : ((s, a, r) => {
-    const n = a.hasOwnProperty(r);
-    return a.constructor.createProperty(r, s), n ? Object.getOwnPropertyDescriptor(a, r) : void 0;
+function g(e) {
+  return (t, i) => typeof i == "object" ? oe(e, t, i) : ((s, a, n) => {
+    const o = a.hasOwnProperty(n);
+    return a.constructor.createProperty(n, s), o ? Object.getOwnPropertyDescriptor(a, n) : void 0;
   })(e, t, i);
 }
 /**
@@ -598,10 +598,10 @@ function u(e) {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-function h(e) {
-  return u({ ...e, state: !0, attribute: !1 });
+function c(e) {
+  return g({ ...e, state: !0, attribute: !1 });
 }
-const xt = {
+const Pt = {
   de: {
     brand: "AWTRIX Fleet",
     nav_clocks: "Uhren",
@@ -835,13 +835,13 @@ const xt = {
     close: "Close"
   }
 };
-function Jt(e) {
+function le(e) {
   return e != null && e.toLowerCase().startsWith("en") ? "en" : "de";
 }
-function o(e, t) {
-  return xt[e][t] ?? xt.en[t] ?? t;
+function d(e, t) {
+  return Pt[e][t] ?? Pt.en[t] ?? t;
 }
-const J = I`
+const R = D`
   :host {
     display: block;
     color: var(--primary-text-color, #212121);
@@ -1130,12 +1130,12 @@ const J = I`
     }
   }
 `;
-var Kt = Object.defineProperty, Yt = Object.getOwnPropertyDescriptor, N = (e, t, i, s) => {
-  for (var a = s > 1 ? void 0 : s ? Yt(t, i) : t, r = e.length - 1, n; r >= 0; r--)
-    (n = e[r]) && (a = (s ? n(t, i, a) : n(a)) || a);
-  return s && a && Kt(t, i, a), a;
+var de = Object.defineProperty, ce = Object.getOwnPropertyDescriptor, H = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? ce(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && de(t, i, a), a;
 };
-let E = class extends S {
+let F = class extends P {
   constructor() {
     super(...arguments), this.width = 32, this.height = 8, this.text = "", this.textColor = "#FFFFFF", this.online = !0, this.pixels = null, this.label = "";
   }
@@ -1147,49 +1147,49 @@ let E = class extends S {
     if (!e) return;
     const t = Math.max(8, this.width || 32), i = Math.max(8, this.height || 8), s = t > 40 ? 8 : 11, a = 2;
     e.width = t * s, e.height = i * s;
-    const r = e.getContext("2d");
-    if (!r) return;
-    r.fillStyle = "#0b0d10", r.fillRect(0, 0, e.width, e.height);
-    for (let p = 0; p < i; p++)
-      for (let v = 0; v < t; v++)
-        r.fillStyle = "#191e26", r.fillRect(v * s + 1, p * s + 1, s - a, s - a);
+    const n = e.getContext("2d");
+    if (!n) return;
+    n.fillStyle = "#0b0d10", n.fillRect(0, 0, e.width, e.height);
+    for (let l = 0; l < i; l++)
+      for (let u = 0; u < t; u++)
+        n.fillStyle = "#191e26", n.fillRect(u * s + 1, l * s + 1, s - a, s - a);
     if (!this.online)
       return;
     if (this.pixels && this.pixels.length >= t * i) {
-      for (let p = 0; p < i; p++)
-        for (let v = 0; v < t; v++) {
-          const y = this.pixels[p * t + v] ?? 0;
-          if (y === 0) continue;
-          const C = y >> 16 & 255, K = y >> 8 & 255, Y = y & 255;
-          r.fillStyle = `rgb(${C},${K},${Y})`, r.fillRect(v * s + 1, p * s + 1, s - a, s - a);
+      for (let l = 0; l < i; l++)
+        for (let u = 0; u < t; u++) {
+          const v = this.pixels[l * t + u] ?? 0;
+          if (v === 0) continue;
+          const k = v >> 16 & 255, L = v >> 8 & 255, ot = v & 255;
+          n.fillStyle = `rgb(${k},${L},${ot})`, n.fillRect(u * s + 1, l * s + 1, s - a, s - a);
         }
       return;
     }
-    const n = document.createElement("canvas");
-    n.width = t, n.height = i;
-    const d = n.getContext("2d");
-    if (!d) return;
-    const c = this.textColor || "#00D4FF", f = (this.text || "12:34").slice(0, t > 40 ? 14 : 9);
-    d.fillStyle = "#000000", d.fillRect(0, 0, t, i), d.fillStyle = "#03A9F4", d.fillRect(1, 1, 5, 5), d.fillStyle = "#FFFFFF", d.fillRect(2, 2, 3, 3), d.fillStyle = c, d.font = `bold ${Math.max(6, i - 1)}px monospace`, d.textBaseline = "middle", d.fillText(f, 8, Math.ceil(i / 2) + 0.5);
-    const b = d.getImageData(0, 0, t, i).data;
-    for (let p = 0; p < i; p++)
-      for (let v = 0; v < t; v++) {
-        const y = (p * t + v) * 4, C = b[y], K = b[y + 1], Y = b[y + 2];
-        C + K + Y < 45 || (r.fillStyle = `rgb(${C},${K},${Y})`, r.fillRect(v * s + 1, p * s + 1, s - a, s - a));
+    const o = document.createElement("canvas");
+    o.width = t, o.height = i;
+    const h = o.getContext("2d");
+    if (!h) return;
+    const _ = this.textColor || "#00D4FF", m = (this.text || "12:34").slice(0, t > 40 ? 14 : 9);
+    h.fillStyle = "#000000", h.fillRect(0, 0, t, i), h.fillStyle = "#03A9F4", h.fillRect(1, 1, 5, 5), h.fillStyle = "#FFFFFF", h.fillRect(2, 2, 3, 3), h.fillStyle = _, h.font = `bold ${Math.max(6, i - 1)}px monospace`, h.textBaseline = "middle", h.fillText(m, 8, Math.ceil(i / 2) + 0.5);
+    const p = h.getImageData(0, 0, t, i).data;
+    for (let l = 0; l < i; l++)
+      for (let u = 0; u < t; u++) {
+        const v = (l * t + u) * 4, k = p[v], L = p[v + 1], ot = p[v + 2];
+        k + L + ot < 45 || (n.fillStyle = `rgb(${k},${L},${ot})`, n.fillRect(u * s + 1, l * s + 1, s - a, s - a));
       }
   }
   render() {
-    return l`
+    return r`
       <div class="bezel" role="img" aria-label=${this.label || `Matrix ${this.width}x${this.height}: ${this.text}`}>
         <div class="matrix-wrap">
           <canvas></canvas>
         </div>
       </div>
-      ${this.label ? l`<div class="caption"><span>${this.label}</span><span>${this.width} × ${this.height}</span></div>` : ""}
+      ${this.label ? r`<div class="caption"><span>${this.label}</span><span>${this.width} × ${this.height}</span></div>` : ""}
     `;
   }
 };
-E.styles = I`
+F.styles = D`
     :host {
       display: block;
     }
@@ -1220,36 +1220,36 @@ E.styles = I`
       color: var(--secondary-text-color, #8e95a0);
     }
   `;
-N([
-  u({ type: Number })
-], E.prototype, "width", 2);
-N([
-  u({ type: Number })
-], E.prototype, "height", 2);
-N([
-  u({ type: String })
-], E.prototype, "text", 2);
-N([
-  u({ type: String })
-], E.prototype, "textColor", 2);
-N([
-  u({ type: Boolean })
-], E.prototype, "online", 2);
-N([
-  u({ attribute: !1 })
-], E.prototype, "pixels", 2);
-N([
-  u({ type: String })
-], E.prototype, "label", 2);
-E = N([
-  L("awtrix-pixel-preview")
-], E);
-var te = Object.defineProperty, ee = Object.getOwnPropertyDescriptor, k = (e, t, i, s) => {
-  for (var a = s > 1 ? void 0 : s ? ee(t, i) : t, r = e.length - 1, n; r >= 0; r--)
-    (n = e[r]) && (a = (s ? n(t, i, a) : n(a)) || a);
-  return s && a && te(t, i, a), a;
+H([
+  g({ type: Number })
+], F.prototype, "width", 2);
+H([
+  g({ type: Number })
+], F.prototype, "height", 2);
+H([
+  g({ type: String })
+], F.prototype, "text", 2);
+H([
+  g({ type: String })
+], F.prototype, "textColor", 2);
+H([
+  g({ type: Boolean })
+], F.prototype, "online", 2);
+H([
+  g({ attribute: !1 })
+], F.prototype, "pixels", 2);
+H([
+  g({ type: String })
+], F.prototype, "label", 2);
+F = H([
+  M("awtrix-pixel-preview")
+], F);
+var pe = Object.defineProperty, he = Object.getOwnPropertyDescriptor, N = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? he(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && pe(t, i, a), a;
 };
-let $ = class extends S {
+let E = class extends P {
   constructor() {
     super(...arguments), this.lang = "de", this.expertMode = !1, this._testText = "", this._sendingTest = !1, this._updatingFw = !1, this._rotatingAuth = !1, this._logs = [], this._logsTotal = 0, this._logLevel = "", this._logSearch = "", this._logLimit = 50;
   }
@@ -1272,7 +1272,7 @@ let $ = class extends S {
       }
   }
   async _sendTest() {
-    const e = this._testText.trim() || o(this.lang, "test_placeholder");
+    const e = this._testText.trim() || d(this.lang, "test_placeholder");
     this._sendingTest = !0;
     try {
       await this.hass.callWS({
@@ -1349,56 +1349,56 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
     );
   }
   render() {
-    var a, r;
-    const e = this.clock, t = ((a = e.display_size) == null ? void 0 : a[0]) ?? 32, i = ((r = e.display_size) == null ? void 0 : r[1]) ?? 8, s = Object.values(e.command_errors || {});
-    return l`
+    var a, n;
+    const e = this.clock, t = ((a = e.display_size) == null ? void 0 : a[0]) ?? 32, i = ((n = e.display_size) == null ? void 0 : n[1]) ?? 8, s = Object.values(e.command_errors || {});
+    return r`
       <div class="stack">
         <div class="between">
           <div class="row">
             <button
               @click=${() => this.dispatchEvent(new CustomEvent("back", { bubbles: !0, composed: !0 }))}
             >
-              ← ${o(this.lang, "back_to_clocks")}
+              ← ${d(this.lang, "back_to_clocks")}
             </button>
             <h1>${e.device_name || e.hostname || e.uid}</h1>
             <span class="badge ${e.online ? "badge-ok" : "badge-err"}">
               <span class="dot"></span>
-              ${e.online ? o(this.lang, "online") : o(this.lang, "offline")}
+              ${e.online ? d(this.lang, "online") : d(this.lang, "offline")}
             </span>
           </div>
           <a class="btn" href=${e.web_ui_url} target="_blank" rel="noopener">
-            ${o(this.lang, "firmware_webui")} ↗
+            ${d(this.lang, "firmware_webui")} ↗
           </a>
         </div>
 
-        ${s.length > 0 ? l`
+        ${s.length > 0 ? r`
               <div class="banner banner-err stack">
                 <strong>Abgelehnte Befehle an dieser Uhr:</strong>
                 ${s.map(
-      (n) => l`<div><code>${String(n.cmd || "")}</code>: ${String(n.message || "")}</div>`
+      (o) => r`<div><code>${String(o.cmd || "")}</code>: ${String(o.message || "")}</div>`
     )}
               </div>
             ` : ""}
 
         <div class="detail-grid">
           <div class="card stack">
-            <h2>${o(this.lang, "active_app")}</h2>
+            <h2>${d(this.lang, "active_app")}</h2>
             <awtrix-pixel-preview
               .width=${t}
               .height=${i}
               .online=${e.online}
               .text=${this._testText || e.active_app || "Time"}
-              .label=${e.active_app ? `${o(this.lang, "active_app")}: ${e.active_app}` : e.mqtt_prefix}
+              .label=${e.active_app ? `${d(this.lang, "active_app")}: ${e.active_app}` : e.mqtt_prefix}
             ></awtrix-pixel-preview>
 
-            ${e.active_app_sources.length > 0 ? l`
+            ${e.active_app_sources.length > 0 ? r`
                   <div class="banner banner-accent between">
                     <span>
-                      ${o(this.lang, "source_label")}:
+                      ${d(this.lang, "source_label")}:
                       <strong>${e.active_app_sources[0].name}</strong>
                     </span>
                     <a class="btn" href=${e.active_app_sources[0].edit_url}>
-                      ${o(this.lang, "inventory_open_editor")}
+                      ${d(this.lang, "inventory_open_editor")}
                     </a>
                   </div>
                 ` : ""}
@@ -1407,17 +1407,17 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
               <input
                 type="text"
                 style="flex:1; min-width:180px;"
-                aria-label=${o(this.lang, "test_on_clock")}
-                placeholder=${o(this.lang, "test_placeholder")}
+                aria-label=${d(this.lang, "test_on_clock")}
+                placeholder=${d(this.lang, "test_placeholder")}
                 .value=${this._testText}
-                @input=${(n) => this._testText = n.target.value}
+                @input=${(o) => this._testText = o.target.value}
               />
               <button
                 class="btn-primary"
                 ?disabled=${this._sendingTest || !e.online}
                 @click=${this._sendTest}
               >
-                ${o(this.lang, "send_test")}
+                ${d(this.lang, "send_test")}
               </button>
             </div>
           </div>
@@ -1425,33 +1425,33 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
           <div class="stack">
             <div class="card stack">
               <div class="between">
-                <h2>${o(this.lang, "firmware_title")}</h2>
+                <h2>${d(this.lang, "firmware_title")}</h2>
                 <span class="badge ${e.update_available ? "badge-warn" : "badge-ok"}">
                   ${e.version || "?"}
                   ${e.update_available && e.latest_version ? ` → ${e.latest_version}` : ""}
                 </span>
               </div>
-              ${e.breaking_warning ? l`<div class="banner banner-warn">${e.breaking_warning}</div>` : ""}
+              ${e.breaking_warning ? r`<div class="banner banner-warn">${e.breaking_warning}</div>` : ""}
               <div class="row">
-                ${e.update_available && e.ota_supported ? l`
+                ${e.update_available && e.ota_supported ? r`
                       <button
                         class="btn-primary"
                         ?disabled=${this._updatingFw || !e.online}
                         @click=${this._confirmFirmwareUpdate}
                       >
-                        ${this._updatingFw ? o(this.lang, "firmware_installing") : o(this.lang, "firmware_install")}
+                        ${this._updatingFw ? d(this.lang, "firmware_installing") : d(this.lang, "firmware_install")}
                       </button>
-                    ` : l`<span class="muted">
-                      ${e.update_available ? "OTA-Datei nicht eindeutig – bitte im Web-UI aktualisieren." : o(this.lang, "up_to_date")}
+                    ` : r`<span class="muted">
+                      ${e.update_available ? "OTA-Datei nicht eindeutig – bitte im Web-UI aktualisieren." : d(this.lang, "up_to_date")}
                     </span>`}
               </div>
             </div>
 
             <div class="card stack">
               <div class="between">
-                <h2>${o(this.lang, "security_title")}</h2>
+                <h2>${d(this.lang, "security_title")}</h2>
                 <span class="badge ${e.auth_enabled ? "badge-ok" : "badge-warn"}">
-                  ${e.auth_enabled ? o(this.lang, "security_active") : o(this.lang, "security_inactive")}
+                  ${e.auth_enabled ? d(this.lang, "security_active") : d(this.lang, "security_inactive")}
                 </span>
               </div>
               <div class="row">
@@ -1459,7 +1459,7 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
                   ?disabled=${this._rotatingAuth || !e.online}
                   @click=${this._confirmRotateAuth}
                 >
-                  🔑 ${o(this.lang, "rotate_auth")}
+                  🔑 ${d(this.lang, "rotate_auth")}
                 </button>
               </div>
             </div>
@@ -1467,21 +1467,21 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
         </div>
 
         <div class="card stack">
-          <h2>${o(this.lang, "rotation_title")}</h2>
-          ${e.apps.length === 0 ? l`<p class="muted">Aktuelle Rotation wird geladen oder über die Uhr abgerufen.</p>` : e.apps.map(
-      (n) => {
-        var d, c;
-        return l`
+          <h2>${d(this.lang, "rotation_title")}</h2>
+          ${e.apps.length === 0 ? r`<p class="muted">Aktuelle Rotation wird geladen oder über die Uhr abgerufen.</p>` : e.apps.map(
+      (o) => {
+        var h, _;
+        return r`
                   <div class="app-row">
                     <div class="row">
-                      <strong>${n.name}</strong>
-                      ${n.type ? l`<span class="badge">${n.type}</span>` : ""}
-                      ${(d = n.sources) != null && d.length ? l`<span class="badge badge-accent">
-                            ${o(this.lang, "source_label")}: ${n.sources[0].name}
+                      <strong>${o.name}</strong>
+                      ${o.type ? r`<span class="badge">${o.type}</span>` : ""}
+                      ${(h = o.sources) != null && h.length ? r`<span class="badge badge-accent">
+                            ${d(this.lang, "source_label")}: ${o.sources[0].name}
                           </span>` : ""}
                     </div>
-                    ${(c = n.sources) != null && c.length ? l`<a class="btn" href=${n.sources[0].edit_url}>
-                          ${o(this.lang, "inventory_open_editor")}
+                    ${(_ = o.sources) != null && _.length ? r`<a class="btn" href=${o.sources[0].edit_url}>
+                          ${d(this.lang, "inventory_open_editor")}
                         </a>` : ""}
                   </div>
                 `;
@@ -1491,17 +1491,17 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
 
         <div class="card stack">
           <div class="between">
-            <h2>${o(this.lang, "logs_title")} (${this._logsTotal})</h2>
+            <h2>${d(this.lang, "logs_title")} (${this._logsTotal})</h2>
             <div class="row">
               <select
                 aria-label="Log-Level"
                 style="width:auto; min-width:140px;"
                 .value=${this._logLevel}
-                @change=${(n) => {
-      this._logLevel = n.target.value, this._loadLogs();
+                @change=${(o) => {
+      this._logLevel = o.target.value, this._loadLogs();
     }}
               >
-                <option value="">${o(this.lang, "logs_all_levels")}</option>
+                <option value="">${d(this.lang, "logs_all_levels")}</option>
                 <option value="error">Error</option>
                 <option value="warning">Warning</option>
                 <option value="info">Info</option>
@@ -1509,46 +1509,46 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
               <input
                 type="search"
                 style="width:220px;"
-                placeholder=${o(this.lang, "logs_search")}
+                placeholder=${d(this.lang, "logs_search")}
                 .value=${this._logSearch}
-                @input=${(n) => {
-      this._logSearch = n.target.value, this._loadLogs();
+                @input=${(o) => {
+      this._logSearch = o.target.value, this._loadLogs();
     }}
               />
             </div>
           </div>
 
-          ${this._logs.length === 0 ? l`<p class="muted">${o(this.lang, "logs_empty")}</p>` : l`
+          ${this._logs.length === 0 ? r`<p class="muted">${d(this.lang, "logs_empty")}</p>` : r`
                 <div class="log-list">
                   ${this._logs.map(
-      (n) => l`
-                      <div class="log-row ${n.level}">
-                        <span class="muted">${n.timestamp.slice(11, 19)}</span>
+      (o) => r`
+                      <div class="log-row ${o.level}">
+                        <span class="muted">${o.timestamp.slice(11, 19)}</span>
                         <span
-                          class="badge ${n.level === "error" ? "badge-err" : n.level === "warning" ? "badge-warn" : ""}"
+                          class="badge ${o.level === "error" ? "badge-err" : o.level === "warning" ? "badge-warn" : ""}"
                         >
-                          ${n.level.toUpperCase()}
+                          ${o.level.toUpperCase()}
                         </span>
-                        <code>${n.message}</code>
+                        <code>${o.message}</code>
                       </div>
                     `
     )}
                 </div>
-                ${this._logs.length < this._logsTotal ? l`
+                ${this._logs.length < this._logsTotal ? r`
                       <button
                         @click=${() => {
       this._logLimit += 50, this._loadLogs();
     }}
                       >
-                        ${o(this.lang, "logs_load_more")}
+                        ${d(this.lang, "logs_load_more")}
                       </button>
                     ` : ""}
               `}
         </div>
 
-        ${this.expertMode ? l`
+        ${this.expertMode ? r`
               <details open>
-                <summary>${o(this.lang, "expert_section")}</summary>
+                <summary>${d(this.lang, "expert_section")}</summary>
                 <p class="muted" style="margin-top:8px;">
                   MQTT Prefix: <code>${e.mqtt_prefix}</code> · Host: <code>${e.host}:${e.port}</code> · UID: <code>${e.uid}</code>
                 </p>
@@ -1559,9 +1559,9 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
     `;
   }
 };
-$.styles = [
-  J,
-  I`
+E.styles = [
+  R,
+  D`
       .detail-grid {
         display: grid;
         grid-template-columns: 1.1fr 0.9fr;
@@ -1615,54 +1615,1590 @@ $.styles = [
       }
     `
 ];
-k([
-  u({ attribute: !1 })
-], $.prototype, "hass", 2);
-k([
-  u({ type: String })
-], $.prototype, "lang", 2);
-k([
-  u({ attribute: !1 })
-], $.prototype, "clock", 2);
-k([
-  u({ type: Boolean })
-], $.prototype, "expertMode", 2);
-k([
-  h()
-], $.prototype, "_testText", 2);
-k([
-  h()
-], $.prototype, "_sendingTest", 2);
-k([
-  h()
-], $.prototype, "_updatingFw", 2);
-k([
-  h()
-], $.prototype, "_rotatingAuth", 2);
-k([
-  h()
-], $.prototype, "_logs", 2);
-k([
-  h()
-], $.prototype, "_logsTotal", 2);
-k([
-  h()
-], $.prototype, "_logLevel", 2);
-k([
-  h()
-], $.prototype, "_logSearch", 2);
-k([
-  h()
-], $.prototype, "_logLimit", 2);
-$ = k([
-  L("awtrix-clock-detail-view")
-], $);
-var ie = Object.defineProperty, se = Object.getOwnPropertyDescriptor, M = (e, t, i, s) => {
-  for (var a = s > 1 ? void 0 : s ? se(t, i) : t, r = e.length - 1, n; r >= 0; r--)
-    (n = e[r]) && (a = (s ? n(t, i, a) : n(a)) || a);
-  return s && a && ie(t, i, a), a;
+N([
+  g({ attribute: !1 })
+], E.prototype, "hass", 2);
+N([
+  g({ type: String })
+], E.prototype, "lang", 2);
+N([
+  g({ attribute: !1 })
+], E.prototype, "clock", 2);
+N([
+  g({ type: Boolean })
+], E.prototype, "expertMode", 2);
+N([
+  c()
+], E.prototype, "_testText", 2);
+N([
+  c()
+], E.prototype, "_sendingTest", 2);
+N([
+  c()
+], E.prototype, "_updatingFw", 2);
+N([
+  c()
+], E.prototype, "_rotatingAuth", 2);
+N([
+  c()
+], E.prototype, "_logs", 2);
+N([
+  c()
+], E.prototype, "_logsTotal", 2);
+N([
+  c()
+], E.prototype, "_logLevel", 2);
+N([
+  c()
+], E.prototype, "_logSearch", 2);
+N([
+  c()
+], E.prototype, "_logLimit", 2);
+E = N([
+  M("awtrix-clock-detail-view")
+], E);
+var ue = Object.defineProperty, _e = Object.getOwnPropertyDescriptor, y = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? _e(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && ue(t, i, a), a;
 };
-let P = class extends S {
+const Nt = ["#FFFFFF", "#38BDF8", "#22C55E", "#F59E0B", "#EF4444", "#A855F7"];
+function lt() {
+  return {
+    name: "",
+    app_name: "",
+    enabled: !0,
+    entity_id: "",
+    attribute: "",
+    text_pattern: "{value}°",
+    decimals: 1,
+    color_mode: "fixed",
+    text_color: "#FFFFFF",
+    color_steps: [
+      { value: 18, color: "#38BDF8" },
+      { value: 22, color: "#22C55E" },
+      { value: 26, color: "#EF4444" }
+    ],
+    icon: "",
+    show_progress: !1,
+    progress_entity_id: "",
+    progress_min: 0,
+    progress_max: 100,
+    progress_color: "#22C55E",
+    duration_s: 7,
+    update_mode: "on_change",
+    min_interval_s: 30,
+    time_window: { enabled: !1, start: "07:00", end: "23:00", days: [0, 1, 2, 3, 4, 5, 6] },
+    hide_in_sleep_mode: !0,
+    disappear_mode: "unavailable",
+    stale_minutes: 30,
+    visibility_entity_id: "",
+    visibility_state: "",
+    targets: { mode: "all", uids: [], area_ids: [] }
+  };
+}
+let f = class extends P {
+  constructor() {
+    super(...arguments), this.lang = "de", this.clocks = [], this.expertMode = !1, this.editFeedId = null, this._subtab = "feeds", this._feeds = [], this._templates = [], this._icons = [], this._indicators = [], this._migrations = [], this._migSummary = { direct: 0, partial: 0, manual: 0, migrated: 0 }, this._loading = !0, this._editing = null, this._preview = null, this._saving = !1, this._orderClockUid = null, this._clockApps = [], this._dragIndex = null, this._migModal = null, this._newIndicator = null, this._initialized = !1;
+  }
+  connectedCallback() {
+    super.connectedCallback(), this.hass && !this._initialized && (this._initialized = !0, this._loadAll());
+  }
+  updated(e) {
+    if (e.has("hass") && this.hass && !this._initialized && (this._initialized = !0, this._loadAll()), e.has("editFeedId") && this.editFeedId && this._feeds.length) {
+      const t = this._feeds.find((i) => i.id === this.editFeedId);
+      t && this._openEditor(t);
+    }
+  }
+  _toast(e, t = !1) {
+    this.dispatchEvent(
+      new CustomEvent("toast", { detail: { message: e, isError: t }, bubbles: !0, composed: !0 })
+    );
+  }
+  async _loadAll() {
+    if (this.hass) {
+      this._loading = !0;
+      try {
+        const [e, t, i, s] = await Promise.all([
+          this.hass.callWS({
+            type: "awtrix_fleet/feeds/list"
+          }),
+          this.hass.callWS({ type: "awtrix_fleet/indicators/list" }),
+          this.hass.callWS({ type: "awtrix_fleet/icons/list", limit: 60 }),
+          this.hass.callWS({ type: "awtrix_fleet/migration/analyze" })
+        ]);
+        if (this._feeds = e.items, this._templates = e.templates, this._indicators = t.items, this._icons = i.items, this._migrations = s.items, this._migSummary = s.summary, this.editFeedId) {
+          const a = this._feeds.find((n) => n.id === this.editFeedId);
+          a && this._openEditor(a);
+        }
+      } catch (e) {
+        this._toast(e instanceof Error ? e.message : String(e), !0);
+      } finally {
+        this._loading = !1;
+      }
+    }
+  }
+  _openEditor(e) {
+    var i;
+    const t = {
+      ...lt(),
+      ...e,
+      time_window: { ...lt().time_window, ...e.time_window || {} },
+      targets: { ...lt().targets, ...e.targets || {} }
+    };
+    this._editing = t, this._orderClockUid = ((i = this.clocks[0]) == null ? void 0 : i.uid) ?? null, this._refreshPreview(), this._orderClockUid && this._loadClockOrder(this._orderClockUid);
+  }
+  async _refreshPreview() {
+    if (!(!this._editing || !this.hass))
+      try {
+        this._preview = await this.hass.callWS({
+          type: "awtrix_fleet/feeds/preview",
+          feed: this._editing
+        });
+      } catch {
+      }
+  }
+  async _loadClockOrder(e) {
+    this._orderClockUid = e;
+    try {
+      const t = await this.hass.callWS({
+        type: "awtrix_fleet/apps/order/get",
+        uid: e
+      });
+      this._clockApps = [...t.apps];
+    } catch {
+      const t = this.clocks.find((i) => i.uid === e);
+      this._clockApps = t ? [...t.apps] : [];
+    }
+  }
+  _moveApp(e, t) {
+    if (t < 0 || t >= this._clockApps.length) return;
+    const i = [...this._clockApps], [s] = i.splice(e, 1);
+    i.splice(t, 0, s), this._clockApps = i;
+  }
+  async _saveClockOrder() {
+    if (!this._orderClockUid) return;
+    const e = this._clockApps.filter((i) => i.enabled !== !1).map((i) => i.name), t = this._clockApps.filter((i) => i.enabled === !1).map((i) => i.name);
+    try {
+      await this.hass.callWS({
+        type: "awtrix_fleet/apps/order/set",
+        uid: this._orderClockUid,
+        order: e,
+        disabled: t
+      }), this._toast(
+        this.lang === "de" ? "Ablaufplan auf der Uhr gespeichert" : "App rotation saved to clock"
+      );
+    } catch (i) {
+      this._toast(i instanceof Error ? i.message : String(i), !0);
+    }
+  }
+  _updateEditing(e) {
+    this._editing && (this._editing = { ...this._editing, ...e }, this._refreshPreview());
+  }
+  async _saveFeed() {
+    if (this._editing) {
+      this._saving = !0;
+      try {
+        await this.hass.callWS({
+          type: "awtrix_fleet/feeds/save",
+          feed: this._editing
+        }), this._toast(this.lang === "de" ? "Inhalt gespeichert" : "Content saved"), this._editing = null, await this._loadAll(), this.dispatchEvent(new CustomEvent("refresh-fleet", { bubbles: !0, composed: !0 }));
+      } catch (e) {
+        this._toast(e instanceof Error ? e.message : String(e), !0);
+      } finally {
+        this._saving = !1;
+      }
+    }
+  }
+  async _deleteFeed(e) {
+    try {
+      await this.hass.callWS({ type: "awtrix_fleet/feeds/delete", id: e }), this._toast(this.lang === "de" ? "Inhalt gelöscht" : "Content deleted"), await this._loadAll();
+    } catch (t) {
+      this._toast(t instanceof Error ? t.message : String(t), !0);
+    }
+  }
+  async _testFeed() {
+    if (this._editing)
+      try {
+        const e = await this.hass.callWS({
+          type: "awtrix_fleet/feeds/test",
+          feed: this._editing
+        });
+        this._toast(
+          this.lang === "de" ? `Test gesendet („${e.text}“) an ${e.sent_uids.length} Uhr(en)` : `Test sent (“${e.text}”) to ${e.sent_uids.length} clock(s)`
+        );
+      } catch (e) {
+        this._toast(e instanceof Error ? e.message : String(e), !0);
+      }
+  }
+  async _applyMigration(e) {
+    if (!(!e.target_kind || !e.proposal))
+      try {
+        await this.hass.callWS({
+          type: "awtrix_fleet/migration/apply",
+          automation_entity_id: e.entity_id,
+          target_kind: e.target_kind,
+          proposal: e.proposal,
+          disable_original: !0
+        }), this._migModal = null, this._toast(
+          this.lang === "de" ? "Übernommen! Alte Automation wurde deaktiviert (14 Tage rückgängig machbar)." : "Migrated! Old automation disabled (14-day undo available)."
+        ), await this._loadAll();
+      } catch (t) {
+        this._toast(t instanceof Error ? t.message : String(t), !0);
+      }
+  }
+  async _undoMigration(e) {
+    try {
+      await this.hass.callWS({ type: "awtrix_fleet/migration/undo", migration_id: e }), this._toast(
+        this.lang === "de" ? "Migration rückgängig gemacht – alte Automation wieder aktiv." : "Migration undone – original automation re-enabled."
+      ), await this._loadAll();
+    } catch (t) {
+      this._toast(t instanceof Error ? t.message : String(t), !0);
+    }
+  }
+  async _saveIndicator() {
+    if (this._newIndicator)
+      try {
+        await this.hass.callWS({
+          type: "awtrix_fleet/indicators/save",
+          indicator: this._newIndicator
+        }), this._newIndicator = null, this._toast(this.lang === "de" ? "Indikator gespeichert" : "Indicator saved"), await this._loadAll();
+      } catch (e) {
+        this._toast(e instanceof Error ? e.message : String(e), !0);
+      }
+  }
+  async _deleteIndicator(e) {
+    await this.hass.callWS({ type: "awtrix_fleet/indicators/delete", id: e }), await this._loadAll();
+  }
+  _entityDatalist() {
+    var t;
+    const e = Object.keys(((t = this.hass) == null ? void 0 : t.states) || {}).sort();
+    return r`
+      <datalist id="af-entities">
+        ${e.slice(0, 300).map((i) => r`<option value=${i}></option>`)}
+      </datalist>
+    `;
+  }
+  _renderFeedEditor() {
+    var n, o, h, _, m;
+    const e = this._editing, t = this.lang === "de", i = ((n = this._preview) == null ? void 0 : n.text) || e.name || "21.4°", s = ((o = this._preview) == null ? void 0 : o.color) || e.text_color, a = this._clockApps.filter((p) => p.enabled !== !1).reduce((p, l) => p + (l.name === e.app_name ? e.duration_s : 7), 0);
+    return r`
+      ${this._entityDatalist()}
+      <div class="stack">
+        <div class="between">
+          <div>
+            <button class="btn-ghost" @click=${() => this._editing = null}>
+              ← ${t ? "Zurück zu Inhalte" : "Back to content"}
+            </button>
+            <h1>${e.name || (t ? "Neuer Inhalt" : "New content")}</h1>
+          </div>
+          <div class="row">
+            <button @click=${() => this._editing = null}>${t ? "Abbrechen" : "Cancel"}</button>
+            <button class="btn-primary" ?disabled=${this._saving} @click=${this._saveFeed}>
+              ${t ? "Inhalt speichern" : "Save content"}
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-layout">
+          <div class="stack">
+            <div class="card stack">
+              <h3>1 · ${t ? "Was soll angezeigt werden?" : "What should be displayed?"}</h3>
+              <div class="grid-2">
+                <div class="field">
+                  <label>${t ? "Name des Inhalts" : "Content name"}</label>
+                  <input
+                    type="text"
+                    placeholder="KI Temperatur anzeigen"
+                    .value=${e.name}
+                    @input=${(p) => {
+      const l = p.target.value;
+      this._updateEditing({
+        name: l,
+        app_name: e.app_name || l.toLowerCase().replace(/[^a-z0-9_-]+/g, "_").slice(0, 24)
+      });
+    }}
+                  />
+                </div>
+                <div class="field">
+                  <label>${t ? "Entität" : "Entity"}</label>
+                  <input
+                    type="text"
+                    list="af-entities"
+                    placeholder="sensor.ki_thermometer_temperatur"
+                    .value=${e.entity_id}
+                    @input=${(p) => this._updateEditing({ entity_id: p.target.value })}
+                  />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1; min-width:160px;">
+                  <label>${"Text"}</label>
+                  <input
+                    type="text"
+                    .value=${e.text_pattern}
+                    @input=${(p) => this._updateEditing({ text_pattern: p.target.value })}
+                  />
+                </div>
+                <div class="field">
+                  <label>${t ? "Nachkommastellen" : "Decimals"}</label>
+                  <div class="row">
+                    ${[null, 0, 1, 2].map(
+      (p) => r`
+                        <button
+                          class="pill ${e.decimals === p ? "active" : ""}"
+                          @click=${() => this._updateEditing({ decimals: p })}
+                        >
+                          ${p === null ? t ? "keine" : "auto" : p}
+                        </button>
+                      `
+    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card stack">
+              <h3>2 · ${t ? "Wie soll es aussehen?" : "How should it look?"}</h3>
+              <div class="row">
+                ${Nt.map(
+      (p) => r`
+                    <button
+                      class="swatch ${e.color_mode === "fixed" && e.text_color === p ? "active" : ""}"
+                      style="background:${p}"
+                      aria-label=${p}
+                      @click=${() => this._updateEditing({ color_mode: "fixed", text_color: p })}
+                    ></button>
+                  `
+    )}
+                <button
+                  class="pill ${e.color_mode !== "fixed" ? "active" : ""}"
+                  @click=${() => this._updateEditing({
+      color_mode: e.color_mode === "gradient" ? "thresholds" : "gradient"
+    })}
+                >
+                  ${t ? "Nach Wert färben" : "Color by value"}
+                  ${e.color_mode !== "fixed" ? ` (${e.color_mode})` : ""}
+                </button>
+              </div>
+
+              <div class="field">
+                <label>${t ? "Icon-ID (oder aus deiner Library wählen)" : "Icon ID (or pick from library)"}</label>
+                <input
+                  type="text"
+                  placeholder="z. B. 2422"
+                  .value=${e.icon}
+                  @input=${(p) => this._updateEditing({ icon: p.target.value })}
+                />
+              </div>
+
+              ${this._icons.length ? r`
+                    <div class="icon-grid">
+                      ${this._icons.slice(0, 12).map(
+      (p) => r`
+                          <button
+                            class="icon-tile ${e.icon === p.icon_id ? "active" : ""}"
+                            @click=${() => this._updateEditing({ icon: p.icon_id })}
+                          >
+                            ${p.data_url ? r`<img src=${p.data_url} alt=${p.icon_id} />` : ""}
+                            <span class="muted" style="font-size:0.75rem;">
+                              ${p.alias || p.icon_id}
+                            </span>
+                          </button>
+                        `
+    )}
+                    </div>
+                  ` : ""}
+
+              <label class="row">
+                <input
+                  type="checkbox"
+                  .checked=${e.show_progress}
+                  @change=${(p) => this._updateEditing({ show_progress: p.target.checked })}
+                />
+                <span>${t ? "Fortschrittsbalken unten anzeigen" : "Show bottom progress bar"}</span>
+              </label>
+            </div>
+
+            <div class="card stack">
+              <h3>3 · ${t ? "Wie lange und wie oft?" : "How long and how often?"}</h3>
+              <div class="field">
+                <div class="between">
+                  <label>${t ? "Anzeigedauer pro Durchlauf" : "Duration per cycle"}</label>
+                  <strong>${e.duration_s} s</strong>
+                </div>
+                <input
+                  type="range"
+                  min="3"
+                  max="30"
+                  .value=${String(e.duration_s)}
+                  @input=${(p) => this._updateEditing({ duration_s: Number(p.target.value) })}
+                />
+              </div>
+              <div class="row">
+                ${[
+      ["on_change", t ? "Bei jeder Änderung" : "On change"],
+      ["1m", t ? "Jede Minute" : "Every minute"],
+      ["5m", t ? "Alle 5 Minuten" : "Every 5 minutes"]
+    ].map(
+      ([p, l]) => r`
+                    <button
+                      class="pill ${e.update_mode === p ? "active" : ""}"
+                      @click=${() => this._updateEditing({ update_mode: p })}
+                    >
+                      ${l}
+                    </button>
+                  `
+    )}
+              </div>
+            </div>
+
+            <div class="card stack">
+              <h3>4 · ${t ? "Wann sichtbar, wann weg?" : "When visible, when hidden?"}</h3>
+              <div class="row">
+                <label class="row">
+                  <input
+                    type="checkbox"
+                    .checked=${e.time_window.enabled}
+                    @change=${(p) => this._updateEditing({
+      time_window: {
+        ...e.time_window,
+        enabled: p.target.checked
+      }
+    })}
+                  />
+                  <span>${t ? "Zeitfenster" : "Time window"}</span>
+                </label>
+                ${e.time_window.enabled ? r`
+                      <input
+                        type="text"
+                        style="width:90px"
+                        .value=${e.time_window.start}
+                        @input=${(p) => this._updateEditing({
+      time_window: {
+        ...e.time_window,
+        start: p.target.value
+      }
+    })}
+                      />
+                      <span>–</span>
+                      <input
+                        type="text"
+                        style="width:90px"
+                        .value=${e.time_window.end}
+                        @input=${(p) => this._updateEditing({
+      time_window: {
+        ...e.time_window,
+        end: p.target.value
+      }
+    })}
+                      />
+                    ` : ""}
+                <label class="row">
+                  <input
+                    type="checkbox"
+                    .checked=${e.hide_in_sleep_mode}
+                    @change=${(p) => this._updateEditing({
+      hide_in_sleep_mode: p.target.checked
+    })}
+                  />
+                  <span>${t ? "Schlafmodus: ausblenden" : "Hide in sleep mode"}</span>
+                </label>
+              </div>
+              <div class="row">
+                ${[
+      ["never", t ? "Nie – bleibt in der Rotation" : "Never – stay in rotation"],
+      ["unavailable", t ? "Wenn Sensor nicht verfügbar" : "When sensor unavailable"],
+      ["zero", t ? "Bei 0 ausblenden" : "Hide when 0"],
+      ["stale", t ? "Nach 30 min ohne Update" : "After 30m stale"]
+    ].map(
+      ([p, l]) => r`
+                    <button
+                      class="pill ${e.disappear_mode === p ? "active" : ""}"
+                      @click=${() => this._updateEditing({ disappear_mode: p })}
+                    >
+                      ${l}
+                    </button>
+                  `
+    )}
+              </div>
+            </div>
+
+            <div class="card stack">
+              <h3>5 · ${t ? "Auf welchen Uhren?" : "On which clocks?"}</h3>
+              <div class="row">
+                <button
+                  class="pill ${e.targets.mode === "all" ? "active" : ""}"
+                  @click=${() => this._updateEditing({ targets: { mode: "all", uids: [], area_ids: [] } })}
+                >
+                  ${t ? "Alle Uhren" : "All clocks"}
+                </button>
+                <button
+                  class="pill ${e.targets.mode === "presence" ? "active" : ""}"
+                  @click=${() => this._updateEditing({ targets: { mode: "presence", uids: [], area_ids: [] } })}
+                >
+                  ${t ? "Wo ich gerade bin" : "Where I am"}
+                </button>
+                ${this.clocks.map((p) => {
+      const l = e.targets.mode === "clocks" && e.targets.uids.includes(p.uid);
+      return r`
+                    <button
+                      class="pill ${l ? "active" : ""}"
+                      @click=${() => {
+        const u = e.targets.mode === "clocks" ? [...e.targets.uids] : [], v = u.includes(p.uid) ? u.filter((k) => k !== p.uid) : [...u, p.uid];
+        this._updateEditing({
+          targets: v.length ? { mode: "clocks", uids: v, area_ids: [] } : { mode: "all", uids: [], area_ids: [] }
+        });
+      }}
+                    >
+                      ${p.room_code.toUpperCase() || p.hostname}
+                    </button>
+                  `;
+    })}
+              </div>
+            </div>
+
+            ${this.clocks.length ? r`
+                  <div class="card stack">
+                    <div class="between">
+                      <h3>6 · ${t ? "Ablaufplan: wo in der Rotation?" : "App rotation order"}</h3>
+                      <span class="muted">
+                        ${t ? "Ein Durchlauf:" : "Cycle:"} <strong>${a} s</strong>
+                      </span>
+                    </div>
+                    <div class="row">
+                      ${this.clocks.map(
+      (p) => r`
+                          <button
+                            class="pill ${this._orderClockUid === p.uid ? "active" : ""}"
+                            @click=${() => this._loadClockOrder(p.uid)}
+                          >
+                            ${p.room_code.toUpperCase()} AWTRIX
+                          </button>
+                        `
+    )}
+                    </div>
+                    <div class="stack" style="gap:8px;">
+                      ${this._clockApps.map(
+      (p, l) => r`
+                          <div
+                            class="order-row ${p.name === e.app_name ? "highlight" : ""}"
+                            draggable="true"
+                            @dragstart=${() => this._dragIndex = l}
+                            @dragover=${(u) => u.preventDefault()}
+                            @drop=${() => {
+        this._dragIndex !== null && this._dragIndex !== l && this._moveApp(this._dragIndex, l), this._dragIndex = null;
+      }}
+                          >
+                            <div class="row">
+                              <span class="muted" style="min-width:20px;">${l + 1}</span>
+                              <strong>${p.name}</strong>
+                              <span class="badge">${p.origin || "builtin"}</span>
+                            </div>
+                            <div class="row" style="gap:6px;">
+                              <button
+                                class="icon-btn"
+                                aria-label="Up"
+                                ?disabled=${l === 0}
+                                @click=${() => this._moveApp(l, l - 1)}
+                              >
+                                ↑
+                              </button>
+                              <button
+                                class="icon-btn"
+                                aria-label="Down"
+                                ?disabled=${l === this._clockApps.length - 1}
+                                @click=${() => this._moveApp(l, l + 1)}
+                              >
+                                ↓
+                              </button>
+                              <input
+                                type="checkbox"
+                                aria-label=${p.name}
+                                .checked=${p.enabled !== !1}
+                                @change=${(u) => {
+        const v = u.target.checked;
+        this._clockApps = this._clockApps.map(
+          (k, L) => L === l ? { ...k, enabled: v } : k
+        );
+      }}
+                              />
+                            </div>
+                          </div>
+                        `
+    )}
+                    </div>
+                    <div class="between">
+                      <span class="muted">
+                        ${t ? "Ziehen oder Pfeile zum Sortieren." : "Drag or use arrows to reorder."}
+                      </span>
+                      <button @click=${this._saveClockOrder}>
+                        ${t ? "Reihenfolge an Uhr senden" : "Apply order to clock"}
+                      </button>
+                    </div>
+                  </div>
+                ` : ""}
+          </div>
+
+          <div class="sticky-col">
+            <div class="card stack">
+              <h3>${t ? "Vorschau" : "Preview"}</h3>
+              <p class="muted">${t ? "So sieht es auf der Uhr aus (32 × 8)" : "Live 32 × 8 clock preview"}</p>
+              <awtrix-pixel-preview
+                .text=${i}
+                .color=${s}
+                .width=${32}
+                .height=${8}
+              ></awtrix-pixel-preview>
+              <button @click=${this._testFeed}>
+                ${t ? "Jetzt testweise auf Uhr anzeigen" : "Test on clock now"}
+              </button>
+            </div>
+
+            ${this.expertMode || (h = this._preview) != null && h.payload ? r`
+                  <details ?open=${this.expertMode}>
+                    <summary>
+                      ${t ? "Was an die Uhr gesendet wird" : "Payload sent to clock"}
+                    </summary>
+                    <p class="muted" style="margin:8px 0;">
+                      <code>&lt;prefix&gt;/${((_ = this._preview) == null ? void 0 : _.topic_suffix) || `cmd/apps/pushed/${e.app_name || "app"}`}</code>
+                    </p>
+                    <pre class="code-box">${JSON.stringify(((m = this._preview) == null ? void 0 : m.payload) || {}, null, 2)}</pre>
+                  </details>
+                ` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  _renderFeedsList() {
+    const e = this.lang === "de";
+    return r`
+      <div class="stack">
+        <div class="between">
+          <div>
+            <h2>${e ? "Verwaltete Inhalte (Feeds)" : "Managed content (Feeds)"}</h2>
+            <p class="muted">
+              ${e ? "Zustände aus Home Assistant direkt auf eine oder mehrere Uhren bringen." : "Show Home Assistant states on one or more clocks."}
+            </p>
+          </div>
+          <button class="btn-primary" @click=${() => this._openEditor(lt())}>
+            + ${e ? "Neuer Inhalt" : "New content"}
+          </button>
+        </div>
+
+        ${this._feeds.length === 0 ? r`
+              <div class="card stack">
+                <h3>${e ? "Noch keine Inhalte – starte mit einer Vorlage" : "No content yet – pick a template"}</h3>
+                <div class="grid-2">
+                  ${this._templates.map(
+      (t) => r`
+                      <div class="card card-hover stack" style="gap:10px;">
+                        <strong>${e ? t.title_de : t.title_en}</strong>
+                        <p class="muted">${e ? t.description_de : t.description_en}</p>
+                        <div>
+                          <button class="btn-primary" @click=${() => this._openEditor(t.feed)}>
+                            ${e ? "Vorlage öffnen" : "Use template"}
+                          </button>
+                        </div>
+                      </div>
+                    `
+    )}
+                </div>
+              </div>
+            ` : r`
+              <div class="grid-2">
+                ${this._feeds.map(
+      (t) => {
+        var i, s;
+        return r`
+                    <div class="card card-hover stack" style="gap:12px;">
+                      <div class="between">
+                        <div>
+                          <h3>${t.name}</h3>
+                          <span class="muted">${t.entity_id || t.app_name}</span>
+                        </div>
+                        <span class="badge ${t.enabled ? "badge-ok" : ""}">
+                          ${t.paused_until ? e ? "Pausiert" : "Paused" : t.enabled ? e ? "Aktiv" : "Active" : e ? "Aus" : "Off"}
+                        </span>
+                      </div>
+                      <awtrix-pixel-preview
+                        .text=${((i = t.preview) == null ? void 0 : i.text) || t.name}
+                        .color=${((s = t.preview) == null ? void 0 : s.color) || t.text_color}
+                      ></awtrix-pixel-preview>
+                      <div class="row">
+                        <span class="badge">${t.duration_s} s</span>
+                        <span class="badge">
+                          ${t.targets.mode === "all" ? e ? "Alle Uhren" : "All clocks" : t.targets.mode === "presence" ? e ? "Wo ich bin" : "Presence" : `${t.targets.uids.length} Uhr(en)`}
+                        </span>
+                      </div>
+                      <div class="between">
+                        <button @click=${() => this._openEditor(t)}>
+                          ${e ? "Bearbeiten" : "Edit"}
+                        </button>
+                        <button class="btn-danger" @click=${() => t.id && this._deleteFeed(t.id)}>
+                          ${e ? "Löschen" : "Delete"}
+                        </button>
+                      </div>
+                    </div>
+                  `;
+      }
+    )}
+              </div>
+            `}
+      </div>
+    `;
+  }
+  _renderIndicators() {
+    const e = this.lang === "de";
+    return r`
+      ${this._entityDatalist()}
+      <div class="stack">
+        <div class="between">
+          <div>
+            <h2>${e ? "Eck-Indikatoren (1–3)" : "Corner indicators (1–3)"}</h2>
+            <p class="muted">
+              ${e ? "Kleine farbige Status-LEDs in den Ecken deiner Uhren." : "Colored status LEDs in the corners of your clocks."}
+            </p>
+          </div>
+          <button
+            class="btn-primary"
+            @click=${() => this._newIndicator = {
+      name: "",
+      enabled: !0,
+      indicator_slot: 1,
+      entity_id: "",
+      active_state: "on",
+      color: "#F59E0B",
+      blink_ms: 0,
+      fade_ms: 0,
+      targets: { mode: "all", uids: [], area_ids: [] }
+    }}
+          >
+            + ${e ? "Neuer Indikator" : "New indicator"}
+          </button>
+        </div>
+
+        ${this._newIndicator ? r`
+              <div class="card stack">
+                <div class="grid-2">
+                  <div class="field">
+                    <label>${"Name"}</label>
+                    <input
+                      type="text"
+                      placeholder="Fenster offen"
+                      .value=${this._newIndicator.name}
+                      @input=${(t) => this._newIndicator = {
+      ...this._newIndicator,
+      name: t.target.value
+    }}
+                    />
+                  </div>
+                  <div class="field">
+                    <label>${e ? "Entität" : "Entity"}</label>
+                    <input
+                      type="text"
+                      list="af-entities"
+                      placeholder="binary_sensor.fenster"
+                      .value=${this._newIndicator.entity_id}
+                      @input=${(t) => this._newIndicator = {
+      ...this._newIndicator,
+      entity_id: t.target.value
+    }}
+                    />
+                  </div>
+                  <div class="field">
+                    <label>${e ? "Aktiv bei Zustand" : "Active state"}</label>
+                    <input
+                      type="text"
+                      .value=${this._newIndicator.active_state}
+                      @input=${(t) => this._newIndicator = {
+      ...this._newIndicator,
+      active_state: t.target.value
+    }}
+                    />
+                  </div>
+                  <div class="field">
+                    <label>${e ? "Indikator-Platz (1–3)" : "Slot (1–3)"}</label>
+                    <select
+                      .value=${String(this._newIndicator.indicator_slot)}
+                      @change=${(t) => this._newIndicator = {
+      ...this._newIndicator,
+      indicator_slot: Number(t.target.value)
+    }}
+                    >
+                      <option value="1">1 (${e ? "oben rechts" : "top right"})</option>
+                      <option value="2">2 (${e ? "mitte rechts" : "middle right"})</option>
+                      <option value="3">3 (${e ? "unten rechts" : "bottom right"})</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  ${Nt.map(
+      (t) => r`
+                      <button
+                        class="swatch ${this._newIndicator.color === t ? "active" : ""}"
+                        style="background:${t}"
+                        @click=${() => this._newIndicator = { ...this._newIndicator, color: t }}
+                      ></button>
+                    `
+    )}
+                </div>
+                <div class="row">
+                  <button class="btn-primary" @click=${this._saveIndicator}>
+                    ${e ? "Speichern" : "Save"}
+                  </button>
+                  <button @click=${() => this._newIndicator = null}>
+                    ${e ? "Abbrechen" : "Cancel"}
+                  </button>
+                </div>
+              </div>
+            ` : ""}
+
+        <div class="grid-2">
+          ${this._indicators.map(
+      (t) => r`
+              <div class="card between">
+                <div class="row">
+                  <span class="dot" style="width:14px;height:14px;color:${t.color};"></span>
+                  <div>
+                    <strong>${t.name}</strong>
+                    <p class="muted">
+                      #${t.indicator_slot} · ${t.entity_id} = ${t.active_state}
+                    </p>
+                  </div>
+                </div>
+                <button class="btn-danger" @click=${() => t.id && this._deleteIndicator(t.id)}>
+                  ${e ? "Löschen" : "Delete"}
+                </button>
+              </div>
+            `
+    )}
+        </div>
+      </div>
+    `;
+  }
+  _renderMigration() {
+    var t;
+    const e = this.lang === "de";
+    return r`
+      <div class="stack">
+        <div class="between">
+          <div>
+            <h2>${e ? "Vorhandene Automationen & Migrationsassistent" : "Existing automations & migration"}</h2>
+            <p class="muted">
+              ${e ? "Einstufung deiner HA-Automationen. Bei Übernahme wird die alte Automation nur deaktiviert (14 Tage rückgängig)." : "Classification of existing HA automations. Migrating only disables the original (14-day undo)."}
+            </p>
+          </div>
+          <div class="row">
+            <span class="badge badge-ok">${e ? "Direkt:" : "Direct:"} ${this._migSummary.direct}</span>
+            <span class="badge badge-warn">${e ? "Teilweise:" : "Partial:"} ${this._migSummary.partial}</span>
+            <span class="badge">${e ? "Bleibt HA:" : "HA only:"} ${this._migSummary.manual}</span>
+          </div>
+        </div>
+
+        <div class="stack" style="gap:10px;">
+          ${this._migrations.map(
+      (i) => r`
+              <div class="card between">
+                <div class="stack" style="gap:6px; flex:1;">
+                  <div class="row">
+                    <strong>${i.name}</strong>
+                    <span
+                      class="badge ${i.classification === "direct" ? "badge-ok" : i.classification === "partial" ? "badge-warn" : ""}"
+                    >
+                      ${i.classification === "direct" ? e ? "Direkt übernehmbar" : "Direct" : i.classification === "partial" ? e ? "Teilweise" : "Partial" : e ? "Bleibt HA-Quelle" : "Stays in HA"}
+                    </span>
+                    ${i.enabled ? "" : r`<span class="badge">${e ? "Deaktiviert" : "Disabled"}</span>`}
+                  </div>
+                  <p class="muted">${e ? i.reason_de : i.reason_en}</p>
+                  <div class="row">
+                    ${i.target_clocks.map((s) => r`<span class="badge">${s}</span>`)}
+                    ${i.pushed_apps.map((s) => r`<span class="badge badge-accent">${s}</span>`)}
+                  </div>
+                </div>
+                <div class="row">
+                  <a class="btn" href=${i.edit_url} target="_top">
+                    ${e ? "In HA öffnen" : "Open in HA"}
+                  </a>
+                  ${i.migration && i.can_undo ? r`
+                        <button @click=${() => this._undoMigration(i.migration.id)}>
+                          ${e ? "Rückgängig (14 Tage)" : "Undo (14d)"}
+                        </button>
+                      ` : i.proposal && i.classification !== "manual" ? r`
+                          <button class="btn-primary" @click=${() => this._migModal = i}>
+                            ${e ? "Übernehmen …" : "Migrate …"}
+                          </button>
+                        ` : ""}
+                </div>
+              </div>
+            `
+    )}
+        </div>
+      </div>
+
+      ${this._migModal ? r`
+            <div class="modal-backdrop">
+              <div class="card modal-card stack">
+                <h2>${e ? "Automation übernehmen" : "Migrate automation"}: ${this._migModal.name}</h2>
+                <div class="grid-2">
+                  <div class="card stack" style="gap:6px;">
+                    <span class="badge">${e ? "Alt (Home Assistant)" : "Old (Home Assistant)"}</span>
+                    <strong>${this._migModal.name}</strong>
+                    <p class="muted">${this._migModal.entity_id}</p>
+                    <p class="muted">
+                      ${e ? "Wird nach Bestätigung deaktiviert (nicht gelöscht)." : "Will be disabled (never deleted) upon confirmation."}
+                    </p>
+                  </div>
+                  <div class="card stack" style="gap:6px;">
+                    <span class="badge badge-accent">
+                      ${e ? "Neu (AWTRIX Fleet)" : "New (AWTRIX Fleet)"} · ${this._migModal.target_kind}
+                    </span>
+                    <strong>${String(((t = this._migModal.proposal) == null ? void 0 : t.name) || this._migModal.name)}</strong>
+                    <pre class="code-box">${JSON.stringify(this._migModal.proposal, null, 2)}</pre>
+                  </div>
+                </div>
+                <div class="row" style="justify-content:flex-end;">
+                  <button @click=${() => this._migModal = null}>
+                    ${e ? "Abbrechen" : "Cancel"}
+                  </button>
+                  <button class="btn-primary" @click=${() => this._applyMigration(this._migModal)}>
+                    ${e ? "Übernehmen & alte Automation deaktivieren" : "Confirm & disable old"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+    `;
+  }
+  render() {
+    if (this._editing)
+      return this._renderFeedEditor();
+    const e = this.lang === "de";
+    return r`
+      <div class="stack">
+        <div class="between">
+          <h1>${e ? "Inhalte" : "Content"}</h1>
+          <div class="subtabs">
+            <button
+              class="pill ${this._subtab === "feeds" ? "active" : ""}"
+              @click=${() => this._subtab = "feeds"}
+            >
+              ${e ? "Inhalte (Feeds)" : "Feeds"} (${this._feeds.length})
+            </button>
+            <button
+              class="pill ${this._subtab === "indicators" ? "active" : ""}"
+              @click=${() => this._subtab = "indicators"}
+            >
+              ${e ? "Indikatoren" : "Indicators"} (${this._indicators.length})
+            </button>
+            <button
+              class="pill ${this._subtab === "migration" ? "active" : ""}"
+              @click=${() => this._subtab = "migration"}
+            >
+              ${e ? "Automationen & Migration" : "Automations & Migration"} (${this._migrations.length})
+            </button>
+          </div>
+        </div>
+
+        ${this._loading ? r`<div class="card"><p class="muted">${e ? "Lade …" : "Loading …"}</p></div>` : this._subtab === "feeds" ? this._renderFeedsList() : this._subtab === "indicators" ? this._renderIndicators() : this._renderMigration()}
+      </div>
+    `;
+  }
+};
+f.styles = [
+  R,
+  D`
+      .subtabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--af-border);
+        background: var(--af-surface);
+        color: var(--af-text);
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .pill.active {
+        background: color-mix(in srgb, var(--af-primary) 18%, transparent);
+        border-color: var(--af-primary);
+        color: var(--af-primary);
+      }
+      .editor-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .sticky-col {
+        position: sticky;
+        top: 84px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .swatch {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid var(--af-border);
+        cursor: pointer;
+        padding: 0;
+        min-height: 36px;
+      }
+      .swatch.active {
+        border-color: var(--af-primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--af-primary) 35%, transparent);
+      }
+      .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+        gap: 8px;
+      }
+      .icon-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 6px;
+        border-radius: 10px;
+        border: 1px solid var(--af-border);
+        background: var(--af-surface);
+        cursor: pointer;
+        min-height: 76px;
+      }
+      .icon-tile.active {
+        border-color: var(--af-primary);
+        background: color-mix(in srgb, var(--af-primary) 15%, transparent);
+      }
+      .icon-tile img {
+        width: 32px;
+        height: 32px;
+        image-rendering: pixelated;
+        background: #0b0d10;
+        border-radius: 4px;
+      }
+      .order-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--af-border);
+        background: var(--af-surface);
+      }
+      .order-row.highlight {
+        border-color: var(--af-primary);
+        background: color-mix(in srgb, var(--af-primary) 14%, transparent);
+      }
+      .icon-btn {
+        min-height: 36px;
+        min-width: 36px;
+        padding: 0 8px;
+      }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        background: rgba(0, 0, 0, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .modal-card {
+        max-width: 640px;
+        width: 100%;
+        max-height: 90vh;
+        overflow: auto;
+      }
+      pre.code-box {
+        margin: 0;
+        padding: 12px;
+        border-radius: 10px;
+        background: #0b0d10;
+        color: #d7e5f0;
+        font-size: 0.8rem;
+        overflow-x: auto;
+      }
+      @media (max-width: 900px) {
+        .editor-layout {
+          grid-template-columns: 1fr;
+        }
+        .sticky-col {
+          position: static;
+        }
+      }
+    `
+];
+y([
+  g({ attribute: !1 })
+], f.prototype, "hass", 2);
+y([
+  g({ type: String })
+], f.prototype, "lang", 2);
+y([
+  g({ attribute: !1 })
+], f.prototype, "clocks", 2);
+y([
+  g({ type: Boolean })
+], f.prototype, "expertMode", 2);
+y([
+  g({ type: String })
+], f.prototype, "editFeedId", 2);
+y([
+  c()
+], f.prototype, "_subtab", 2);
+y([
+  c()
+], f.prototype, "_feeds", 2);
+y([
+  c()
+], f.prototype, "_templates", 2);
+y([
+  c()
+], f.prototype, "_icons", 2);
+y([
+  c()
+], f.prototype, "_indicators", 2);
+y([
+  c()
+], f.prototype, "_migrations", 2);
+y([
+  c()
+], f.prototype, "_migSummary", 2);
+y([
+  c()
+], f.prototype, "_loading", 2);
+y([
+  c()
+], f.prototype, "_editing", 2);
+y([
+  c()
+], f.prototype, "_preview", 2);
+y([
+  c()
+], f.prototype, "_saving", 2);
+y([
+  c()
+], f.prototype, "_orderClockUid", 2);
+y([
+  c()
+], f.prototype, "_clockApps", 2);
+y([
+  c()
+], f.prototype, "_dragIndex", 2);
+y([
+  c()
+], f.prototype, "_migModal", 2);
+y([
+  c()
+], f.prototype, "_newIndicator", 2);
+f = y([
+  M("awtrix-feeds-view")
+], f);
+var ge = Object.defineProperty, ve = Object.getOwnPropertyDescriptor, z = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? ve(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && ge(t, i, a), a;
+};
+let x = class extends P {
+  constructor() {
+    super(...arguments), this.lang = "de", this._tab = "library", this._icons = [], this._search = "", this._lmQuery = "", this._lmPage = 0, this._lmTotal = 0, this._lmItems = [], this._lmLoading = !1, this._syncing = !1, this._syncReport = null, this._uploadId = "", this._uploadAlias = "", this._uploadB64 = "", this._initialized = !1;
+  }
+  connectedCallback() {
+    super.connectedCallback(), this.hass && !this._initialized && (this._initialized = !0, this._loadIcons());
+  }
+  updated(e) {
+    e.has("hass") && this.hass && !this._initialized && (this._initialized = !0, this._loadIcons());
+  }
+  _toast(e, t = !1) {
+    this.dispatchEvent(
+      new CustomEvent("toast", { detail: { message: e, isError: t }, bubbles: !0, composed: !0 })
+    );
+  }
+  async _loadIcons() {
+    if (this.hass)
+      try {
+        const e = await this.hass.callWS({
+          type: "awtrix_fleet/icons/list",
+          search: this._search || null,
+          limit: 200
+        });
+        this._icons = e.items;
+      } catch (e) {
+        this._toast(e instanceof Error ? e.message : String(e), !0);
+      }
+  }
+  async _searchLaMetric(e = 0, t = !1) {
+    this._lmLoading = !0, this._lmPage = e;
+    try {
+      const i = await this.hass.callWS({
+        type: "awtrix_fleet/icons/lametric/search",
+        query: this._lmQuery,
+        page: e,
+        page_size: 24,
+        refresh_remote: t
+      });
+      this._lmItems = i.items, this._lmTotal = i.total;
+    } catch (i) {
+      this._toast(i instanceof Error ? i.message : String(i), !0);
+    } finally {
+      this._lmLoading = !1;
+    }
+  }
+  async _importLaMetric(e) {
+    try {
+      await this.hass.callWS({
+        type: "awtrix_fleet/icons/lametric/import",
+        lametric_id: e.id,
+        alias: e.title
+      }), this._toast(`Icon #${e.id} (${e.title}) importiert!`), await this._loadIcons();
+    } catch (t) {
+      this._toast(t instanceof Error ? t.message : String(t), !0);
+    }
+  }
+  async _deleteIcon(e) {
+    await this.hass.callWS({ type: "awtrix_fleet/icons/delete", icon_id: e }), await this._loadIcons();
+  }
+  _handleFileChange(e) {
+    var s;
+    const t = (s = e.target.files) == null ? void 0 : s[0];
+    if (!t) return;
+    this._uploadId || (this._uploadId = t.name.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]+/g, "_"));
+    const i = new FileReader();
+    i.onload = () => {
+      this._uploadB64 = String(i.result || "");
+    }, i.readAsDataURL(t);
+  }
+  async _uploadCustom() {
+    if (!(!this._uploadId || !this._uploadB64))
+      try {
+        await this.hass.callWS({
+          type: "awtrix_fleet/icons/upload",
+          icon_id: this._uploadId,
+          alias: this._uploadAlias || null,
+          data_base64: this._uploadB64
+        }), this._uploadId = "", this._uploadAlias = "", this._uploadB64 = "", this._tab = "library", this._toast(this.lang === "de" ? "Icon als 8×8 GIF gespeichert" : "Icon saved as 8×8 GIF"), await this._loadIcons();
+      } catch (e) {
+        this._toast(e instanceof Error ? e.message : String(e), !0);
+      }
+  }
+  async _syncAllClocks() {
+    this._syncing = !0, this._syncReport = null;
+    try {
+      const e = await this.hass.callWS({ type: "awtrix_fleet/icons/sync" }), t = Object.entries(e.clocks).map(
+        ([i, s]) => `${i.slice(-4)}: +${s.uploaded.length} hochgeladen, ${s.skipped.length} aktuell` + (s.errors.length ? ` (${s.errors.length} Fehler)` : "")
+      );
+      this._syncReport = t.join(" · ") || "Keine Uhren verbunden", this._toast(this.lang === "de" ? "Icon-Sync abgeschlossen" : "Icon sync finished");
+    } catch (e) {
+      this._toast(e instanceof Error ? e.message : String(e), !0);
+    } finally {
+      this._syncing = !1;
+    }
+  }
+  render() {
+    const e = this.lang === "de";
+    return r`
+      <div class="stack">
+        <div class="between">
+          <div>
+            <h1>${e ? "Icon-Library" : "Icon library"}</h1>
+            <p class="muted">
+              ${e ? "8×8-GIF-Icons zentral verwalten, aus LaMetric importieren und per SHA-256-Abgleich auf alle Uhren synchronisieren." : "Manage 8×8 GIF icons centrally, import from LaMetric, and sync to all clocks."}
+            </p>
+          </div>
+          <div class="row">
+            <button
+              class="btn-primary"
+              ?disabled=${this._syncing || this._icons.length === 0}
+              @click=${this._syncAllClocks}
+            >
+              ${this._syncing ? e ? "Synchronisiere …" : "Syncing …" : e ? "Mit allen Uhren synchronisieren" : "Sync to all clocks"}
+            </button>
+          </div>
+        </div>
+
+        ${this._syncReport ? r`<div class="banner">${this._syncReport}</div>` : ""}
+
+        <div class="row">
+          <button
+            class="pill ${this._tab === "library" ? "active" : ""}"
+            @click=${() => this._tab = "library"}
+          >
+            ${e ? "Meine Icons" : "My icons"} (${this._icons.length})
+          </button>
+          <button
+            class="pill ${this._tab === "lametric" ? "active" : ""}"
+            @click=${() => {
+      this._tab = "lametric", this._lmItems.length === 0 && this._searchLaMetric(0, !1);
+    }}
+          >
+            ${e ? "LaMetric durchsuchen" : "Browse LaMetric"}
+          </button>
+          <button
+            class="pill ${this._tab === "upload" ? "active" : ""}"
+            @click=${() => this._tab = "upload"}
+          >
+            + ${e ? "Eigenes Icon hochladen" : "Upload custom icon"}
+          </button>
+        </div>
+
+        ${this._tab === "library" ? r`
+              <div class="row">
+                <input
+                  type="search"
+                  style="max-width:340px"
+                  placeholder=${e ? "Nach ID oder Name suchen …" : "Search ID or name …"}
+                  .value=${this._search}
+                  @input=${(t) => {
+      this._search = t.target.value, this._loadIcons();
+    }}
+                />
+              </div>
+
+              ${this._icons.length === 0 ? r`
+                    <div class="card stack">
+                      <h3>${e ? "Deine Library ist noch leer" : "Your library is empty"}</h3>
+                      <p class="muted">
+                        ${e ? "Importiere Icons direkt aus dem LaMetric-Katalog (Original-ID bleibt erhalten) oder lade eigene Bilder hoch." : "Import icons from LaMetric (numeric IDs are preserved) or upload your own images."}
+                      </p>
+                      <div class="row">
+                        <button
+                          class="btn-primary"
+                          @click=${() => {
+      this._tab = "lametric", this._searchLaMetric(0, !1);
+    }}
+                        >
+                          ${e ? "LaMetric-Katalog öffnen" : "Open LaMetric catalog"}
+                        </button>
+                        <button @click=${() => this._tab = "upload"}>
+                          ${e ? "Bild hochladen" : "Upload image"}
+                        </button>
+                      </div>
+                    </div>
+                  ` : r`
+                    <div class="icon-grid">
+                      ${this._icons.map(
+      (t) => r`
+                          <div class="icon-card">
+                            ${t.data_url ? r`<img class="pixel-thumb" src=${t.data_url} alt=${t.icon_id} />` : r`<div class="pixel-thumb"></div>`}
+                            <strong>${t.alias || t.icon_id}</strong>
+                            <span class="muted" style="font-size:0.78rem;">
+                              ID: <code>${t.icon_id}</code> · ${t.size_bytes} B
+                            </span>
+                            <div class="row" style="gap:6px;">
+                              <span class="badge">${t.source}</span>
+                              ${t.animated ? r`<span class="badge badge-accent">GIF</span>` : ""}
+                            </div>
+                            <button class="btn-danger" style="min-height:34px;font-size:0.8rem;" @click=${() => this._deleteIcon(t.icon_id)}>
+                              ${e ? "Löschen" : "Delete"}
+                            </button>
+                          </div>
+                        `
+    )}
+                    </div>
+                  `}
+            ` : this._tab === "lametric" ? r`
+                <div class="row">
+                  <input
+                    type="search"
+                    style="max-width:340px"
+                    placeholder=${e ? "LaMetric suchen (z. B. temp, bell, 5453) …" : "Search LaMetric …"}
+                    .value=${this._lmQuery}
+                    @input=${(t) => this._lmQuery = t.target.value}
+                    @keydown=${(t) => t.key === "Enter" && this._searchLaMetric(0, !0)}
+                  />
+                  <button class="btn-primary" @click=${() => this._searchLaMetric(0, !0)}>
+                    ${e ? "Suchen" : "Search"}
+                  </button>
+                </div>
+
+                ${this._lmLoading ? r`<div class="card"><p class="muted">${e ? "Lade Katalog …" : "Loading catalog …"}</p></div>` : r`
+                      <div class="icon-grid">
+                        ${this._lmItems.map(
+      (t) => r`
+                            <div class="icon-card">
+                              <img
+                                class="pixel-thumb"
+                                src=${t.thumb_url}
+                                alt=${t.title}
+                                loading="lazy"
+                              />
+                              <strong>${t.title}</strong>
+                              <span class="muted">#${t.id}</span>
+                              <button
+                                class="btn-primary"
+                                style="min-height:36px;"
+                                @click=${() => this._importLaMetric(t)}
+                              >
+                                ${e ? "Importieren" : "Import"}
+                              </button>
+                            </div>
+                          `
+    )}
+                      </div>
+                      ${this._lmTotal > 24 ? r`
+                            <div class="row" style="justify-content:center;">
+                              <button
+                                ?disabled=${this._lmPage === 0}
+                                @click=${() => this._searchLaMetric(this._lmPage - 1, !1)}
+                              >
+                                ← ${e ? "Zurück" : "Prev"}
+                              </button>
+                              <span class="muted">Seite ${this._lmPage + 1}</span>
+                              <button
+                                ?disabled=${(this._lmPage + 1) * 24 >= this._lmTotal}
+                                @click=${() => this._searchLaMetric(this._lmPage + 1, !1)}
+                              >
+                                ${e ? "Weiter" : "Next"} →
+                              </button>
+                            </div>
+                          ` : ""}
+                    `}
+              ` : r`
+                <div class="card stack" style="max-width:520px;">
+                  <h3>${e ? "Eigenes Icon hochladen (wird zu 8×8 GIF)" : "Upload custom icon (converted to 8×8 GIF)"}</h3>
+                  <div class="field">
+                    <label>${e ? "Bilddatei (GIF, PNG, JPG)" : "Image file (GIF, PNG, JPG)"}</label>
+                    <input type="file" accept="image/gif,image/png,image/jpeg" @change=${this._handleFileChange} />
+                  </div>
+                  <div class="field">
+                    <label>${e ? "Icon-ID (Dateiname auf der Uhr)" : "Icon ID"}</label>
+                    <input
+                      type="text"
+                      placeholder="z. B. klingel oder 5453"
+                      .value=${this._uploadId}
+                      @input=${(t) => this._uploadId = t.target.value}
+                    />
+                  </div>
+                  <div class="field">
+                    <label>${e ? "Anzeigename (optional)" : "Alias (optional)"}</label>
+                    <input
+                      type="text"
+                      placeholder="Türklingel"
+                      .value=${this._uploadAlias}
+                      @input=${(t) => this._uploadAlias = t.target.value}
+                    />
+                  </div>
+                  <button
+                    class="btn-primary"
+                    ?disabled=${!this._uploadId || !this._uploadB64}
+                    @click=${this._uploadCustom}
+                  >
+                    ${e ? "In Library speichern" : "Save to library"}
+                  </button>
+                </div>
+              `}
+      </div>
+    `;
+  }
+};
+x.styles = [
+  R,
+  D`
+      .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .icon-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 14px;
+        border-radius: var(--af-radius);
+        border: 1px solid var(--af-border);
+        background: var(--af-card);
+        text-align: center;
+      }
+      .pixel-thumb {
+        width: 48px;
+        height: 48px;
+        image-rendering: pixelated;
+        background: #0b0d10;
+        border-radius: 8px;
+        border: 1px solid var(--af-border);
+        object-fit: contain;
+      }
+      .pill {
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--af-border);
+        background: var(--af-surface);
+        color: var(--af-text);
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .pill.active {
+        background: color-mix(in srgb, var(--af-primary) 18%, transparent);
+        border-color: var(--af-primary);
+        color: var(--af-primary);
+      }
+    `
+];
+z([
+  g({ attribute: !1 })
+], x.prototype, "hass", 2);
+z([
+  g({ type: String })
+], x.prototype, "lang", 2);
+z([
+  c()
+], x.prototype, "_tab", 2);
+z([
+  c()
+], x.prototype, "_icons", 2);
+z([
+  c()
+], x.prototype, "_search", 2);
+z([
+  c()
+], x.prototype, "_lmQuery", 2);
+z([
+  c()
+], x.prototype, "_lmPage", 2);
+z([
+  c()
+], x.prototype, "_lmTotal", 2);
+z([
+  c()
+], x.prototype, "_lmItems", 2);
+z([
+  c()
+], x.prototype, "_lmLoading", 2);
+z([
+  c()
+], x.prototype, "_syncing", 2);
+z([
+  c()
+], x.prototype, "_syncReport", 2);
+z([
+  c()
+], x.prototype, "_uploadId", 2);
+z([
+  c()
+], x.prototype, "_uploadAlias", 2);
+z([
+  c()
+], x.prototype, "_uploadB64", 2);
+x = z([
+  M("awtrix-icons-view")
+], x);
+var me = Object.defineProperty, be = Object.getOwnPropertyDescriptor, J = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? be(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && me(t, i, a), a;
+};
+let W = class extends P {
   constructor() {
     super(...arguments), this.lang = "de", this._items = [], this._hardcodedCount = 0, this._loading = !1, this._query = "", this._initialized = !1;
   }
@@ -1690,75 +3226,75 @@ let P = class extends S {
     const e = this._query.trim().toLowerCase(), t = e ? this._items.filter(
       (i) => i.name.toLowerCase().includes(e) || i.pushed_apps.some((s) => s.toLowerCase().includes(e)) || i.target_clocks.some((s) => s.toLowerCase().includes(e))
     ) : this._items;
-    return l`
+    return r`
       <div class="stack">
         <div class="card banner-accent stack">
           <div class="between">
             <div>
-              <h2>${o(this.lang, "phase2_content_title")}</h2>
-              <p class="muted" style="margin-top:4px;">${o(this.lang, "phase2_content_desc")}</p>
+              <h2>${d(this.lang, "phase2_content_title")}</h2>
+              <p class="muted" style="margin-top:4px;">${d(this.lang, "phase2_content_desc")}</p>
             </div>
-            <span class="badge badge-accent">${o(this.lang, "phase2_badge")}</span>
+            <span class="badge badge-accent">${d(this.lang, "phase2_badge")}</span>
           </div>
         </div>
 
         <div class="between">
           <div>
-            <h2>${o(this.lang, "inventory_title")} (${t.length})</h2>
-            <p class="muted">${o(this.lang, "inventory_subtitle")}</p>
+            <h2>${d(this.lang, "inventory_title")} (${t.length})</h2>
+            <p class="muted">${d(this.lang, "inventory_subtitle")}</p>
           </div>
           <div class="row">
             <input
               type="search"
               style="width:240px;"
-              aria-label=${o(this.lang, "inventory_search")}
-              placeholder=${o(this.lang, "inventory_search")}
+              aria-label=${d(this.lang, "inventory_search")}
+              placeholder=${d(this.lang, "inventory_search")}
               .value=${this._query}
               @input=${(i) => this._query = i.target.value}
             />
             <button ?disabled=${this._loading} @click=${() => void this._load(!0)}>
-              ↻ ${o(this.lang, "inventory_rescan")}
+              ↻ ${d(this.lang, "inventory_rescan")}
             </button>
           </div>
         </div>
 
-        ${this._hardcodedCount > 0 ? l`<div class="banner banner-warn">
-              ⚠ ${o(this.lang, "inventory_hardcoded_banner")} (${this._hardcodedCount})
+        ${this._hardcodedCount > 0 ? r`<div class="banner banner-warn">
+              ⚠ ${d(this.lang, "inventory_hardcoded_banner")} (${this._hardcodedCount})
             </div>` : ""}
 
-        ${t.length === 0 ? l`<div class="card"><p class="muted">${o(this.lang, "inventory_empty")}</p></div>` : l`
+        ${t.length === 0 ? r`<div class="card"><p class="muted">${d(this.lang, "inventory_empty")}</p></div>` : r`
               <div class="grid-2">
                 ${t.map(
-      (i) => l`
+      (i) => r`
                     <div class="card inv-card">
                       <div class="between">
                         <h3>${i.name}</h3>
                         <span class="badge ${i.enabled ? "badge-ok" : ""}">
-                          ${i.enabled ? o(this.lang, "inventory_active") : o(this.lang, "inventory_disabled")}
+                          ${i.enabled ? d(this.lang, "inventory_active") : d(this.lang, "inventory_disabled")}
                         </span>
                       </div>
 
                       <div class="chips">
                         ${i.target_clocks.map(
-        (s) => l`<span class="badge badge-accent">${s}</span>`
+        (s) => r`<span class="badge badge-accent">${s}</span>`
       )}
                         ${i.pushed_apps.map(
-        (s) => l`<span class="badge">App: ${s}</span>`
+        (s) => r`<span class="badge">App: ${s}</span>`
       )}
-                        ${i.commands.filter((s) => s !== "apps/pushed").map((s) => l`<span class="badge">${s}</span>`)}
-                        ${i.blueprint_name ? l`<span class="badge badge-accent">${i.blueprint_name}</span>` : ""}
+                        ${i.commands.filter((s) => s !== "apps/pushed").map((s) => r`<span class="badge">${s}</span>`)}
+                        ${i.blueprint_name ? r`<span class="badge badge-accent">${i.blueprint_name}</span>` : ""}
                         ${i.hardcoded_prefixes.map(
-        (s) => l`<span class="badge badge-warn">Fest kodiert: ${s}</span>`
+        (s) => r`<span class="badge badge-warn">Fest kodiert: ${s}</span>`
       )}
                       </div>
 
                       <div class="between">
                         <span class="muted">
-                          ${o(this.lang, "inventory_last_run")}:
-                          ${i.last_triggered ? i.last_triggered.slice(0, 16).replace("T", " ") : o(this.lang, "inventory_never")}
+                          ${d(this.lang, "inventory_last_run")}:
+                          ${i.last_triggered ? i.last_triggered.slice(0, 16).replace("T", " ") : d(this.lang, "inventory_never")}
                         </span>
                         <a class="btn" href=${i.edit_url}>
-                          ${o(this.lang, "inventory_open_editor")} ↗
+                          ${d(this.lang, "inventory_open_editor")} ↗
                         </a>
                       </div>
                     </div>
@@ -1770,9 +3306,9 @@ let P = class extends S {
     `;
   }
 };
-P.styles = [
-  J,
-  I`
+W.styles = [
+  R,
+  D`
       .inv-card {
         display: flex;
         flex-direction: column;
@@ -1785,38 +3321,1122 @@ P.styles = [
       }
     `
 ];
-M([
-  u({ attribute: !1 })
-], P.prototype, "hass", 2);
-M([
-  u({ type: String })
-], P.prototype, "lang", 2);
-M([
-  h()
-], P.prototype, "_items", 2);
-M([
-  h()
-], P.prototype, "_hardcodedCount", 2);
-M([
-  h()
-], P.prototype, "_loading", 2);
-M([
-  h()
-], P.prototype, "_query", 2);
-P = M([
-  L("awtrix-inventory-view")
-], P);
-var ae = Object.defineProperty, re = Object.getOwnPropertyDescriptor, A = (e, t, i, s) => {
-  for (var a = s > 1 ? void 0 : s ? re(t, i) : t, r = e.length - 1, n; r >= 0; r--)
-    (n = e[r]) && (a = (s ? n(t, i, a) : n(a)) || a);
-  return s && a && ae(t, i, a), a;
+J([
+  g({ attribute: !1 })
+], W.prototype, "hass", 2);
+J([
+  g({ type: String })
+], W.prototype, "lang", 2);
+J([
+  c()
+], W.prototype, "_items", 2);
+J([
+  c()
+], W.prototype, "_hardcodedCount", 2);
+J([
+  c()
+], W.prototype, "_loading", 2);
+J([
+  c()
+], W.prototype, "_query", 2);
+W = J([
+  M("awtrix-inventory-view")
+], W);
+var fe = Object.defineProperty, $e = Object.getOwnPropertyDescriptor, C = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? $e(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && fe(t, i, a), a;
 };
-let w = class extends S {
+const ye = ["#F59E0B", "#EF4444", "#FFFFFF", "#38BDF8", "#22C55E"], we = [
+  { chip: "name", labelDe: "+ Name", labelEn: "+ Name" },
+  { chip: "state", labelDe: "+ Zustand", labelEn: "+ State" },
+  { chip: "duration", labelDe: "+ Dauer", labelEn: "+ Duration" },
+  { chip: "time", labelDe: "+ Uhrzeit", labelEn: "+ Time" },
+  { chip: "previous_state", labelDe: "+ Vorher", labelEn: "+ Previous" },
+  { chip: "other_entity", labelDe: "+ Wert eines anderen Sensors", labelEn: "+ Other sensor value" }
+];
+function Ut() {
+  return {
+    name: "",
+    enabled: !0,
+    trigger: {
+      type: "state",
+      entity_id: "",
+      to_state: "on",
+      for_seconds: 0,
+      operator: "above",
+      threshold: 1e3,
+      automation_entity_id: ""
+    },
+    tokens: [
+      { type: "text", value: "Wohnungstür seit " },
+      { type: "chip", chip: "duration" },
+      { type: "text", value: " offen" }
+    ],
+    icon: "",
+    color: "#F59E0B",
+    sound: "",
+    wakeup: !0,
+    stack: !0,
+    priority: "normal",
+    also_mobile_service: "",
+    behavior: {
+      display_mode: "once",
+      duration_s: 20,
+      repeat_mode: "none",
+      repeat_interval_min: 10,
+      repeat_max_count: 3,
+      dismiss_mode: "after_duration",
+      dismiss_state: "off",
+      dismiss_entity_id: "",
+      dismiss_entity_state: "off"
+    },
+    targets: { mode: "all", uids: [], area_ids: [] },
+    quiet: {
+      cooldown_s: 0,
+      sleep_behavior: "indicator_only",
+      sleep_indicator_id: 1,
+      sleep_indicator_color: "#F59E0B"
+    }
+  };
+}
+let A = class extends P {
   constructor() {
-    super(...arguments), this.lang = "de", this.storage = { yaml_mirror: "", database: "", icons_dir: "" }, this._retention = 30, this._expertMode = !1, this._mqttHost = "", this._mqttPort = 1883, this._mqttUser = "", this._mqttPass = "", this._udpBroadcast = "192.168.99.255", this._dirty = !1, this._saving = !1;
+    super(...arguments), this.lang = "de", this.clocks = [], this.expertMode = !1, this._items = [], this._history = [], this._loading = !0, this._editing = null, this._preview = null, this._showJinja = !1, this._appendText = "", this._dragTokenIdx = null, this._selectedTokenIdx = null, this._saving = !1, this._initialized = !1;
+  }
+  connectedCallback() {
+    super.connectedCallback(), this.hass && !this._initialized && (this._initialized = !0, this._loadAll());
   }
   updated(e) {
-    e.has("options") && this.options && !this._dirty && (this._retention = this.options.log_retention_days, this._expertMode = this.options.expert_mode, this._mqttHost = this.options.mqtt_host, this._mqttPort = this.options.mqtt_port, this._mqttUser = this.options.mqtt_user, this._udpBroadcast = this.options.udp_broadcast);
+    e.has("hass") && this.hass && !this._initialized && (this._initialized = !0, this._loadAll());
+  }
+  _toast(e, t = !1) {
+    this.dispatchEvent(
+      new CustomEvent("toast", { detail: { message: e, isError: t }, bubbles: !0, composed: !0 })
+    );
+  }
+  async _loadAll() {
+    if (this.hass) {
+      this._loading = !0;
+      try {
+        const [e, t] = await Promise.all([
+          this.hass.callWS({
+            type: "awtrix_fleet/notifications/list"
+          }),
+          this.hass.callWS({
+            type: "awtrix_fleet/notifications/history",
+            limit: 40
+          })
+        ]);
+        this._items = e.items, this._history = t.items;
+      } catch (e) {
+        this._toast(e instanceof Error ? e.message : String(e), !0);
+      } finally {
+        this._loading = !1;
+      }
+    }
+  }
+  _openEditor(e) {
+    this._editing = structuredClone(e), this._selectedTokenIdx = null, this._refreshPreview();
+  }
+  _patch(e) {
+    this._editing && (this._editing = { ...this._editing, ...e }, this._refreshPreview());
+  }
+  async _refreshPreview() {
+    if (!(!this._editing || !this.hass))
+      try {
+        this._preview = await this.hass.callWS({
+          type: "awtrix_fleet/notifications/preview",
+          notification: this._editing,
+          lang: this.lang
+        });
+      } catch {
+      }
+  }
+  _addTextToken() {
+    !this._editing || !this._appendText || (this._patch({
+      tokens: [...this._editing.tokens, { type: "text", value: this._appendText }]
+    }), this._appendText = "");
+  }
+  _addChip(e) {
+    if (!this._editing) return;
+    const t = { type: "chip", chip: e }, i = [...this._editing.tokens, t];
+    this._patch({ tokens: i }), this._selectedTokenIdx = i.length - 1;
+  }
+  _moveToken(e, t) {
+    if (!this._editing || t < 0 || t >= this._editing.tokens.length) return;
+    const i = [...this._editing.tokens], [s] = i.splice(e, 1);
+    i.splice(t, 0, s), this._patch({ tokens: i }), this._selectedTokenIdx = t;
+  }
+  _removeToken(e) {
+    if (!this._editing) return;
+    const t = this._editing.tokens.filter((i, s) => s !== e);
+    this._patch({ tokens: t.length ? t : [{ type: "text", value: "" }] }), this._selectedTokenIdx = null;
+  }
+  async _save() {
+    if (this._editing) {
+      this._saving = !0;
+      try {
+        await this.hass.callWS({
+          type: "awtrix_fleet/notifications/save",
+          notification: this._editing
+        }), this._toast(this.lang === "de" ? "Notification gespeichert" : "Notification saved"), this._editing = null, await this._loadAll(), this.dispatchEvent(new CustomEvent("refresh-fleet", { bubbles: !0, composed: !0 }));
+      } catch (e) {
+        this._toast(e instanceof Error ? e.message : String(e), !0);
+      } finally {
+        this._saving = !1;
+      }
+    }
+  }
+  async _delete(e) {
+    await this.hass.callWS({ type: "awtrix_fleet/notifications/delete", id: e }), this._toast(this.lang === "de" ? "Notification gelöscht" : "Notification deleted"), await this._loadAll();
+  }
+  async _test(e) {
+    try {
+      const t = await this.hass.callWS({
+        type: "awtrix_fleet/notifications/test",
+        notification: e
+      });
+      this._toast(`Test (${t.status}): ${t.text}`), await this._loadAll();
+    } catch (t) {
+      this._toast(t instanceof Error ? t.message : String(t), !0);
+    }
+  }
+  async _resend(e) {
+    try {
+      await this.hass.callWS({ type: "awtrix_fleet/notifications/resend", record_id: e }), this._toast(this.lang === "de" ? "Erneut gesendet" : "Resent"), await this._loadAll();
+    } catch (t) {
+      this._toast(t instanceof Error ? t.message : String(t), !0);
+    }
+  }
+  _chipLabel(e) {
+    return e.type === "text" ? e.value || "…" : {
+      name: (this.lang === "de", "Name"),
+      state: this.lang === "de" ? "Zustand" : "State",
+      duration: this.lang === "de" ? "Dauer" : "Duration",
+      time: this.lang === "de" ? "Uhrzeit" : "Time",
+      previous_state: this.lang === "de" ? "Vorher" : "Previous",
+      other_entity: e.entity_id || (this.lang === "de" ? "Anderer Sensor" : "Other sensor")
+    }[e.chip || "state"] || "Chip";
+  }
+  _renderEditor() {
+    var o, h, _, m, p;
+    const e = this._editing, t = this.lang === "de", i = e.trigger, s = e.behavior, a = this._selectedTokenIdx !== null && e.tokens[this._selectedTokenIdx] || null, n = this._history.filter((l) => !e.id || l.item_id === e.id).slice(0, 8);
+    return r`
+      <div class="stack">
+        <div class="between">
+          <div>
+            <button class="btn-ghost" @click=${() => this._editing = null}>
+              ← ${t ? "Zurück zu Notifications" : "Back to notifications"}
+            </button>
+            <h1>${e.name || (t ? "Neue Notification" : "New notification")}</h1>
+          </div>
+          <div class="row">
+            <button @click=${() => this._editing = null}>${t ? "Abbrechen" : "Cancel"}</button>
+            <button class="btn-primary" ?disabled=${this._saving} @click=${this._save}>
+              ${t ? "Notification speichern" : "Save notification"}
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-layout">
+          <div class="stack">
+            <div class="card stack">
+              <div class="field">
+                <label>${t ? "Name der Notification" : "Notification name"}</label>
+                <input
+                  type="text"
+                  placeholder="Wohnungstür offen gelassen"
+                  .value=${e.name}
+                  @input=${(l) => this._patch({ name: l.target.value })}
+                />
+              </div>
+
+              <h3>1 · ${t ? "Wann soll sie kommen?" : "When should it trigger?"}</h3>
+              <div class="trigger-grid">
+                ${[
+      ["state", t ? "Zustand ändert sich" : "State changes", t ? "z. B. Tür geht auf" : "e.g. door opens"],
+      ["threshold", t ? "Wert über/unter …" : "Above/below …", t ? "z. B. CO₂ über 1200" : "e.g. CO₂ > 1200"],
+      ["automation", t ? "Wenn eine Automation läuft" : "When automation runs", t ? "koppelt an Bestehendes" : "hooks existing"],
+      ["action_only", t ? "Nur per Action" : "Action only", "awtrix_fleet.notify"]
+    ].map(
+      ([l, u, v]) => r`
+                    <button
+                      class="trigger-card ${i.type === l ? "active" : ""}"
+                      @click=${() => this._patch({ trigger: { ...i, type: l } })}
+                    >
+                      <strong>${u}</strong>
+                      <span class="muted" style="font-size:0.78rem;">${v}</span>
+                    </button>
+                  `
+    )}
+              </div>
+
+              ${i.type === "state" ? r`
+                    <div class="grid-2">
+                      <div class="field">
+                        <label>${t ? "Entität" : "Entity"}</label>
+                        <input
+                          type="text"
+                          placeholder="binary_sensor.wohnungstur"
+                          .value=${i.entity_id}
+                          @input=${(l) => this._patch({
+      trigger: { ...i, entity_id: l.target.value }
+    })}
+                        />
+                      </div>
+                      <div class="field">
+                        <label>${t ? "Wechselt zu" : "Changes to"}</label>
+                        <input
+                          type="text"
+                          .value=${i.to_state}
+                          @input=${(l) => this._patch({
+      trigger: { ...i, to_state: l.target.value }
+    })}
+                        />
+                      </div>
+                      <div class="field">
+                        <label>${t ? "Für mindestens (Sekunden)" : "For at least (seconds)"}</label>
+                        <input
+                          type="number"
+                          min="0"
+                          .value=${String(i.for_seconds)}
+                          @input=${(l) => this._patch({
+      trigger: {
+        ...i,
+        for_seconds: Number(l.target.value) || 0
+      }
+    })}
+                        />
+                      </div>
+                    </div>
+                  ` : i.type === "threshold" ? r`
+                      <div class="grid-2">
+                        <div class="field">
+                          <label>${"Sensor"}</label>
+                          <input
+                            type="text"
+                            placeholder="sensor.bu_co2"
+                            .value=${i.entity_id}
+                            @input=${(l) => this._patch({
+      trigger: { ...i, entity_id: l.target.value }
+    })}
+                          />
+                        </div>
+                        <div class="row">
+                          <select
+                            .value=${i.operator}
+                            @change=${(l) => this._patch({
+      trigger: {
+        ...i,
+        operator: l.target.value
+      }
+    })}
+                          >
+                            <option value="above">${t ? "über" : "above"}</option>
+                            <option value="below">${t ? "unter" : "below"}</option>
+                          </select>
+                          <input
+                            type="number"
+                            .value=${String(i.threshold)}
+                            @input=${(l) => this._patch({
+      trigger: {
+        ...i,
+        threshold: Number(l.target.value) || 0
+      }
+    })}
+                          />
+                        </div>
+                      </div>
+                    ` : i.type === "automation" ? r`
+                        <div class="field">
+                          <label>${t ? "Bestehende HA-Automation" : "Existing HA automation"}</label>
+                          <input
+                            type="text"
+                            placeholder="automation.klingel_awtrix_ding_dong"
+                            .value=${i.automation_entity_id}
+                            @input=${(l) => this._patch({
+      trigger: {
+        ...i,
+        automation_entity_id: l.target.value
+      }
+    })}
+                          />
+                          <span class="muted">
+                            ${t ? "Die bestehende Automation bleibt unverändert – wir lauschen auf automation_triggered." : "Existing automation stays untouched – we listen to automation_triggered."}
+                          </span>
+                        </div>
+                      ` : r`
+                        <p class="muted">
+                          ${t ? `Aufrufbar über Aktion awtrix_fleet.notify mit notification_id: "${e.slug || e.id || "…"}".` : `Call via action awtrix_fleet.notify with notification_id: "${e.slug || e.id || "…"}".`}
+                        </p>
+                      `}
+            </div>
+
+            <div class="card stack">
+              <h3>2 · ${t ? "Was soll draufstehen?" : "Message content"}</h3>
+              <p class="muted">
+                ${t ? "Text einfach tippen. Blaue Bausteine sind Live-Werte – ziehe sie (oder nutze ←/→) an die gewünschte Stelle." : "Type text and add blue live-value chips. Drag or use ←/→ arrows to reorder."}
+              </p>
+
+              <div class="token-canvas">
+                ${e.tokens.map(
+      (l, u) => r`
+                    <span
+                      class="token-pill ${l.type === "chip" ? "chip" : ""} ${this._selectedTokenIdx === u ? "selected" : ""}"
+                      draggable="true"
+                      @click=${() => this._selectedTokenIdx = u}
+                      @dragstart=${() => this._dragTokenIdx = u}
+                      @dragover=${(v) => v.preventDefault()}
+                      @drop=${() => {
+        this._dragTokenIdx !== null && this._dragTokenIdx !== u && this._moveToken(this._dragTokenIdx, u), this._dragTokenIdx = null;
+      }}
+                    >
+                      <span>${this._chipLabel(l)}</span>
+                      <button
+                        class="mini-btn btn-ghost"
+                        aria-label="Remove"
+                        @click=${(v) => {
+        v.stopPropagation(), this._removeToken(u);
+      }}
+                      >
+                        ×
+                      </button>
+                    </span>
+                  `
+    )}
+              </div>
+
+              ${a && this._selectedTokenIdx !== null ? r`
+                    <div class="row" style="padding:10px;border-radius:10px;background:var(--af-surface);">
+                      <button
+                        class="mini-btn"
+                        aria-label="Move left"
+                        ?disabled=${this._selectedTokenIdx === 0}
+                        @click=${() => this._moveToken(this._selectedTokenIdx, this._selectedTokenIdx - 1)}
+                      >
+                        ←
+                      </button>
+                      <button
+                        class="mini-btn"
+                        aria-label="Move right"
+                        ?disabled=${this._selectedTokenIdx === e.tokens.length - 1}
+                        @click=${() => this._moveToken(this._selectedTokenIdx, this._selectedTokenIdx + 1)}
+                      >
+                        →
+                      </button>
+                      ${a.type === "chip" ? r`
+                            ${a.chip === "other_entity" ? r`
+                                  <input
+                                    type="text"
+                                    style="max-width:220px"
+                                    placeholder="sensor.andere_entitaet"
+                                    .value=${a.entity_id || ""}
+                                    @input=${(l) => {
+      const u = [...e.tokens];
+      u[this._selectedTokenIdx] = {
+        ...a,
+        entity_id: l.target.value
+      }, this._patch({ tokens: u });
+    }}
+                                  />
+                                ` : ""}
+                            <input
+                              type="text"
+                              style="max-width:84px"
+                              placeholder=${t ? "Einheit" : "Unit"}
+                              .value=${a.unit || ""}
+                              @input=${(l) => {
+      const u = [...e.tokens];
+      u[this._selectedTokenIdx] = {
+        ...a,
+        unit: l.target.value
+      }, this._patch({ tokens: u });
+    }}
+                            />
+                            <input
+                              type="text"
+                              style="max-width:100px"
+                              placeholder="#FFAA00"
+                              .value=${a.color || ""}
+                              @input=${(l) => {
+      const u = [...e.tokens];
+      u[this._selectedTokenIdx] = {
+        ...a,
+        color: l.target.value
+      }, this._patch({ tokens: u });
+    }}
+                            />
+                          ` : r`
+                            <input
+                              type="text"
+                              style="flex:1"
+                              .value=${a.value || ""}
+                              @input=${(l) => {
+      const u = [...e.tokens];
+      u[this._selectedTokenIdx] = {
+        ...a,
+        value: l.target.value
+      }, this._patch({ tokens: u });
+    }}
+                            />
+                          `}
+                    </div>
+                  ` : ""}
+
+              <div class="row">
+                <input
+                  type="text"
+                  style="flex:1"
+                  placeholder=${t ? "Text anhängen, z. B. – bitte schließen" : "Append text"}
+                  .value=${this._appendText}
+                  @input=${(l) => this._appendText = l.target.value}
+                  @keydown=${(l) => l.key === "Enter" && this._addTextToken()}
+                />
+                <button @click=${this._addTextToken}>${t ? "Hinzufügen" : "Add"}</button>
+              </div>
+
+              <div>
+                <span class="muted">${t ? "Baustein einfügen:" : "Insert chip:"}</span>
+                <div class="row" style="margin-top:6px;">
+                  ${we.map(
+      (l) => r`
+                      <button class="chip-add" @click=${() => this._addChip(l.chip)}>
+                        ${t ? l.labelDe : l.labelEn}
+                      </button>
+                    `
+    )}
+                </div>
+              </div>
+            </div>
+
+            <div class="card stack">
+              <h3>3 · ${t ? "Wie soll sie aussehen?" : "Appearance"}</h3>
+              <div class="row">
+                ${ye.map(
+      (l) => r`
+                    <button
+                      class="swatch ${e.color === l ? "active" : ""}"
+                      style="background:${l}"
+                      aria-label=${l}
+                      @click=${() => this._patch({ color: l })}
+                    ></button>
+                  `
+    )}
+                <input
+                  type="text"
+                  style="max-width:120px"
+                  placeholder="Icon-ID"
+                  .value=${e.icon}
+                  @input=${(l) => this._patch({ icon: l.target.value })}
+                />
+              </div>
+              <div class="row">
+                <button
+                  class="pill ${e.wakeup ? "active" : ""}"
+                  @click=${() => this._patch({ wakeup: !e.wakeup })}
+                >
+                  ${t ? "Display aufwecken" : "Wake display"}
+                </button>
+                <button
+                  class="pill ${e.stack ? "" : "active"}"
+                  @click=${() => this._patch({ stack: !e.stack })}
+                >
+                  ${t ? "Sofort vordrängeln (wichtig)" : "High priority (replace)"}
+                </button>
+                <input
+                  type="text"
+                  style="max-width:210px"
+                  placeholder=${t ? "Auch aufs Handy (z. B. notify.n)" : "Mobile notify service"}
+                  .value=${e.also_mobile_service}
+                  @input=${(l) => this._patch({ also_mobile_service: l.target.value })}
+                />
+              </div>
+            </div>
+
+            <div class="card stack">
+              <h3>4 · ${t ? "Wie lange, wie oft, wann weg?" : "Duration, repeat, dismiss"}</h3>
+
+              <div class="field">
+                <label>${t ? "Anzeigen" : "Display"}</label>
+                <div class="row">
+                  ${[
+      ["once", t ? "Einmal kurz" : "Once briefly"],
+      ["hold", t ? "Stehen lassen, bis ich es wegdrücke" : "Hold until dismissed"],
+      ["while_active", t ? "Solange der Auslöser zutrifft" : "While trigger active"]
+    ].map(
+      ([l, u]) => r`
+                      <button
+                        class="pill ${s.display_mode === l ? "active" : ""}"
+                        @click=${() => this._patch({ behavior: { ...s, display_mode: l } })}
+                      >
+                        ${u}
+                      </button>
+                    `
+    )}
+                </div>
+              </div>
+
+              ${s.display_mode === "once" ? r`
+                    <div class="field">
+                      <div class="between">
+                        <label>${t ? "Dauer" : "Duration"}</label>
+                        <strong>${s.duration_s} s</strong>
+                      </div>
+                      <input
+                        type="range"
+                        min="3"
+                        max="60"
+                        .value=${String(s.duration_s)}
+                        @input=${(l) => this._patch({
+      behavior: {
+        ...s,
+        duration_s: Number(l.target.value)
+      }
+    })}
+                      />
+                    </div>
+                  ` : ""}
+
+              <div class="field">
+                <label>${t ? "Wiederholen" : "Repeat"}</label>
+                <div class="row">
+                  ${[
+      ["none", t ? "Nein" : "No"],
+      ["interval", t ? "In Abständen erinnern" : "Remind at intervals"],
+      ["every_trigger", t ? "Bei jeder neuen Auslösung" : "On every trigger"]
+    ].map(
+      ([l, u]) => r`
+                      <button
+                        class="pill ${s.repeat_mode === l ? "active" : ""}"
+                        @click=${() => this._patch({ behavior: { ...s, repeat_mode: l } })}
+                      >
+                        ${u}
+                      </button>
+                    `
+    )}
+                </div>
+                ${s.repeat_mode === "interval" ? r`
+                      <div class="row" style="margin-top:6px;">
+                        <span>${t ? "alle" : "every"}</span>
+                        <input
+                          type="number"
+                          min="1"
+                          style="width:76px"
+                          .value=${String(s.repeat_interval_min)}
+                          @input=${(l) => this._patch({
+      behavior: {
+        ...s,
+        repeat_interval_min: Number(l.target.value) || 5
+      }
+    })}
+                        />
+                        <span>min · ${t ? "höchstens" : "max"}</span>
+                        <input
+                          type="number"
+                          min="1"
+                          max="20"
+                          style="width:68px"
+                          .value=${String(s.repeat_max_count)}
+                          @input=${(l) => this._patch({
+      behavior: {
+        ...s,
+        repeat_max_count: Number(l.target.value) || 3
+      }
+    })}
+                        />
+                        <span>×</span>
+                      </div>
+                    ` : ""}
+              </div>
+
+              <div class="field">
+                <label>${t ? "Verschwinden" : "Dismiss"}</label>
+                <div class="row">
+                  ${[
+      ["after_duration", t ? "Nach der Anzeigedauer" : "After duration"],
+      ["on_state_change", t ? "Wenn sich der Zustand ändert" : "When state changes"],
+      ["on_button", t ? "Per Taste an der Uhr" : "On clock button"],
+      ["on_other_entity", t ? "Wenn eine andere Entität …" : "Other entity …"]
+    ].map(
+      ([l, u]) => r`
+                      <button
+                        class="pill ${s.dismiss_mode === l ? "active" : ""}"
+                        @click=${() => this._patch({ behavior: { ...s, dismiss_mode: l } })}
+                      >
+                        ${u}
+                      </button>
+                    `
+    )}
+                </div>
+                ${s.dismiss_mode === "on_state_change" ? r`
+                      <input
+                        type="text"
+                        style="max-width:220px;margin-top:6px;"
+                        placeholder=${t ? "Zielzustand, z. B. off" : "Target state, e.g. off"}
+                        .value=${s.dismiss_state}
+                        @input=${(l) => this._patch({
+      behavior: {
+        ...s,
+        dismiss_state: l.target.value
+      }
+    })}
+                      />
+                    ` : s.dismiss_mode === "on_other_entity" ? r`
+                        <div class="row" style="margin-top:6px;">
+                          <input
+                            type="text"
+                            style="max-width:220px"
+                            placeholder="binary_sensor.andere"
+                            .value=${s.dismiss_entity_id}
+                            @input=${(l) => this._patch({
+      behavior: {
+        ...s,
+        dismiss_entity_id: l.target.value
+      }
+    })}
+                          />
+                          <input
+                            type="text"
+                            style="max-width:120px"
+                            placeholder="off"
+                            .value=${s.dismiss_entity_state}
+                            @input=${(l) => this._patch({
+      behavior: {
+        ...s,
+        dismiss_entity_state: l.target.value
+      }
+    })}
+                          />
+                        </div>
+                      ` : ""}
+              </div>
+
+              <div class="summary-box">
+                ${((o = this._preview) == null ? void 0 : o.summary) || ""}
+              </div>
+            </div>
+
+            <div class="card stack">
+              <h3>5 · ${t ? "Wohin?" : "Target clocks"}</h3>
+              <div class="row">
+                <button
+                  class="pill ${e.targets.mode === "all" ? "active" : ""}"
+                  @click=${() => this._patch({ targets: { mode: "all", uids: [], area_ids: [] } })}
+                >
+                  ${t ? "Alle Uhren" : "All clocks"}
+                </button>
+                <button
+                  class="pill ${e.targets.mode === "presence" ? "active" : ""}"
+                  @click=${() => this._patch({ targets: { mode: "presence", uids: [], area_ids: [] } })}
+                >
+                  ${t ? "Wo ich gerade bin" : "Where I am"}
+                </button>
+                ${this.clocks.map((l) => {
+      const u = e.targets.mode === "clocks" && e.targets.uids.includes(l.uid);
+      return r`
+                    <button
+                      class="pill ${u ? "active" : ""}"
+                      @click=${() => {
+        const v = e.targets.mode === "clocks" ? [...e.targets.uids] : [], k = v.includes(l.uid) ? v.filter((L) => L !== l.uid) : [...v, l.uid];
+        this._patch({
+          targets: k.length ? { mode: "clocks", uids: k, area_ids: [] } : { mode: "all", uids: [], area_ids: [] }
+        });
+      }}
+                    >
+                      ${l.room_code.toUpperCase() || l.hostname}
+                    </button>
+                  `;
+    })}
+              </div>
+            </div>
+
+            <details>
+              <summary>6 · ${t ? "Ruhe & Sonderfälle (erweitert)" : "Quiet hours & edge cases"}</summary>
+              <div class="stack" style="margin-top:12px;">
+                <div class="grid-2">
+                  <div class="field">
+                    <label>${t ? "Mindestabstand gegen Dauerfeuer (s)" : "Cooldown (s)"}</label>
+                    <input
+                      type="number"
+                      min="0"
+                      .value=${String(e.quiet.cooldown_s)}
+                      @input=${(l) => this._patch({
+      quiet: {
+        ...e.quiet,
+        cooldown_s: Number(l.target.value) || 0
+      }
+    })}
+                    />
+                  </div>
+                  <div class="field">
+                    <label>${t ? "Verhalten im Schlafmodus" : "Sleep mode behavior"}</label>
+                    <select
+                      .value=${e.quiet.sleep_behavior}
+                      @change=${(l) => this._patch({
+      quiet: {
+        ...e.quiet,
+        sleep_behavior: l.target.value
+      }
+    })}
+                    >
+                      <option value="normal">${t ? "Normal senden" : "Send normally"}</option>
+                      <option value="indicator_only">
+                        ${t ? "Nur Eck-Indikator zeigen" : "Corner indicator only"}
+                      </option>
+                      <option value="suppress">${t ? "Unterdrücken" : "Suppress"}</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="sticky-col">
+            <div class="card stack">
+              <h3>${t ? "Vorschau" : "Preview"}</h3>
+              <awtrix-pixel-preview
+                .text=${((h = this._preview) == null ? void 0 : h.text) || e.name || "Notification"}
+                .color=${e.color}
+              ></awtrix-pixel-preview>
+              <p class="muted">
+                ${t ? "So mit aktuellen Werten:" : "Live rendered:"}
+                <strong>${((_ = this._preview) == null ? void 0 : _.text) || "–"}</strong>
+              </p>
+              <button @click=${() => this._test(e)}>
+                ${t ? "Jetzt testweise senden" : "Send test now"}
+              </button>
+              ${this.expertMode ? r`
+                    <button
+                      class="btn-ghost"
+                      @click=${() => this._showJinja = !this._showJinja}
+                    >
+                      ${t ? "Erzeugtes Template zeigen (Experte)" : "Show generated template"}
+                    </button>
+                    ${this._showJinja ? r`<code style="word-break:break-all;">${(m = this._preview) == null ? void 0 : m.jinja}</code>` : ""}
+                  ` : ""}
+            </div>
+
+            <div class="card stack">
+              <div class="between">
+                <h3>${t ? "Verlauf" : "History"}</h3>
+                <span class="muted">${((p = e.stats) == null ? void 0 : p.count_30d) || n.length}× / 30d</span>
+              </div>
+              ${n.length === 0 ? r`<p class="muted">${t ? "Noch keine Auslösungen." : "No deliveries yet."}</p>` : n.map(
+      (l) => r`
+                      <div class="history-row">
+                        <div class="between">
+                          <span class="muted">${l.timestamp.slice(0, 16).replace("T", " ")}</span>
+                          <span
+                            class="badge ${l.status === "sent" ? "badge-ok" : l.status === "suppressed" ? "badge-warn" : "badge-err"}"
+                          >
+                            ${l.status}
+                          </span>
+                        </div>
+                        <span>${l.rendered_text || l.reason || "–"}</span>
+                        <div>
+                          <button class="mini-btn" @click=${() => this._resend(l.id)}>
+                            ${t ? "Erneut senden" : "Resend"}
+                          </button>
+                        </div>
+                      </div>
+                    `
+    )}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  render() {
+    if (this._editing)
+      return this._renderEditor();
+    const e = this.lang === "de";
+    return r`
+      <div class="stack">
+        <div class="between">
+          <div>
+            <h1>${"Notifications"}</h1>
+            <p class="muted">
+              ${e ? "Ereignisse mit Bausteinen statt Jinja, Wiederholungen, Auto-Dismiss und Verlauf." : "Event notifications with drag-and-drop chips, reminders, auto-dismiss, and history."}
+            </p>
+          </div>
+          <button class="btn-primary" @click=${() => this._openEditor(Ut())}>
+            + ${e ? "Neue Notification" : "New notification"}
+          </button>
+        </div>
+
+        ${this._loading ? r`<div class="card"><p class="muted">${e ? "Lade …" : "Loading …"}</p></div>` : r`
+              <div class="grid-2">
+                ${this._items.length === 0 ? r`
+                      <div class="card stack">
+                        <h3>${e ? "Noch keine Notifications angelegt" : "No notifications yet"}</h3>
+                        <p class="muted">
+                          ${e ? "Lege z. B. „Wohnungstür offen“ oder „Klingel“ an – ganz ohne Jinja-Templates." : "Create your first alert rule with drag-and-drop live-value chips."}
+                        </p>
+                        <div>
+                          <button
+                            class="btn-primary"
+                            @click=${() => this._openEditor(Ut())}
+                          >
+                            + ${e ? "Erste Notification anlegen" : "Create first notification"}
+                          </button>
+                        </div>
+                      </div>
+                    ` : this._items.map(
+      (t) => {
+        var i, s, a;
+        return r`
+                        <div class="card card-hover stack" style="gap:10px;">
+                          <div class="between">
+                            <strong>${t.name}</strong>
+                            <span class="badge ${t.enabled ? "badge-ok" : ""}">
+                              ${((i = t.stats) == null ? void 0 : i.count_30d) || 0}× / 30d
+                            </span>
+                          </div>
+                          <p class="muted">${(s = t.preview) == null ? void 0 : s.summary}</p>
+                          <awtrix-pixel-preview
+                            .text=${((a = t.preview) == null ? void 0 : a.text) || t.name}
+                            .color=${t.color}
+                          ></awtrix-pixel-preview>
+                          <div class="between">
+                            <div class="row">
+                              <button @click=${() => this._openEditor(t)}>
+                                ${e ? "Bearbeiten" : "Edit"}
+                              </button>
+                              <button @click=${() => this._test(t)}>
+                                ${e ? "Testen" : "Test"}
+                              </button>
+                            </div>
+                            <button class="btn-danger" @click=${() => t.id && this._delete(t.id)}>
+                              ${e ? "Löschen" : "Delete"}
+                            </button>
+                          </div>
+                        </div>
+                      `;
+      }
+    )}
+              </div>
+
+              <div class="card stack">
+                <h3>${e ? "Gesamtverlauf (zuletzt gesendet)" : "Global delivery history"}</h3>
+                ${this._history.length === 0 ? r`<p class="muted">${e ? "Noch keine Einträge im Verlauf." : "No history entries yet."}</p>` : this._history.slice(0, 15).map(
+      (t) => r`
+                        <div class="history-row">
+                          <div class="between">
+                            <strong>${t.rendered_text || t.item_id}</strong>
+                            <div class="row">
+                              <span class="muted">${t.timestamp.slice(0, 16).replace("T", " ")}</span>
+                              <span
+                                class="badge ${t.status === "sent" ? "badge-ok" : t.status === "suppressed" ? "badge-warn" : "badge-err"}"
+                              >
+                                ${t.status}
+                              </span>
+                              <button class="mini-btn" @click=${() => this._resend(t.id)}>
+                                ${e ? "Erneut" : "Resend"}
+                              </button>
+                            </div>
+                          </div>
+                          ${t.reason ? r`<span class="muted">${t.reason}</span>` : ""}
+                        </div>
+                      `
+    )}
+              </div>
+            `}
+      </div>
+    `;
+  }
+};
+A.styles = [
+  R,
+  D`
+      .editor-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .sticky-col {
+        position: sticky;
+        top: 84px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .trigger-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .trigger-card {
+        text-align: left;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px;
+        min-height: 72px;
+        border-radius: 10px;
+        border: 1px solid var(--af-border);
+        background: var(--af-surface);
+        cursor: pointer;
+      }
+      .trigger-card.active {
+        border-color: var(--af-primary);
+        background: color-mix(in srgb, var(--af-primary) 14%, transparent);
+      }
+      .token-canvas {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        min-height: 60px;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid var(--af-border);
+        background: var(--af-surface);
+      }
+      .token-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        cursor: grab;
+        border: 1px solid var(--af-border);
+        background: var(--af-card);
+      }
+      .token-pill.chip {
+        background: color-mix(in srgb, var(--af-primary) 22%, transparent);
+        border-color: var(--af-primary);
+        color: var(--af-primary);
+        font-weight: 600;
+      }
+      .token-pill.selected {
+        box-shadow: 0 0 0 2px var(--af-primary);
+      }
+      .chip-add {
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px dashed var(--af-primary);
+        background: transparent;
+        color: var(--af-primary);
+        font-size: 0.84rem;
+      }
+      .pill {
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--af-border);
+        background: var(--af-surface);
+        color: var(--af-text);
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .pill.active {
+        background: color-mix(in srgb, var(--af-primary) 18%, transparent);
+        border-color: var(--af-primary);
+        color: var(--af-primary);
+      }
+      .swatch {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid var(--af-border);
+        min-height: 36px;
+        padding: 0;
+      }
+      .swatch.active {
+        border-color: var(--af-primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--af-primary) 35%, transparent);
+      }
+      .summary-box {
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid color-mix(in srgb, var(--af-primary) 40%, transparent);
+        background: color-mix(in srgb, var(--af-primary) 8%, transparent);
+        font-size: 0.9rem;
+      }
+      .history-row {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--af-border);
+        background: var(--af-surface);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .mini-btn {
+        min-height: 28px;
+        padding: 0 8px;
+        font-size: 0.78rem;
+      }
+      @media (max-width: 900px) {
+        .editor-layout {
+          grid-template-columns: 1fr;
+        }
+        .sticky-col {
+          position: static;
+        }
+      }
+    `
+];
+C([
+  g({ attribute: !1 })
+], A.prototype, "hass", 2);
+C([
+  g({ type: String })
+], A.prototype, "lang", 2);
+C([
+  g({ attribute: !1 })
+], A.prototype, "clocks", 2);
+C([
+  g({ type: Boolean })
+], A.prototype, "expertMode", 2);
+C([
+  c()
+], A.prototype, "_items", 2);
+C([
+  c()
+], A.prototype, "_history", 2);
+C([
+  c()
+], A.prototype, "_loading", 2);
+C([
+  c()
+], A.prototype, "_editing", 2);
+C([
+  c()
+], A.prototype, "_preview", 2);
+C([
+  c()
+], A.prototype, "_showJinja", 2);
+C([
+  c()
+], A.prototype, "_appendText", 2);
+C([
+  c()
+], A.prototype, "_dragTokenIdx", 2);
+C([
+  c()
+], A.prototype, "_selectedTokenIdx", 2);
+C([
+  c()
+], A.prototype, "_saving", 2);
+A = C([
+  M("awtrix-notifications-view")
+], A);
+var xe = Object.defineProperty, ke = Object.getOwnPropertyDescriptor, T = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? ke(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && xe(t, i, a), a;
+};
+let S = class extends P {
+  constructor() {
+    super(...arguments), this.lang = "de", this.storage = { yaml_mirror: "", database: "", icons_dir: "" }, this._retention = 30, this._expertMode = !1, this._mqttHost = "", this._mqttPort = 1883, this._mqttUser = "", this._mqttPass = "", this._udpBroadcast = "192.168.99.255", this._sleepModeEntity = "input_boolean.schlafmodus", this._dirty = !1, this._saving = !1;
+  }
+  updated(e) {
+    e.has("options") && this.options && !this._dirty && (this._retention = this.options.log_retention_days, this._expertMode = this.options.expert_mode, this._mqttHost = this.options.mqtt_host, this._mqttPort = this.options.mqtt_port, this._mqttUser = this.options.mqtt_user, this._udpBroadcast = this.options.udp_broadcast, this._sleepModeEntity = this.options.sleep_mode_entity || "input_boolean.schlafmodus");
   }
   _markDirty() {
     this._dirty = !0;
@@ -1832,10 +4452,11 @@ let w = class extends S {
         mqtt_port: this._mqttPort,
         mqtt_user: this._mqttUser,
         mqtt_pass: this._mqttPass,
-        udp_broadcast: this._udpBroadcast
+        udp_broadcast: this._udpBroadcast,
+        sleep_mode_entity: this._sleepModeEntity
       }), this._dirty = !1, this._mqttPass = "", this.dispatchEvent(
         new CustomEvent("toast", {
-          detail: { message: o(this.lang, "settings_saved") },
+          detail: { message: d(this.lang, "settings_saved") },
           bubbles: !0,
           composed: !0
         })
@@ -1854,18 +4475,18 @@ let w = class extends S {
   }
   render() {
     var e;
-    return l`
+    return r`
       <div class="stack" style="max-width:760px;">
         <div>
-          <h1>${o(this.lang, "settings_title")}</h1>
-          <p class="muted">${o(this.lang, "settings_subtitle")}</p>
+          <h1>${d(this.lang, "settings_title")}</h1>
+          <p class="muted">${d(this.lang, "settings_subtitle")}</p>
         </div>
 
-        ${this._dirty ? l`<div class="banner banner-warn">${o(this.lang, "settings_unsaved")}</div>` : ""}
+        ${this._dirty ? r`<div class="banner banner-warn">${d(this.lang, "settings_unsaved")}</div>` : ""}
 
         <div class="card stack">
           <div class="field">
-            <label for="set-ret">${o(this.lang, "settings_retention")}</label>
+            <label for="set-ret">${d(this.lang, "settings_retention")}</label>
             <input
               id="set-ret"
               type="number"
@@ -1876,17 +4497,35 @@ let w = class extends S {
       this._retention = Number(t.target.value) || 30, this._markDirty();
     }}
             />
-            <span class="muted">${o(this.lang, "settings_retention_help")}</span>
+            <span class="muted">${d(this.lang, "settings_retention_help")}</span>
+          </div>
+
+          <div class="field">
+            <label for="set-sleep">
+              ${this.lang === "de" ? "Schlafmodus-Schalter (Ruhezeit)" : "Sleep mode entity"}
+            </label>
+            <input
+              id="set-sleep"
+              type="text"
+              placeholder="input_boolean.schlafmodus"
+              .value=${this._sleepModeEntity}
+              @input=${(t) => {
+      this._sleepModeEntity = t.target.value, this._markDirty();
+    }}
+            />
+            <span class="muted">
+              ${this.lang === "de" ? "Wenn dieser Schalter aktiv ist, greifen Ruhe-Regeln bei Inhalten und Notifications." : "When this entity is on, quiet rules apply to feeds and notifications."}
+            </span>
           </div>
 
           <label class="toggle-row">
             <div>
-              <strong>${o(this.lang, "settings_expert")}</strong>
-              <p class="muted">${o(this.lang, "settings_expert_help")}</p>
+              <strong>${d(this.lang, "settings_expert")}</strong>
+              <p class="muted">${d(this.lang, "settings_expert_help")}</p>
             </div>
             <input
               type="checkbox"
-              aria-label=${o(this.lang, "settings_expert")}
+              aria-label=${d(this.lang, "settings_expert")}
               .checked=${this._expertMode}
               @change=${(t) => {
       this._expertMode = t.target.checked, this._markDirty();
@@ -1896,10 +4535,10 @@ let w = class extends S {
         </div>
 
         <details>
-          <summary>${o(this.lang, "settings_advanced")}</summary>
+          <summary>${d(this.lang, "settings_advanced")}</summary>
           <div class="stack" style="margin-top:14px;">
             <div class="field">
-              <label for="set-mhost">${o(this.lang, "settings_mqtt_host")}</label>
+              <label for="set-mhost">${d(this.lang, "settings_mqtt_host")}</label>
               <input
                 id="set-mhost"
                 type="text"
@@ -1911,7 +4550,7 @@ let w = class extends S {
               />
             </div>
             <div class="field">
-              <label for="set-mport">${o(this.lang, "settings_mqtt_port")}</label>
+              <label for="set-mport">${d(this.lang, "settings_mqtt_port")}</label>
               <input
                 id="set-mport"
                 type="number"
@@ -1922,7 +4561,7 @@ let w = class extends S {
               />
             </div>
             <div class="field">
-              <label for="set-muser">${o(this.lang, "settings_mqtt_user")}</label>
+              <label for="set-muser">${d(this.lang, "settings_mqtt_user")}</label>
               <input
                 id="set-muser"
                 type="text"
@@ -1933,7 +4572,7 @@ let w = class extends S {
               />
             </div>
             <div class="field">
-              <label for="set-mpass">${o(this.lang, "settings_mqtt_pass")}</label>
+              <label for="set-mpass">${d(this.lang, "settings_mqtt_pass")}</label>
               <input
                 id="set-mpass"
                 type="password"
@@ -1945,7 +4584,7 @@ let w = class extends S {
               />
             </div>
             <div class="field">
-              <label for="set-udp">${o(this.lang, "settings_udp")}</label>
+              <label for="set-udp">${d(this.lang, "settings_udp")}</label>
               <input
                 id="set-udp"
                 type="text"
@@ -1956,7 +4595,7 @@ let w = class extends S {
               />
             </div>
             <div>
-              <strong>${o(this.lang, "settings_storage")}</strong>
+              <strong>${d(this.lang, "settings_storage")}</strong>
               <p class="muted">YAML: <code>${this.storage.yaml_mirror}</code></p>
               <p class="muted">SQLite: <code>${this.storage.database}</code></p>
               <p class="muted">Icons: <code>${this.storage.icons_dir}</code></p>
@@ -1970,16 +4609,16 @@ let w = class extends S {
             ?disabled=${this._saving || !this._dirty}
             @click=${this._save}
           >
-            ${o(this.lang, "settings_save")}
+            ${d(this.lang, "settings_save")}
           </button>
         </div>
       </div>
     `;
   }
 };
-w.styles = [
-  J,
-  I`
+S.styles = [
+  R,
+  D`
       .toggle-row {
         display: flex;
         align-items: center;
@@ -1993,54 +4632,426 @@ w.styles = [
       }
     `
 ];
-A([
-  u({ attribute: !1 })
-], w.prototype, "hass", 2);
-A([
-  u({ type: String })
-], w.prototype, "lang", 2);
-A([
-  u({ attribute: !1 })
-], w.prototype, "options", 2);
-A([
-  u({ attribute: !1 })
-], w.prototype, "storage", 2);
-A([
-  h()
-], w.prototype, "_retention", 2);
-A([
-  h()
-], w.prototype, "_expertMode", 2);
-A([
-  h()
-], w.prototype, "_mqttHost", 2);
-A([
-  h()
-], w.prototype, "_mqttPort", 2);
-A([
-  h()
-], w.prototype, "_mqttUser", 2);
-A([
-  h()
-], w.prototype, "_mqttPass", 2);
-A([
-  h()
-], w.prototype, "_udpBroadcast", 2);
-A([
-  h()
-], w.prototype, "_dirty", 2);
-A([
-  h()
-], w.prototype, "_saving", 2);
-w = A([
-  L("awtrix-settings-view")
-], w);
-var ne = Object.defineProperty, oe = Object.getOwnPropertyDescriptor, g = (e, t, i, s) => {
-  for (var a = s > 1 ? void 0 : s ? oe(t, i) : t, r = e.length - 1, n; r >= 0; r--)
-    (n = e[r]) && (a = (s ? n(t, i, a) : n(a)) || a);
-  return s && a && ne(t, i, a), a;
+T([
+  g({ attribute: !1 })
+], S.prototype, "hass", 2);
+T([
+  g({ type: String })
+], S.prototype, "lang", 2);
+T([
+  g({ attribute: !1 })
+], S.prototype, "options", 2);
+T([
+  g({ attribute: !1 })
+], S.prototype, "storage", 2);
+T([
+  c()
+], S.prototype, "_retention", 2);
+T([
+  c()
+], S.prototype, "_expertMode", 2);
+T([
+  c()
+], S.prototype, "_mqttHost", 2);
+T([
+  c()
+], S.prototype, "_mqttPort", 2);
+T([
+  c()
+], S.prototype, "_mqttUser", 2);
+T([
+  c()
+], S.prototype, "_mqttPass", 2);
+T([
+  c()
+], S.prototype, "_udpBroadcast", 2);
+T([
+  c()
+], S.prototype, "_sleepModeEntity", 2);
+T([
+  c()
+], S.prototype, "_dirty", 2);
+T([
+  c()
+], S.prototype, "_saving", 2);
+S = T([
+  M("awtrix-settings-view")
+], S);
+var Ae = Object.defineProperty, Se = Object.getOwnPropertyDescriptor, X = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? Se(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && Ae(t, i, a), a;
 };
-let _ = class extends S {
+let O = class extends P {
+  constructor() {
+    super(...arguments), this.lang = "de", this._data = null, this._loading = !0, this._selectedBlock = null, this._selectedEvent = null, this._initialized = !1;
+  }
+  connectedCallback() {
+    super.connectedCallback(), this.hass && !this._initialized && (this._initialized = !0, this._load());
+  }
+  updated(e) {
+    e.has("hass") && this.hass && !this._initialized && (this._initialized = !0, this._load());
+  }
+  async _load() {
+    if (this.hass) {
+      this._loading = !0;
+      try {
+        this._data = await this.hass.callWS({ type: "awtrix_fleet/timeline/get" });
+      } catch (e) {
+        this.dispatchEvent(
+          new CustomEvent("toast", {
+            detail: { message: e instanceof Error ? e.message : String(e), isError: !0 },
+            bubbles: !0,
+            composed: !0
+          })
+        );
+      } finally {
+        this._loading = !1;
+      }
+    }
+  }
+  async _pauseFeed(e, t) {
+    await this.hass.callWS({ type: "awtrix_fleet/feeds/pause", id: e, resume: t }), this.dispatchEvent(
+      new CustomEvent("toast", {
+        detail: {
+          message: t ? this.lang === "de" ? "Inhalt fortgesetzt" : "Feed resumed" : this.lang === "de" ? "Heute pausiert" : "Paused for today"
+        },
+        bubbles: !0,
+        composed: !0
+      })
+    ), await this._load();
+  }
+  _pct(e) {
+    return Math.max(0, Math.min(100, e / 1440 * 100));
+  }
+  _renderInspector() {
+    const e = this.lang === "de";
+    if (this._selectedEvent) {
+      const t = this._selectedEvent;
+      return r`
+        <div class="card stack">
+          <span class="muted">${e ? "Woher kommt das?" : "Source details"}</span>
+          <h2>${t.name}</h2>
+          <div class="row">
+            <span class="badge badge-accent">${e ? "Ereignis · Notification" : "Notification event"}</span>
+            <span class="badge">${t.time_label}</span>
+            <span class="badge ${t.status === "sent" ? "badge-ok" : "badge-warn"}">${t.status}</span>
+          </div>
+          <p>${t.rendered_text || "–"}</p>
+          ${t.reason ? r`<p class="muted">${t.reason}</p>` : ""}
+          <button
+            class="btn-primary"
+            @click=${() => this.dispatchEvent(
+        new CustomEvent("navigate-tab", {
+          detail: { tab: "notifications" },
+          bubbles: !0,
+          composed: !0
+        })
+      )}
+          >
+            ${e ? "Notifications öffnen" : "Open notifications"}
+          </button>
+        </div>
+      `;
+    }
+    if (this._selectedBlock) {
+      const t = this._selectedBlock;
+      return r`
+        <div class="card stack">
+          <span class="muted">${e ? "Woher kommt das?" : "Source details"}</span>
+          <h2>${t.name}</h2>
+          <div class="row">
+            <span class="badge">
+              ${t.conditional ? e ? "Nur wenn Bedingung erfüllt" : "Conditional" : e ? "Dauerhaft" : "Continuous"}
+            </span>
+            <span class="badge badge-accent">
+              ${t.source_kind === "fleet_feed" ? "AWTRIX Fleet" : e ? "HA-Automation" : "HA Automation"}
+            </span>
+          </div>
+          ${t.entity_id ? r`<p class="muted">${e ? "Quelle:" : "Source:"} <code>${t.entity_id}</code></p>` : ""}
+          ${t.app_name ? r`<p class="muted">App: <code>${t.app_name}</code></p>` : ""}
+          ${t.duration_s ? r`<p class="muted">${e ? "Anzeigedauer:" : "Duration:"} <strong>${t.duration_s} s</strong></p>` : ""}
+
+          <div class="row">
+            ${t.source_kind === "fleet_feed" && t.feed_id ? r`
+                  <button @click=${() => this._pauseFeed(t.feed_id, !!t.paused_until)}>
+                    ${t.paused_until ? e ? "Fortsetzen" : "Resume" : e ? "Heute pausieren" : "Pause today"}
+                  </button>
+                  <button
+                    class="btn-primary"
+                    @click=${() => this.dispatchEvent(
+        new CustomEvent("open-feed-editor", {
+          detail: { feedId: t.feed_id },
+          bubbles: !0,
+          composed: !0
+        })
+      )}
+                  >
+                    ${e ? "Im Editor öffnen" : "Open in editor"}
+                  </button>
+                ` : t.edit_url ? r`
+                    <a class="btn btn-primary" href=${t.edit_url} target="_top">
+                      ${e ? "In Home Assistant öffnen" : "Open in Home Assistant"}
+                    </a>
+                  ` : ""}
+          </div>
+        </div>
+      `;
+    }
+    return r`
+      <div class="card stack">
+        <h3>${e ? "Woher kommt das?" : "Source inspector"}</h3>
+        <p class="muted">
+          ${e ? "Klicke links auf einen Balken oder ein lila Ereignis-Symbol, um Quelle, Entität und Steuerung zu sehen." : "Click any bar or purple event diamond on the left to inspect its source and controls."}
+        </p>
+      </div>
+    `;
+  }
+  render() {
+    const e = this.lang === "de";
+    return this._loading || !this._data ? r`<div class="card"><p class="muted">${e ? "Lade Zeitplan …" : "Loading schedule …"}</p></div>` : r`
+      <div class="stack">
+        <div class="between">
+          <div>
+            <h1>${e ? "Was läuft wann auf welcher Uhr?" : "What runs when on which clock?"}</h1>
+            <p class="muted">
+              ${this._data.date} · ${e ? "jetzt" : "now"} ${this._data.now_label} ·
+              ${this._data.deliveries_today} ${e ? "Versand-Ereignisse heute" : "deliveries today"}
+            </p>
+          </div>
+          <div class="row">
+            <span class="badge">
+              <span class="legend-dot" style="background:var(--af-primary);"></span>
+              ${e ? "Dauerhaft" : "Continuous"}
+            </span>
+            <span class="badge">
+              <span class="legend-dot" style="background:var(--af-warning);"></span>
+              ${e ? "Bedingt" : "Conditional"}
+            </span>
+            <span class="badge">
+              <span class="legend-dot" style="background:#a855f7;"></span>
+              ${e ? "Ereignis" : "Event"}
+            </span>
+            <button @click=${this._load}>↻</button>
+          </div>
+        </div>
+
+        <div class="timeline-layout">
+          <div class="card stack" style="gap:0;">
+            <div class="axis">
+              <span></span>
+              <span>00:00</span>
+              <span>04:00</span>
+              <span>08:00</span>
+              <span>12:00</span>
+              <span>16:00</span>
+              <span>20:00</span>
+            </div>
+
+            ${this._data.lanes.map(
+      (t) => r`
+                <div class="lane">
+                  <div>
+                    <strong>${t.room_code}</strong>
+                    <div class="muted" style="font-size:0.75rem;">${t.board_type}</div>
+                  </div>
+                  <div class="track">
+                    <div
+                      class="now-line"
+                      style="left:${this._pct(this._data.now_minute)}%"
+                      title=${this._data.now_label}
+                    ></div>
+
+                    ${t.blocks.length === 0 ? r`<span class="muted" style="padding:8px 12px;">${e ? "Nur Built-in-Apps" : "Built-in apps only"}</span>` : t.blocks.map((i) => {
+        var n;
+        const s = this._pct(i.start_min), a = Math.max(8, this._pct(i.end_min) - s);
+        return r`
+                            <div class="bar-row">
+                              <button
+                                class="bar ${i.conditional ? "conditional" : ""} ${((n = this._selectedBlock) == null ? void 0 : n.id) === i.id ? "selected" : ""}"
+                                style="left:${s}%; width:${a}%;"
+                                @click=${() => {
+          this._selectedEvent = null, this._selectedBlock = i;
+        }}
+                              >
+                                ${i.name}
+                              </button>
+                            </div>
+                          `;
+      })}
+
+                    ${t.events.map(
+        (i) => r`
+                        <button
+                          class="diamond"
+                          style="left:${this._pct(i.minute)}%"
+                          title="${i.time_label}: ${i.name}"
+                          aria-label="${i.time_label} ${i.name}"
+                          @click=${() => {
+          this._selectedBlock = null, this._selectedEvent = i;
+        }}
+                        ></button>
+                      `
+      )}
+                  </div>
+                </div>
+              `
+    )}
+
+            <div class="stack" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--af-border); gap:10px;">
+              <h3>${e ? "Gerade in der Rotation" : "Currently in rotation"}</h3>
+              ${this._data.lanes.map(
+      (t) => r`
+                  <div class="row">
+                    <strong style="min-width:44px;">${t.room_code}</strong>
+                    ${t.rotation.length === 0 ? r`<span class="muted">–</span>` : t.rotation.map(
+        (i) => r`
+                            <span class="badge ${i.origin === "pushed" ? "badge-accent" : ""}">
+                              ${i.name}
+                            </span>
+                          `
+      )}
+                  </div>
+                `
+    )}
+            </div>
+          </div>
+
+          <div>${this._renderInspector()}</div>
+        </div>
+      </div>
+    `;
+  }
+};
+O.styles = [
+  R,
+  D`
+      .timeline-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .axis {
+        display: grid;
+        grid-template-columns: 76px repeat(6, 1fr);
+        font-size: 0.78rem;
+        color: var(--af-muted);
+        margin-bottom: 8px;
+      }
+      .lane {
+        display: grid;
+        grid-template-columns: 76px 1fr;
+        gap: 10px;
+        align-items: stretch;
+        padding: 12px 0;
+        border-top: 1px solid var(--af-border);
+      }
+      .track {
+        position: relative;
+        min-height: 76px;
+        border-radius: 10px;
+        background: var(--af-surface);
+        overflow: hidden;
+        padding: 8px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .now-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--af-error);
+        z-index: 4;
+        pointer-events: none;
+      }
+      .bar-row {
+        position: relative;
+        height: 28px;
+      }
+      .bar {
+        position: absolute;
+        top: 0;
+        height: 26px;
+        border-radius: 8px;
+        padding: 0 8px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        cursor: pointer;
+        border: 1px solid var(--af-primary);
+        background: color-mix(in srgb, var(--af-primary) 18%, transparent);
+        color: var(--af-text);
+        min-height: 26px;
+      }
+      .bar.conditional {
+        border-style: dashed;
+        border-color: var(--af-warning);
+        background: color-mix(in srgb, var(--af-warning) 16%, transparent);
+      }
+      .bar.selected {
+        box-shadow: 0 0 0 2px var(--af-primary);
+      }
+      .diamond {
+        position: absolute;
+        bottom: 8px;
+        width: 14px;
+        height: 14px;
+        transform: translateX(-50%) rotate(45deg);
+        background: #a855f7;
+        border: 2px solid var(--af-card);
+        cursor: pointer;
+        z-index: 3;
+        min-height: 14px;
+        padding: 0;
+      }
+      .legend-dot {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        margin-right: 4px;
+      }
+      @media (max-width: 900px) {
+        .timeline-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    `
+];
+X([
+  g({ attribute: !1 })
+], O.prototype, "hass", 2);
+X([
+  g({ type: String })
+], O.prototype, "lang", 2);
+X([
+  c()
+], O.prototype, "_data", 2);
+X([
+  c()
+], O.prototype, "_loading", 2);
+X([
+  c()
+], O.prototype, "_selectedBlock", 2);
+X([
+  c()
+], O.prototype, "_selectedEvent", 2);
+O = X([
+  M("awtrix-timeline-view")
+], O);
+var Ee = Object.defineProperty, ze = Object.getOwnPropertyDescriptor, $ = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? ze(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && Ee(t, i, a), a;
+};
+let b = class extends P {
   constructor() {
     super(...arguments), this.lang = "de", this.areas = [], this.initialClock = null, this._step = 0, this._host = "", this._port = 80, this._currentAuthUser = "", this._currentAuthPass = "", this._inspecting = !1, this._inspectData = null, this._areaId = "", this._position = "", this._roomCode = "", this._deviceName = "", this._hostname = "", this._mqttPrefix = "", this._enableAuth = !0, this._suggestion = null, this._diff = null, this._applying = !1, this._applyResult = null, this._error = "";
   }
@@ -2077,7 +5088,7 @@ let _ = class extends S {
           label: this._roomCode ? `${this._roomCode.toUpperCase()} HIER` : "AWTRIX FLEET"
         }), this.dispatchEvent(
           new CustomEvent("toast", {
-            detail: { message: o(this.lang, "identifying") },
+            detail: { message: d(this.lang, "identifying") },
             bubbles: !0,
             composed: !0
           })
@@ -2151,49 +5162,49 @@ let _ = class extends S {
   render() {
     var i, s, a;
     const e = [
-      o(this.lang, "wizard_step_connect"),
-      o(this.lang, "wizard_step_room"),
-      o(this.lang, "wizard_step_review"),
-      o(this.lang, "wizard_step_done")
-    ], t = (i = this._inspectData) != null && i.is_adoption ? o(this.lang, "wizard_adopt_title") : o(this.lang, "wizard_title");
-    return l`
+      d(this.lang, "wizard_step_connect"),
+      d(this.lang, "wizard_step_room"),
+      d(this.lang, "wizard_step_review"),
+      d(this.lang, "wizard_step_done")
+    ], t = (i = this._inspectData) != null && i.is_adoption ? d(this.lang, "wizard_adopt_title") : d(this.lang, "wizard_title");
+    return r`
       <div class="card stack">
         <div class="between">
           <h2>${t}</h2>
-          <button class="btn-ghost" @click=${this._close} aria-label=${o(this.lang, "close")}>
-            ✕ ${o(this.lang, "close")}
+          <button class="btn-ghost" @click=${this._close} aria-label=${d(this.lang, "close")}>
+            ✕ ${d(this.lang, "close")}
           </button>
         </div>
 
         <div class="stepper" role="list">
           ${e.map(
-      (r, n) => l`
+      (n, o) => r`
               <span
                 role="listitem"
-                class="step-pill ${n === this._step ? "active" : n < this._step ? "done" : ""}"
+                class="step-pill ${o === this._step ? "active" : o < this._step ? "done" : ""}"
               >
-                ${r}
+                ${n}
               </span>
             `
     )}
         </div>
 
-        ${this._error ? l`<div class="banner banner-err">${this._error}</div>` : ""}
+        ${this._error ? r`<div class="banner banner-err">${this._error}</div>` : ""}
 
-        ${this._step === 0 ? l`
+        ${this._step === 0 ? r`
               <div class="stack">
                 <div class="field">
-                  <label for="wiz-ip">${o(this.lang, "wizard_ip_label")}</label>
+                  <label for="wiz-ip">${d(this.lang, "wizard_ip_label")}</label>
                   <input
                     id="wiz-ip"
                     type="text"
                     placeholder="192.168.99.157"
                     .value=${this._host}
-                    @input=${(r) => this._host = r.target.value}
+                    @input=${(n) => this._host = n.target.value}
                   />
                 </div>
                 <details>
-                  <summary>${o(this.lang, "settings_advanced")}</summary>
+                  <summary>${d(this.lang, "settings_advanced")}</summary>
                   <div class="stack" style="margin-top:12px;">
                     <div class="field">
                       <label for="wiz-port">HTTP-Port</label>
@@ -2201,7 +5212,7 @@ let _ = class extends S {
                         id="wiz-port"
                         type="number"
                         .value=${String(this._port)}
-                        @input=${(r) => this._port = Number(r.target.value) || 80}
+                        @input=${(n) => this._port = Number(n.target.value) || 80}
                       />
                     </div>
                     <div class="field">
@@ -2210,7 +5221,7 @@ let _ = class extends S {
                         id="wiz-auth-u"
                         type="text"
                         .value=${this._currentAuthUser}
-                        @input=${(r) => this._currentAuthUser = r.target.value}
+                        @input=${(n) => this._currentAuthUser = n.target.value}
                       />
                     </div>
                     <div class="field">
@@ -2219,7 +5230,7 @@ let _ = class extends S {
                         id="wiz-auth-p"
                         type="password"
                         .value=${this._currentAuthPass}
-                        @input=${(r) => this._currentAuthPass = r.target.value}
+                        @input=${(n) => this._currentAuthPass = n.target.value}
                       />
                     </div>
                   </div>
@@ -2230,14 +5241,14 @@ let _ = class extends S {
                     ?disabled=${this._inspecting || !this._host.trim()}
                     @click=${this._inspect}
                   >
-                    ${this._inspecting ? "…" : o(this.lang, "wizard_inspect_btn")}
+                    ${this._inspecting ? "…" : d(this.lang, "wizard_inspect_btn")}
                   </button>
-                  <button @click=${this._close}>${o(this.lang, "cancel")}</button>
+                  <button @click=${this._close}>${d(this.lang, "cancel")}</button>
                 </div>
               </div>
             ` : ""}
 
-        ${this._step === 1 && this._inspectData ? l`
+        ${this._step === 1 && this._inspectData ? r`
               <div class="stack">
                 <div class="banner banner-accent between">
                   <div>
@@ -2245,90 +5256,90 @@ let _ = class extends S {
                     · NG ${String(this._inspectData.device.version || "?")} · UID
                     <code>${this._inspectData.uid}</code>
                   </div>
-                  <button @click=${this._identify}>💡 ${o(this.lang, "identify")}</button>
+                  <button @click=${this._identify}>💡 ${d(this.lang, "identify")}</button>
                 </div>
 
                 <div class="field">
-                  <label for="wiz-area">${o(this.lang, "wizard_room_label")}</label>
+                  <label for="wiz-area">${d(this.lang, "wizard_room_label")}</label>
                   <select
                     id="wiz-area"
                     .value=${this._areaId}
-                    @change=${async (r) => {
-      this._areaId = r.target.value, await this._refreshSuggestion();
+                    @change=${async (n) => {
+      this._areaId = n.target.value, await this._refreshSuggestion();
     }}
                   >
                     <option value="">–</option>
                     ${this.areas.map(
-      (r) => l`<option value=${r.area_id}>${r.name}</option>`
+      (n) => r`<option value=${n.area_id}>${n.name}</option>`
     )}
                   </select>
                 </div>
 
                 <div class="field">
-                  <label for="wiz-pos">${o(this.lang, "wizard_position_label")}</label>
+                  <label for="wiz-pos">${d(this.lang, "wizard_position_label")}</label>
                   <input
                     id="wiz-pos"
                     type="text"
                     .value=${this._position}
-                    @input=${async (r) => {
-      this._position = r.target.value, await this._refreshSuggestion();
+                    @input=${async (n) => {
+      this._position = n.target.value, await this._refreshSuggestion();
     }}
                   />
                 </div>
 
                 <div class="field">
-                  <label for="wiz-name">${o(this.lang, "wizard_name_label")}</label>
+                  <label for="wiz-name">${d(this.lang, "wizard_name_label")}</label>
                   <input
                     id="wiz-name"
                     type="text"
                     .value=${this._deviceName}
-                    @input=${(r) => this._deviceName = r.target.value}
+                    @input=${(n) => this._deviceName = n.target.value}
                   />
                 </div>
 
                 <div class="field">
-                  <label for="wiz-prefix">${o(this.lang, "wizard_netname_label")}</label>
+                  <label for="wiz-prefix">${d(this.lang, "wizard_netname_label")}</label>
                   <input
                     id="wiz-prefix"
                     type="text"
                     .value=${this._mqttPrefix}
-                    @input=${(r) => {
-      const n = r.target.value;
-      this._mqttPrefix = n, this._hostname = n;
+                    @input=${(n) => {
+      const o = n.target.value;
+      this._mqttPrefix = o, this._hostname = o;
     }}
                   />
-                  <span class="muted">${o(this.lang, "wizard_netname_help")}</span>
+                  <span class="muted">${d(this.lang, "wizard_netname_help")}</span>
                 </div>
 
-                ${(s = this._suggestion) != null && s.collision ? l`<div class="banner banner-warn">
-                      ${o(this.lang, "wizard_collision_warn")}
+                ${(s = this._suggestion) != null && s.collision ? r`<div class="banner banner-warn">
+                      ${d(this.lang, "wizard_collision_warn")}
                     </div>` : ""}
 
                 <label class="checkbox-row">
                   <input
                     type="checkbox"
                     .checked=${this._enableAuth}
-                    @change=${(r) => this._enableAuth = r.target.checked}
+                    @change=${(n) => this._enableAuth = n.target.checked}
                   />
-                  <span>${o(this.lang, "wizard_auth_label")}</span>
+                  <span>${d(this.lang, "wizard_auth_label")}</span>
                 </label>
 
                 <div class="row">
-                  <button @click=${() => this._step = 0}>${o(this.lang, "back")}</button>
+                  <button @click=${() => this._step = 0}>${d(this.lang, "back")}</button>
                   <button
                     class="btn-primary"
                     ?disabled=${!this._mqttPrefix.trim() || !this._deviceName.trim()}
                     @click=${this._loadPlan}
                   >
-                    ${o(this.lang, "next")}
+                    ${d(this.lang, "next")}
                   </button>
                 </div>
               </div>
             ` : ""}
 
-        ${this._step === 2 && this._diff ? l`
+        ${this._step === 2 && this._diff ? r`
               <div class="stack">
-                <h3>${o(this.lang, "wizard_diff_title")}</h3>
+                <h3>${d(this.lang, "wizard_diff_title")}</h3>
                 <table class="diff-table">
                   <thead>
                     <tr>
@@ -2339,25 +5350,25 @@ let _ = class extends S {
                   </thead>
                   <tbody>
                     ${Object.entries(this._diff.system_changes).map(
-      ([r, n]) => l`
+      ([n, o]) => r`
                         <tr>
-                          <td><code>${r}</code></td>
-                          <td class="muted">${String(n.old ?? "–")}</td>
-                          <td><strong>${String(n.new ?? "–")}</strong></td>
+                          <td><code>${n}</code></td>
+                          <td class="muted">${String(o.old ?? "–")}</td>
+                          <td><strong>${String(o.new ?? "–")}</strong></td>
                         </tr>
                       `
     )}
                   </tbody>
                 </table>
 
-                ${this._diff.migration_warnings.length > 0 ? l`
+                ${this._diff.migration_warnings.length > 0 ? r`
                       <div class="banner banner-warn stack">
-                        <strong>${o(this.lang, "wizard_migration_warn")}</strong>
+                        <strong>${d(this.lang, "wizard_migration_warn")}</strong>
                         ${this._diff.migration_warnings.map(
-      (r) => l`
+      (n) => r`
                             <div class="between">
-                              <span>${r.name} (<code>${r.old_prefix}</code>)</span>
-                              <a class="btn" href=${r.edit_url}>${o(this.lang, "inventory_open_editor")}</a>
+                              <span>${n.name} (<code>${n.old_prefix}</code>)</span>
+                              <a class="btn" href=${n.edit_url}>${d(this.lang, "inventory_open_editor")}</a>
                             </div>
                           `
     )}
@@ -2366,36 +5377,36 @@ let _ = class extends S {
 
                 <div class="row">
                   <button @click=${() => this._step = 1} ?disabled=${this._applying}>
-                    ${o(this.lang, "back")}
+                    ${d(this.lang, "back")}
                   </button>
                   <button class="btn-primary" ?disabled=${this._applying} @click=${this._apply}>
-                    ${this._applying ? o(this.lang, "wizard_applying") : o(this.lang, "wizard_apply_btn")}
+                    ${this._applying ? d(this.lang, "wizard_applying") : d(this.lang, "wizard_apply_btn")}
                   </button>
                 </div>
               </div>
             ` : ""}
 
-        ${this._step === 3 && this._applyResult ? l`
+        ${this._step === 3 && this._applyResult ? r`
               <div class="stack">
-                ${this._applyResult.ok ? l`
+                ${this._applyResult.ok ? r`
                       <div class="banner banner-accent">
-                        <strong>✓ ${o(this.lang, "wizard_success")}</strong>
-                        ${(a = this._applyResult.cleaned_mqtt_entities) != null && a.length ? l`<p class="muted" style="margin-top:6px;">
+                        <strong>✓ ${d(this.lang, "wizard_success")}</strong>
+                        ${(a = this._applyResult.cleaned_mqtt_entities) != null && a.length ? r`<p class="muted" style="margin-top:6px;">
                               Bereinigte Alt-Einträge:
                               ${this._applyResult.cleaned_mqtt_entities.join(", ")}
                             </p>` : ""}
                       </div>
-                    ` : l`
+                    ` : r`
                       <div class="banner banner-err">
                         <strong>${this._applyResult.error || "Fehler"}</strong>
-                        ${this._applyResult.rolled_back ? l`<p style="margin-top:6px;">
-                              ${o(this.lang, "wizard_rollback")}
+                        ${this._applyResult.rolled_back ? r`<p style="margin-top:6px;">
+                              ${d(this.lang, "wizard_rollback")}
                             </p>` : ""}
                       </div>
                     `}
                 <div class="row">
                   <button class="btn-primary" @click=${this._close}>
-                    ${o(this.lang, "close")}
+                    ${d(this.lang, "close")}
                   </button>
                 </div>
               </div>
@@ -2404,9 +5415,9 @@ let _ = class extends S {
     `;
   }
 };
-_.styles = [
-  J,
-  I`
+b.styles = [
+  R,
+  D`
       .stepper {
         display: flex;
         gap: 8px;
@@ -2455,90 +5466,90 @@ _.styles = [
       }
     `
 ];
-g([
-  u({ attribute: !1 })
-], _.prototype, "hass", 2);
-g([
-  u({ type: String })
-], _.prototype, "lang", 2);
-g([
-  u({ attribute: !1 })
-], _.prototype, "areas", 2);
-g([
-  u({ attribute: !1 })
-], _.prototype, "initialClock", 2);
-g([
-  h()
-], _.prototype, "_step", 2);
-g([
-  h()
-], _.prototype, "_host", 2);
-g([
-  h()
-], _.prototype, "_port", 2);
-g([
-  h()
-], _.prototype, "_currentAuthUser", 2);
-g([
-  h()
-], _.prototype, "_currentAuthPass", 2);
-g([
-  h()
-], _.prototype, "_inspecting", 2);
-g([
-  h()
-], _.prototype, "_inspectData", 2);
-g([
-  h()
-], _.prototype, "_areaId", 2);
-g([
-  h()
-], _.prototype, "_position", 2);
-g([
-  h()
-], _.prototype, "_roomCode", 2);
-g([
-  h()
-], _.prototype, "_deviceName", 2);
-g([
-  h()
-], _.prototype, "_hostname", 2);
-g([
-  h()
-], _.prototype, "_mqttPrefix", 2);
-g([
-  h()
-], _.prototype, "_enableAuth", 2);
-g([
-  h()
-], _.prototype, "_suggestion", 2);
-g([
-  h()
-], _.prototype, "_diff", 2);
-g([
-  h()
-], _.prototype, "_applying", 2);
-g([
-  h()
-], _.prototype, "_applyResult", 2);
-g([
-  h()
-], _.prototype, "_error", 2);
-_ = g([
-  L("awtrix-wizard-view")
-], _);
-var le = Object.defineProperty, de = Object.getOwnPropertyDescriptor, z = (e, t, i, s) => {
-  for (var a = s > 1 ? void 0 : s ? de(t, i) : t, r = e.length - 1, n; r >= 0; r--)
-    (n = e[r]) && (a = (s ? n(t, i, a) : n(a)) || a);
-  return s && a && le(t, i, a), a;
+$([
+  g({ attribute: !1 })
+], b.prototype, "hass", 2);
+$([
+  g({ type: String })
+], b.prototype, "lang", 2);
+$([
+  g({ attribute: !1 })
+], b.prototype, "areas", 2);
+$([
+  g({ attribute: !1 })
+], b.prototype, "initialClock", 2);
+$([
+  c()
+], b.prototype, "_step", 2);
+$([
+  c()
+], b.prototype, "_host", 2);
+$([
+  c()
+], b.prototype, "_port", 2);
+$([
+  c()
+], b.prototype, "_currentAuthUser", 2);
+$([
+  c()
+], b.prototype, "_currentAuthPass", 2);
+$([
+  c()
+], b.prototype, "_inspecting", 2);
+$([
+  c()
+], b.prototype, "_inspectData", 2);
+$([
+  c()
+], b.prototype, "_areaId", 2);
+$([
+  c()
+], b.prototype, "_position", 2);
+$([
+  c()
+], b.prototype, "_roomCode", 2);
+$([
+  c()
+], b.prototype, "_deviceName", 2);
+$([
+  c()
+], b.prototype, "_hostname", 2);
+$([
+  c()
+], b.prototype, "_mqttPrefix", 2);
+$([
+  c()
+], b.prototype, "_enableAuth", 2);
+$([
+  c()
+], b.prototype, "_suggestion", 2);
+$([
+  c()
+], b.prototype, "_diff", 2);
+$([
+  c()
+], b.prototype, "_applying", 2);
+$([
+  c()
+], b.prototype, "_applyResult", 2);
+$([
+  c()
+], b.prototype, "_error", 2);
+b = $([
+  M("awtrix-wizard-view")
+], b);
+var Ie = Object.defineProperty, Ce = Object.getOwnPropertyDescriptor, U = (e, t, i, s) => {
+  for (var a = s > 1 ? void 0 : s ? Ce(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+    (o = e[n]) && (a = (s ? o(t, i, a) : o(a)) || a);
+  return s && a && Ie(t, i, a), a;
 };
-let x = class extends S {
+let I = class extends P {
   constructor() {
-    super(...arguments), this.narrow = !1, this._tab = "clocks", this._fleet = null, this._loading = !0, this._scanning = !1, this._selectedClockUid = null, this._wizardOpen = !1, this._wizardClock = null, this._toast = null, this._confirm = null, this._initialized = !1;
+    super(...arguments), this.narrow = !1, this._tab = "clocks", this._fleet = null, this._loading = !0, this._scanning = !1, this._selectedClockUid = null, this._editFeedId = null, this._wizardOpen = !1, this._wizardClock = null, this._toast = null, this._confirm = null, this._initialized = !1;
   }
   get _lang() {
     var e;
-    return Jt((e = this.hass) == null ? void 0 : e.language);
+    return le((e = this.hass) == null ? void 0 : e.language);
   }
   connectedCallback() {
     super.connectedCallback(), this.hass && !this._initialized && (this._initialized = !0, this._loadFleet());
@@ -2576,7 +5587,7 @@ let x = class extends S {
         host: e.host,
         port: e.port,
         label: e.room_code ? e.room_code.toUpperCase() : "AWTRIX"
-      }), this._showToast(`💡 ${e.device_name || e.hostname}: ${o(this._lang, "identifying")}`);
+      }), this._showToast(`💡 ${e.device_name || e.hostname}: ${d(this._lang, "identifying")}`);
     } catch (t) {
       this._showToast(t instanceof Error ? t.message : String(t), !0);
     }
@@ -2588,9 +5599,9 @@ let x = class extends S {
   }
   _renderClocksTab() {
     if (!this._fleet)
-      return l`<div class="card"><p class="muted">Lade AWTRIX Fleet …</p></div>`;
+      return r`<div class="card"><p class="muted">Lade AWTRIX Fleet …</p></div>`;
     if (this._wizardOpen)
-      return l`
+      return r`
         <awtrix-wizard-view
           .hass=${this.hass}
           .lang=${this._lang}
@@ -2607,7 +5618,7 @@ let x = class extends S {
     if (this._selectedClockUid) {
       const e = this._fleet.clocks.find((t) => t.uid === this._selectedClockUid);
       if (e)
-        return l`
+        return r`
           <awtrix-clock-detail-view
             .hass=${this.hass}
             .lang=${this._lang}
@@ -2618,11 +5629,11 @@ let x = class extends S {
           ></awtrix-clock-detail-view>
         `;
     }
-    return l`
+    return r`
       <div class="stack">
         <div class="between">
           <div>
-            <h1>${o(this._lang, "nav_clocks")}</h1>
+            <h1>${d(this._lang, "nav_clocks")}</h1>
             <p class="muted">
               ${this._fleet.clocks.length} verwaltet
               ${this._fleet.inbox.length > 0 ? ` · ${this._fleet.inbox.length} neu entdeckt` : ""}
@@ -2630,7 +5641,7 @@ let x = class extends S {
           </div>
           <div class="row">
             <button ?disabled=${this._scanning} @click=${this._scanNetwork}>
-              🔍 ${this._scanning ? o(this._lang, "scanning") : o(this._lang, "scan_network")}
+              🔍 ${this._scanning ? d(this._lang, "scanning") : d(this._lang, "scan_network")}
             </button>
             <button
               class="btn-primary"
@@ -2638,19 +5649,19 @@ let x = class extends S {
       this._wizardClock = null, this._wizardOpen = !0;
     }}
             >
-              + ${o(this._lang, "add_clock_manual")}
+              + ${d(this._lang, "add_clock_manual")}
             </button>
           </div>
         </div>
 
-        ${this._fleet.inbox.length > 0 ? l`
+        ${this._fleet.inbox.length > 0 ? r`
               <div class="banner banner-accent stack">
                 <div>
-                  <h2>${o(this._lang, "inbox_title")} (${this._fleet.inbox.length})</h2>
-                  <p class="muted">${o(this._lang, "inbox_subtitle")}</p>
+                  <h2>${d(this._lang, "inbox_title")} (${this._fleet.inbox.length})</h2>
+                  <p class="muted">${d(this._lang, "inbox_subtitle")}</p>
                 </div>
                 ${this._fleet.inbox.map(
-      (e) => l`
+      (e) => r`
                     <div class="inbox-item">
                       <div>
                         <strong>${e.hostname || e.mqtt_prefix || e.host || e.uid}</strong>
@@ -2669,7 +5680,7 @@ let x = class extends S {
         this._wizardClock = e, this._wizardOpen = !0;
       }}
                       >
-                        ${e.mqtt_prefix ? o(this._lang, "adopt_btn") : o(this._lang, "setup_btn")}
+                        ${e.mqtt_prefix ? d(this._lang, "adopt_btn") : d(this._lang, "setup_btn")}
                       </button>
                     </div>
                   `
@@ -2677,14 +5688,14 @@ let x = class extends S {
               </div>
             ` : ""}
 
-        ${this._fleet.clocks.length === 0 ? l`
+        ${this._fleet.clocks.length === 0 ? r`
               <div class="card stack">
-                <h2>${o(this._lang, "empty_title")}</h2>
-                <p class="muted">${o(this._lang, "empty_desc")}</p>
+                <h2>${d(this._lang, "empty_title")}</h2>
+                <p class="muted">${d(this._lang, "empty_desc")}</p>
                 <div class="stack" style="gap:8px;">
-                  <p>${o(this._lang, "empty_step1")}</p>
-                  <p>${o(this._lang, "empty_step2")}</p>
-                  <p>${o(this._lang, "empty_step3")}</p>
+                  <p>${d(this._lang, "empty_step1")}</p>
+                  <p>${d(this._lang, "empty_step2")}</p>
+                  <p>${d(this._lang, "empty_step3")}</p>
                 </div>
                 <div class="row">
                   <a
@@ -2693,19 +5704,19 @@ let x = class extends S {
                     target="_blank"
                     rel="noopener"
                   >
-                    ${o(this._lang, "open_flasher")} ↗
+                    ${d(this._lang, "open_flasher")} ↗
                   </a>
                   <button class="btn-primary" @click=${this._scanNetwork}>
-                    🔍 ${o(this._lang, "scan_network")}
+                    🔍 ${d(this._lang, "scan_network")}
                   </button>
                 </div>
               </div>
-            ` : l`
+            ` : r`
               <div class="grid-2">
                 ${this._fleet.clocks.map(
       (e) => {
         var t, i;
-        return l`
+        return r`
                     <article class="card card-hover clock-card">
                       <div class="between">
                         <div>
@@ -2716,7 +5727,7 @@ let x = class extends S {
                         </div>
                         <span class="badge ${e.online ? "badge-ok" : "badge-err"}">
                           <span class="dot"></span>
-                          ${e.online ? o(this._lang, "online") : o(this._lang, "offline")}
+                          ${e.online ? d(this._lang, "online") : d(this._lang, "offline")}
                         </span>
                       </div>
 
@@ -2731,23 +5742,23 @@ let x = class extends S {
                       <div class="row">
                         <span class="badge ${e.update_available ? "badge-warn" : "badge-ok"}">
                           NG ${e.version || "?"}
-                          ${e.update_available ? ` · ${o(this._lang, "update_available")}` : ""}
+                          ${e.update_available ? ` · ${d(this._lang, "update_available")}` : ""}
                         </span>
-                        ${e.auth_enabled ? l`<span class="badge badge-ok">🔒 Auth</span>` : ""}
-                        ${e.active_app_sources.length > 0 ? l`<span class="badge badge-accent">
-                              ${o(this._lang, "source_label")}: ${e.active_app_sources[0].name}
+                        ${e.auth_enabled ? r`<span class="badge badge-ok">🔒 Auth</span>` : ""}
+                        ${e.active_app_sources.length > 0 ? r`<span class="badge badge-accent">
+                              ${d(this._lang, "source_label")}: ${e.active_app_sources[0].name}
                             </span>` : ""}
                       </div>
 
                       <div class="between">
                         <button @click=${() => void this._identifyClock(e)}>
-                          💡 ${o(this._lang, "identify")}
+                          💡 ${d(this._lang, "identify")}
                         </button>
                         <button
                           class="btn-primary"
                           @click=${() => this._selectedClockUid = e.uid}
                         >
-                          ${o(this._lang, "details")} →
+                          ${d(this._lang, "details")} →
                         </button>
                       </div>
                     </article>
@@ -2759,32 +5770,28 @@ let x = class extends S {
       </div>
     `;
   }
-  _renderPlaceholder(e, t) {
-    return l`
-      <div class="card stack" style="max-width:720px;">
-        <div class="between">
-          <h1>${o(this._lang, e)}</h1>
-          <span class="badge badge-accent">${o(this._lang, "phase2_badge")}</span>
-        </div>
-        <p class="muted">${o(this._lang, t)}</p>
-      </div>
-    `;
-  }
   render() {
+    var t, i, s, a;
     const e = [
-      { id: "clocks", label: o(this._lang, "nav_clocks") },
-      { id: "content", label: o(this._lang, "nav_content") },
-      { id: "notifications", label: o(this._lang, "nav_notifications") },
-      { id: "schedule", label: o(this._lang, "nav_schedule") },
-      { id: "icons", label: o(this._lang, "nav_icons") },
-      { id: "settings", label: o(this._lang, "nav_settings") }
+      { id: "clocks", label: d(this._lang, "nav_clocks") },
+      { id: "content", label: d(this._lang, "nav_content") },
+      { id: "notifications", label: d(this._lang, "nav_notifications") },
+      { id: "schedule", label: d(this._lang, "nav_schedule") },
+      { id: "icons", label: d(this._lang, "nav_icons") },
+      { id: "settings", label: d(this._lang, "nav_settings") }
     ];
-    return l`
+    return r`
       <div
         class="shell"
-        @toast=${(t) => this._showToast(t.detail.message, !!t.detail.isError)}
-        @request-confirm=${(t) => this._confirm = t.detail}
+        @toast=${(n) => this._showToast(n.detail.message, !!n.detail.isError)}
+        @request-confirm=${(n) => this._confirm = n.detail}
         @refresh-fleet=${() => void this._loadFleet()}
+        @navigate-tab=${(n) => {
+      this._tab = n.detail.tab;
+    }}
+        @open-feed-editor=${(n) => {
+      this._editFeedId = n.detail.feedId, this._tab = "content";
+    }}
       >
         <header>
           <div class="brand">
@@ -2792,19 +5799,19 @@ let x = class extends S {
               <span></span><span></span><span></span><span></span>
               <span></span><span></span><span></span><span></span>
             </div>
-            <span>${o(this._lang, "brand")}</span>
+            <span>${d(this._lang, "brand")}</span>
           </div>
           <nav aria-label="AWTRIX Fleet Navigation">
             ${e.map(
-      (t) => l`
+      (n) => r`
                 <button
-                  class="nav-btn ${this._tab === t.id ? "active" : ""}"
-                  aria-current=${this._tab === t.id ? "page" : "false"}
+                  class="nav-btn ${this._tab === n.id ? "active" : ""}"
+                  aria-current=${this._tab === n.id ? "page" : "false"}
                   @click=${() => {
-        this._tab = t.id, t.id !== "clocks" && (this._selectedClockUid = null, this._wizardOpen = !1);
+        this._tab = n.id, this._editFeedId = null, n.id !== "clocks" && (this._selectedClockUid = null, this._wizardOpen = !1);
       }}
                 >
-                  ${t.label}
+                  ${n.label}
                 </button>
               `
     )}
@@ -2812,7 +5819,32 @@ let x = class extends S {
         </header>
 
         <main>
-          ${this._loading && !this._fleet ? l`<div class="card"><p class="muted">Lade …</p></div>` : this._tab === "clocks" ? this._renderClocksTab() : this._tab === "content" ? l`<awtrix-inventory-view .hass=${this.hass} .lang=${this._lang}></awtrix-inventory-view>` : this._tab === "notifications" ? this._renderPlaceholder("phase2_notif_title", "phase2_notif_desc") : this._tab === "schedule" ? this._renderPlaceholder("phase2_schedule_title", "phase2_schedule_desc") : this._tab === "icons" ? this._renderPlaceholder("phase2_icons_title", "phase2_icons_desc") : this._fleet ? l`
+          ${this._loading && !this._fleet ? r`<div class="card"><p class="muted">Lade …</p></div>` : this._tab === "clocks" ? this._renderClocksTab() : this._tab === "content" ? r`
+                    <awtrix-feeds-view
+                      .hass=${this.hass}
+                      .lang=${this._lang}
+                      .clocks=${((t = this._fleet) == null ? void 0 : t.clocks) || []}
+                      .expertMode=${!!((i = this._fleet) != null && i.options.expert_mode)}
+                      .editFeedId=${this._editFeedId}
+                    ></awtrix-feeds-view>
+                  ` : this._tab === "notifications" ? r`
+                      <awtrix-notifications-view
+                        .hass=${this.hass}
+                        .lang=${this._lang}
+                        .clocks=${((s = this._fleet) == null ? void 0 : s.clocks) || []}
+                        .expertMode=${!!((a = this._fleet) != null && a.options.expert_mode)}
+                      ></awtrix-notifications-view>
+                    ` : this._tab === "schedule" ? r`
+                        <awtrix-timeline-view
+                          .hass=${this.hass}
+                          .lang=${this._lang}
+                        ></awtrix-timeline-view>
+                      ` : this._tab === "icons" ? r`
+                          <awtrix-icons-view
+                            .hass=${this.hass}
+                            .lang=${this._lang}
+                          ></awtrix-icons-view>
+                        ` : this._fleet ? r`
                             <awtrix-settings-view
                               .hass=${this.hass}
                               .lang=${this._lang}
@@ -2822,28 +5854,28 @@ let x = class extends S {
                           ` : ""}
         </main>
 
-        ${this._toast ? l`<div class="toast ${this._toast.isError ? "error" : ""}" role="status">
+        ${this._toast ? r`<div class="toast ${this._toast.isError ? "error" : ""}" role="status">
               ${this._toast.message}
             </div>` : ""}
 
-        ${this._confirm ? l`
+        ${this._confirm ? r`
               <div class="modal-backdrop" role="dialog" aria-modal="true">
                 <div class="card modal-card stack">
-                  <h2>${o(this._lang, "confirm_title")}</h2>
+                  <h2>${d(this._lang, "confirm_title")}</h2>
                   <p style="white-space:pre-line;">${this._confirm.message}</p>
                   <div class="row" style="justify-content:flex-end;">
                     <button @click=${() => this._confirm = null}>
-                      ${o(this._lang, "confirm_cancel")}
+                      ${d(this._lang, "confirm_cancel")}
                     </button>
                     <button
                       class="btn-primary"
                       @click=${() => {
-      var i;
-      const t = (i = this._confirm) == null ? void 0 : i.onConfirm;
-      this._confirm = null, t == null || t();
+      var o;
+      const n = (o = this._confirm) == null ? void 0 : o.onConfirm;
+      this._confirm = null, n == null || n();
     }}
                     >
-                      ${o(this._lang, "confirm_ok")}
+                      ${d(this._lang, "confirm_ok")}
                     </button>
                   </div>
                 </div>
@@ -2853,9 +5885,9 @@ let x = class extends S {
     `;
   }
 };
-x.styles = [
-  J,
-  I`
+I.styles = [
+  R,
+  D`
       :host {
         min-height: 100vh;
         background: var(--af-bg);
@@ -2986,42 +6018,45 @@ x.styles = [
       }
     `
 ];
-z([
-  u({ attribute: !1 })
-], x.prototype, "hass", 2);
-z([
-  u({ type: Boolean })
-], x.prototype, "narrow", 2);
-z([
-  h()
-], x.prototype, "_tab", 2);
-z([
-  h()
-], x.prototype, "_fleet", 2);
-z([
-  h()
-], x.prototype, "_loading", 2);
-z([
-  h()
-], x.prototype, "_scanning", 2);
-z([
-  h()
-], x.prototype, "_selectedClockUid", 2);
-z([
-  h()
-], x.prototype, "_wizardOpen", 2);
-z([
-  h()
-], x.prototype, "_wizardClock", 2);
-z([
-  h()
-], x.prototype, "_toast", 2);
-z([
-  h()
-], x.prototype, "_confirm", 2);
-x = z([
-  L("awtrix-fleet-panel")
-], x);
+U([
+  g({ attribute: !1 })
+], I.prototype, "hass", 2);
+U([
+  g({ type: Boolean })
+], I.prototype, "narrow", 2);
+U([
+  c()
+], I.prototype, "_tab", 2);
+U([
+  c()
+], I.prototype, "_fleet", 2);
+U([
+  c()
+], I.prototype, "_loading", 2);
+U([
+  c()
+], I.prototype, "_scanning", 2);
+U([
+  c()
+], I.prototype, "_selectedClockUid", 2);
+U([
+  c()
+], I.prototype, "_editFeedId", 2);
+U([
+  c()
+], I.prototype, "_wizardOpen", 2);
+U([
+  c()
+], I.prototype, "_wizardClock", 2);
+U([
+  c()
+], I.prototype, "_toast", 2);
+U([
+  c()
+], I.prototype, "_confirm", 2);
+I = U([
+  M("awtrix-fleet-panel")
+], I);
 export {
-  x as AwtrixFleetPanel
+  I as AwtrixFleetPanel
 };
