@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import UTC, datetime
+import os
 from pathlib import Path
+import tempfile
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -36,6 +39,7 @@ class FleetConfigStore:
         self._hass = hass
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
         self._yaml_mirror_path = yaml_mirror_path
+        self._write_lock = asyncio.Lock()
         self._data: dict[str, Any] = {
             "version": STORAGE_VERSION,
             "clocks": {},
@@ -57,12 +61,17 @@ class FleetConfigStore:
 
     async def async_save(self, data: dict[str, Any]) -> None:
         """Persist fleet config to HA Store and write secret-free YAML mirror."""
-        self._data = data
-        await self._store.async_save(data)
-        await self.async_write_yaml_mirror()
+        async with self._write_lock:
+            self._data = data
+            await self._store.async_save(data)
+            await self._async_write_yaml_mirror_unlocked()
 
     async def async_write_yaml_mirror(self) -> None:
         """Write an atomic read-only YAML mirror without any secrets."""
+        async with self._write_lock:
+            await self._async_write_yaml_mirror_unlocked()
+
+    async def _async_write_yaml_mirror_unlocked(self) -> None:
         sanitized = _strip_secrets(self._data)
         mirror_doc = {
             "generated_at": datetime.now(UTC).isoformat(),
@@ -83,6 +92,13 @@ class FleetConfigStore:
             sort_keys=True,
             default_flow_style=False,
         )
-        tmp_path = self._yaml_mirror_path.with_suffix(".yaml.tmp")
-        tmp_path.write_text(content, encoding="utf-8")
-        tmp_path.replace(self._yaml_mirror_path)
+        fd, tmp_name = tempfile.mkstemp(
+            prefix=".config_", suffix=".yaml.tmp", dir=str(self._yaml_mirror_path.parent)
+        )
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                handle.write(content)
+            Path(tmp_name).replace(self._yaml_mirror_path)
+        except Exception:
+            Path(tmp_name).unlink(missing_ok=True)
+            raise

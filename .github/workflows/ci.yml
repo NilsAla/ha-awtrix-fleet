@@ -56,3 +56,5 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
+          # Remove ignore once repo description, GitHub topics, and LICENSE are chosen
+          ignore: "topics description license"
