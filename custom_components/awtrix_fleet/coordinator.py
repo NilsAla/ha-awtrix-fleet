@@ -263,8 +263,10 @@ class FleetManager:
             title=clock.device_name or clock.hostname or uid,
             unique_id=uid,
         )
-        self.hass.config_entries.async_add_subentry(self.entry, subentry)
         clock.subentry_id = subentry.subentry_id
+        self.clocks[uid] = clock
+        self.states.setdefault(uid, ClockRuntimeState(uid=uid))
+        self.hass.config_entries.async_add_subentry(self.entry, subentry)
         self.discovery.remove_from_inbox(uid=uid, host=clock.host, prefix=clock.mqtt_prefix)
         await self._async_attach_clock(clock)
         await self.async_sync_config_mirror()
