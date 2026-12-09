@@ -17,10 +17,6 @@ Home-Assistant-Integration, um mehrere [AWTRIX NG](https://github.com/Blueforcer
 
 Start: [`AGENTS.md`](AGENTS.md) → [`docs/PROMPT.md`](docs/PROMPT.md). UI-Entwurf: [`docs/ui/`](docs/ui/).
 
-## Danksagung
-
-[Awtrix Studio](https://github.com/3615nulsi/ha-awtrix-studio) (MIT) dient als Referenz. Übernommener Code ist im Datei-Header und in `NOTICE` gekennzeichnet.
-
 ## Lizenz
 
 Noch offen (Repo vorerst privat).
