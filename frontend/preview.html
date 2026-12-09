@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AWTRIX Fleet Panel Preview</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--primary-background-color);
+        color: var(--primary-text-color);
+      }
+      :root[data-theme="dark"] {
+        --primary-background-color: #111111;
+        --card-background-color: #1c1c1c;
+        --secondary-background-color: #24262b;
+        --primary-text-color: #e1e1e1;
+        --secondary-text-color: #9b9b9b;
+        --primary-color: #03a9f4;
+        --text-primary-color: #ffffff;
+        --divider-color: rgba(225, 225, 225, 0.14);
+        --success-color: #4caf50;
+        --warning-color: #ffa726;
+        --error-color: #ef5350;
+        --ha-card-border-radius: 12px;
+      }
+      :root[data-theme="light"] {
+        --primary-background-color: #fafafa;
+        --card-background-color: #ffffff;
+        --secondary-background-color: #f1f3f5;
+        --primary-text-color: #212121;
+        --secondary-text-color: #5f6368;
+        --primary-color: #0288d1;
+        --text-primary-color: #ffffff;
+        --divider-color: rgba(0, 0, 0, 0.12);
+        --success-color: #2e7d32;
+        --warning-color: #e65100;
+        --error-color: #c62828;
+        --ha-card-border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <awtrix-fleet-panel id="panel"></awtrix-fleet-panel>
+    <script type="module">
+      import "../custom_components/awtrix_fleet/frontend/dist/awtrix-fleet-panel.js";
+
+      const params = new URLSearchParams(window.location.search);
+      const theme = params.get("theme") === "light" ? "light" : "dark";
+      const lang = params.get("lang") || "de";
+      document.documentElement.dataset.theme = theme;
+
+      const mockFleet = {
+        clocks: [
+          {
+            uid: "e8db841e8148",
+            host: "192.168.99.157",
+            port: 80,
+            room_code: "bu",
+            position: "",
+            area_id: "buro",
+            device_name: "BU AWTRIX Ulanzi",
+            hostname: "bu-awtrix",
+            mqtt_prefix: "bu-awtrix",
+            auth_enabled: true,
+            slug: "bu",
+            online: true,
+            last_seen: "2026-12-09T21:15:00Z",
+            version: "1.1.2",
+            latest_version: "1.3.0",
+            update_available: true,
+            ota_asset: "firmware-awtrix-ng.bin",
+            ota_supported: true,
+            breaking_warning:
+              "Update von <1.2.2 auf >=1.2.2 setzt Lautstärken auf 60 zurück (vorher stummgeschaltete Uhren machen wieder Ton).",
+            display_size: [32, 8],
+            active_app: "buero_temp",
+            active_app_sources: [
+              {
+                entity_id: "automation.bu_awtrix_raumklima_anzeige",
+                name: "BU AWTRIX – Raumklima Anzeige",
+                kind: "automation",
+                edit_url: "/config/automation/edit/1787820000001",
+                enabled: true,
+              },
+            ],
+            apps: [
+              { name: "Time", type: "builtin", enabled: true, sources: [] },
+              {
+                name: "buero_temp",
+                type: "pushed",
+                enabled: true,
+                sources: [
+                  {
+                    entity_id: "automation.bu_awtrix_raumklima_anzeige",
+                    name: "BU AWTRIX – Raumklima Anzeige",
+                    kind: "automation",
+                    edit_url: "/config/automation/edit/1787820000001",
+                    enabled: true,
+                  },
+                ],
+              },
+              { name: "Date", type: "builtin", enabled: true, sources: [] },
+            ],
+            device: { version: "1.1.2", wifiRssi: -56, temperature: 22.1, humidity: 46 },
+            settings: { brightness: 95, transitionEffect: "Slide" },
+            capabilities: { display: { width: 32, height: 8 }, sensors: { light: true } },
+            last_error: null,
+            command_errors: {},
+            reboot_count: 0,
+            web_ui_url: "http://192.168.99.157",
+          },
+          {
+            uid: "8c4f0005e9e8",
+            host: "192.168.99.158",
+            port: 80,
+            room_code: "ki",
+            position: "",
+            area_id: "kuche",
+            device_name: "KI AWTRIX Ulanzi",
+            hostname: "ki-awtrix",
+            mqtt_prefix: "ki-awtrix",
+            auth_enabled: true,
+            slug: "ki",
+            online: true,
+            last_seen: "2026-12-09T21:15:00Z",
+            version: "1.3.0",
+            latest_version: "1.3.0",
+            update_available: false,
+            ota_asset: "firmware-awtrix-ng.bin",
+            ota_supported: true,
+            breaking_warning: "",
+            display_size: [32, 8],
+            active_app: "kueche_temp",
+            active_app_sources: [
+              {
+                entity_id: "automation.ki_awtrix_raumklima_anzeige",
+                name: "KI AWTRIX – Raumklima Anzeige",
+                kind: "automation",
+                edit_url: "/config/automation/edit/1787833713226",
+                enabled: true,
+              },
+            ],
+            apps: [],
+            device: { version: "1.3.0", wifiRssi: -62 },
+            settings: { brightness: 110 },
+            capabilities: { display: { width: 32, height: 8 } },
+            last_error: null,
+            command_errors: {},
+            reboot_count: 0,
+            web_ui_url: "http://192.168.99.158",
+          },
+          {
+            uid: "e8db841e68e0",
+            host: "192.168.99.159",
+            port: 80,
+            room_code: "wz",
+            position: "",
+            area_id: "wohnzimmer",
+            device_name: "WZ AWTRIX Ulanzi",
+            hostname: "wz-awtrix",
+            mqtt_prefix: "wz-awtrix",
+            auth_enabled: true,
+            slug: "wz",
+            online: true,
+            last_seen: "2026-12-09T21:15:00Z",
+            version: "1.3.0",
+            latest_version: "1.3.0",
+            update_available: false,
+            ota_asset: "firmware-awtrix-ng.bin",
+            ota_supported: true,
+            breaking_warning: "",
+            display_size: [32, 8],
+            active_app: "Time",
+            active_app_sources: [],
+            apps: [],
+            device: { version: "1.3.0", wifiRssi: -52 },
+            settings: { brightness: 85 },
+            capabilities: { display: { width: 32, height: 8 } },
+            last_error: null,
+            command_errors: {},
+            reboot_count: 0,
+            web_ui_url: "http://192.168.99.159",
+          },
+        ],
+        inbox: [
+          {
+            uid: "a4cf12ab34cd",
+            host: "192.168.99.160",
+            port: 80,
+            hostname: "awtrixng-ab34cd",
+            mqtt_prefix: null,
+            version: "1.3.0",
+            board_type: "TC001",
+            sources: ["zeroconf"],
+            auth_required: false,
+            ha_discovery: true,
+          },
+        ],
+        latest_release: {
+          tag: "v1.3.0",
+          version: "1.3.0",
+          published_at: "2026-11-27T23:43:45Z",
+          html_url: "https://github.com/Blueforcer/awtrix-ng/releases/tag/v1.3.0",
+          release_notes: "",
+          has_breaking_changes: true,
+          breaking_summary: "v1.2.2: Volume reset",
+        },
+        inventory_count: 3,
+        options: {
+          mqtt_host: "192.168.42.10",
+          mqtt_port: 1883,
+          mqtt_user: "awtrix",
+          has_mqtt_pass: true,
+          log_retention_days: 30,
+          udp_broadcast: "192.168.99.255",
+          expert_mode: false,
+        },
+        areas: [
+          { area_id: "buro", name: "Büro" },
+          { area_id: "kuche", name: "Küche" },
+          { area_id: "wohnzimmer", name: "Wohnzimmer" },
+        ],
+        storage: {
+          yaml_mirror: "/config/awtrix_fleet/config.yaml",
+          database: "/config/awtrix_fleet/fleet.db",
+          icons_dir: "/config/awtrix_fleet/icons",
+        },
+      };
+
+      const mockInventory = {
+        hardcoded_count: 2,
+        items: [
+          {
+            entity_id: "automation.bu_awtrix_raumklima_anzeige",
+            kind: "automation",
+            name: "BU AWTRIX – Raumklima Anzeige",
+            enabled: true,
+            last_triggered: "2026-12-09T21:10:00+00:00",
+            edit_url: "/config/automation/edit/1787820000001",
+            target_clocks: ["BU"],
+            pushed_apps: ["buero_temp", "buero_humid", "buero_co2"],
+            commands: ["apps/pushed"],
+            hardcoded_prefixes: ["BU_AWTRIX"],
+            blueprint_path: null,
+            blueprint_name: null,
+          },
+          {
+            entity_id: "automation.ki_awtrix_raumklima_anzeige",
+            kind: "automation",
+            name: "KI AWTRIX – Raumklima Anzeige",
+            enabled: true,
+            last_triggered: "2026-12-09T21:05:00+00:00",
+            edit_url: "/config/automation/edit/1787833713226",
+            target_clocks: ["KI"],
+            pushed_apps: ["kueche_temp", "kueche_humid"],
+            commands: ["apps/pushed"],
+            hardcoded_prefixes: ["KI AWTRIX"],
+            blueprint_path: null,
+            blueprint_name: null,
+          },
+          {
+            entity_id: "automation.drucker_awtrix_fortschrittsanzeige",
+            kind: "automation",
+            name: "Drucker AWTRIX – Fortschritt & Restzeit",
+            enabled: true,
+            last_triggered: "2026-12-09T16:40:00+00:00",
+            edit_url: "/config/automation/edit/1787828633300",
+            target_clocks: ["all"],
+            pushed_apps: ["drucker_progress", "drucker_remaining"],
+            commands: ["apps/pushed"],
+            hardcoded_prefixes: [],
+            blueprint_path: null,
+            blueprint_name: null,
+          },
+        ],
+      };
+
+      const mockLogs = {
+        total: 3,
+        items: [
+          {
+            id: 3,
+            uid: "e8db841e8148",
+            timestamp: "2026-12-09T21:14:52Z",
+            source: "mqtt_error",
+            level: "error",
+            message: 'bu-awtrix/cmd/apps/pushed/test: validationFailed – unknown key "layout"',
+            cursor: null,
+            details: null,
+          },
+          {
+            id: 2,
+            uid: "e8db841e8148",
+            timestamp: "2026-12-09T21:10:12Z",
+            source: "http_log",
+            level: "warning",
+            message: "21:10:12 Wi-Fi RSSI low (-76 dBm), retrying",
+            cursor: 22,
+            details: null,
+          },
+          {
+            id: 1,
+            uid: "e8db841e8148",
+            timestamp: "2026-12-09T21:00:00Z",
+            source: "http_log",
+            level: "info",
+            message: "21:00:00 MQTT connected to 192.168.42.10:1883",
+            cursor: 21,
+            details: null,
+          },
+        ],
+      };
+
+      const panel = document.getElementById("panel");
+      panel.hass = {
+        language: lang,
+        user: { is_admin: true, name: "Nils" },
+        async callWS(msg) {
+          switch (msg.type) {
+            case "awtrix_fleet/fleet/get":
+              return mockFleet;
+            case "awtrix_fleet/inventory/get":
+              return mockInventory;
+            case "awtrix_fleet/logs/query":
+              return mockLogs;
+            default:
+              return { ok: true };
+          }
+        },
+      };
+    </script>
+  </body>
+</html>

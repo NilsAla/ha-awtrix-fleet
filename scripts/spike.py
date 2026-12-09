@@ -15,8 +15,9 @@ from __future__ import annotations
 
 import argparse
 import base64
+import contextlib
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 import json
 import os
 from pathlib import Path
@@ -160,10 +161,8 @@ def discover_udp(broadcast_ip: str, wait_seconds: float) -> tuple[list[Discovere
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         if hasattr(socket, "SO_REUSEPORT"):
-            try:
+            with contextlib.suppress(OSError):
                 sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
-            except OSError:
-                pass
         sock.bind(("", UDP_RECV_PORT))
         sock.settimeout(0.25)
 
@@ -291,7 +290,7 @@ def http_get_json(
     if extra_headers:
         headers.update(extra_headers)
     if auth and auth[0]:
-        token = base64.b64encode(f"{auth[0]}:{auth[1]}".encode("utf-8")).decode("ascii")
+        token = base64.b64encode(f"{auth[0]}:{auth[1]}".encode()).decode("ascii")
         headers["Authorization"] = f"Basic {token}"
 
     req = Request(url, headers=headers, method="GET")
@@ -378,9 +377,8 @@ def detect_doc_deviations(payloads: dict[str, Any], meta: dict[str, Any]) -> lis
         if "display" not in caps:
             notes.append("/api/v1/capabilities missing 'display' object (width/height)")
         audio = caps.get("audio")
-        if isinstance(audio, dict):
-            if "buzzer" in audio and "rtttl" not in audio:
-                notes.append("capabilities.audio uses pre-1.2.2 key 'buzzer' instead of 'rtttl'")
+        if isinstance(audio, dict) and "buzzer" in audio and "rtttl" not in audio:
+            notes.append("capabilities.audio uses pre-1.2.2 key 'buzzer' instead of 'rtttl'")
         if "sensors" not in caps:
             notes.append("/api/v1/capabilities missing 'sensors' object")
 
@@ -757,7 +755,7 @@ def main(argv: list[str] | None = None) -> int:
     github_releases = None if args.skip_github else fetch_github_releases(args.timeout)
 
     report = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "output_dir": str(args.out),
         "discovery": {
             "mdns": {"hosts": [asdict(h) for h in mdns_hosts], "note": mdns_note},

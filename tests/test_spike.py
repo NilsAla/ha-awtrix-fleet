@@ -120,6 +120,11 @@ class SpikeTests(unittest.TestCase):
         self.assertEqual(spike.parse_host_spec("http://192.168.99.157:8080/"), ("192.168.99.157", 8080))
 
     def test_inspect_mock_clock_end_to_end(self) -> None:
+        try:
+            import pytest_socket  # type: ignore[import-not-found]
+            pytest_socket.enable_socket()
+        except ImportError:
+            pass
         server = HTTPServer(("127.0.0.1", 0), _MockAwtrixHandler)
         port = server.server_address[1]
         thread = threading.Thread(target=server.serve_forever, daemon=True)
