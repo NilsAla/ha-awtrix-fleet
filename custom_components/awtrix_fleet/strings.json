@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up AWTRIX Fleet",
+        "description": "Sets up the central AWTRIX Fleet manager. Default MQTT credentials are only applied to brand-new clocks; existing clocks keep their current broker settings.",
+        "data": {
+          "mqtt_host": "MQTT broker host (for new clocks)",
+          "mqtt_port": "MQTT broker port",
+          "mqtt_user": "MQTT username (optional)",
+          "mqtt_pass": "MQTT password (optional)",
+          "log_retention_days": "Log retention (days)",
+          "udp_broadcast": "UDP broadcast address (VLAN)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "AWTRIX NG clock discovered",
+        "description": "Set up AWTRIX Fleet to manage {name} and other AWTRIX NG clocks from the sidebar panel."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "AWTRIX Fleet is already configured. Add more clocks directly in the AWTRIX Fleet panel.",
+      "already_configured": "AWTRIX Fleet is already configured. The discovered clock was added to the panel inbox."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AWTRIX Fleet settings",
+        "data": {
+          "mqtt_host": "MQTT broker host (for new clocks)",
+          "mqtt_port": "MQTT broker port",
+          "mqtt_user": "MQTT username",
+          "mqtt_pass": "MQTT password",
+          "log_retention_days": "Log retention (days)",
+          "udp_broadcast": "UDP broadcast address",
+          "expert_mode": "Expert mode (show raw payloads, topics, and templates in panel)"
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "clock": {
+      "entry_type": "AWTRIX Clock",
+      "initiate_flow": {
+        "user": "Add AWTRIX clock"
+      },
+      "step": {
+        "user": {
+          "title": "Add AWTRIX clock",
+          "data": {
+            "uid": "UID (MAC without colons)",
+            "host": "IP address",
+            "port": "HTTP port",
+            "room_code": "Room code (e.g. wz, ki, bu)",
+            "position": "Position (optional, for 2nd clock in room)",
+            "area_id": "Area",
+            "device_name": "Device name",
+            "mqtt_prefix": "Network name (MQTT prefix)",
+            "hostname": "Hostname",
+            "auth_enabled": "HTTP authentication enabled",
+            "auth_user": "HTTP username",
+            "auth_pass": "HTTP password"
+          }
+        }
+      },
+      "error": {
+        "already_configured": "This clock (UID) is already managed by AWTRIX Fleet."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": { "name": "Online" }
+    },
+    "button": {
+      "next_app": { "name": "Next app" },
+      "previous_app": { "name": "Previous app" },
+      "dismiss_notification": { "name": "Dismiss notification" },
+      "reboot": { "name": "Restart" }
+    },
+    "event": {
+      "button_left": { "name": "Left button" },
+      "button_select": { "name": "Middle button" },
+      "button_right": { "name": "Right button" },
+      "button_knob": { "name": "Knob" }
+    },
+    "light": {
+      "matrix": { "name": "Matrix" },
+      "indicator_1": { "name": "Indicator 1" },
+      "indicator_2": { "name": "Indicator 2" },
+      "indicator_3": { "name": "Indicator 3" }
+    },
+    "number": {
+      "brightness": { "name": "Brightness" },
+      "volume": { "name": "Master volume" },
+      "app_volume": { "name": "App volume" },
+      "alert_volume": { "name": "Alert volume" }
+    },
+    "select": {
+      "transition_effect": { "name": "Transition effect" }
+    },
+    "sensor": {
+      "mqtt_prefix": { "name": "MQTT prefix" },
+      "current_app": { "name": "Current app" },
+      "wifi_strength": { "name": "Wi-Fi signal" },
+      "uptime": { "name": "Uptime" },
+      "version": { "name": "Firmware version" },
+      "light_level": { "name": "Light level" },
+      "temperature": { "name": "Temperature" },
+      "humidity": { "name": "Humidity" },
+      "battery": { "name": "Battery" }
+    },
+    "update": {
+      "firmware": { "name": "Firmware" }
+    }
+  },
+  "issues": {
+    "clock_offline": {
+      "title": "AWTRIX clock {clock_name} is offline",
+      "description": "Clock **{clock_name}** ({host}) has been unreachable for more than 5 minutes. Check power and Wi-Fi."
+    },
+    "firmware_outdated": {
+      "title": "Firmware update available for {clock_name}",
+      "description": "**{clock_name}** runs AWTRIX NG `{installed}`, latest is `{latest}`. Update via the firmware entity or the AWTRIX Fleet panel."
+    },
+    "repeated_errors": {
+      "title": "Repeated errors on {clock_name}",
+      "description": "Clock **{clock_name}** reported {count} errors in the last 15 minutes. Open the Log Viewer in the AWTRIX Fleet panel for details."
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AWTRIX Fleet einrichten",
+        "description": "Richtet den zentralen AWTRIX Fleet Manager ein. Standard-MQTT-Daten werden nur für fabrikneue Uhren verwendet; bestehende Uhren behalten ihre Broker-Konfiguration.",
+        "data": {
+          "mqtt_host": "MQTT-Broker Host (für neue Uhren)",
+          "mqtt_port": "MQTT-Broker Port",
+          "mqtt_user": "MQTT-Benutzername (optional)",
+          "mqtt_pass": "MQTT-Passwort (optional)",
+          "log_retention_days": "Log-Aufbewahrung (Tage)",
+          "udp_broadcast": "UDP-Broadcast-Adresse (VLAN)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "AWTRIX NG Uhr gefunden",
+        "description": "AWTRIX Fleet einrichten, um {name} und weitere AWTRIX-NG-Uhren im Panel zu verwalten."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "AWTRIX Fleet ist bereits eingerichtet. Weitere Uhren werden direkt im AWTRIX-Fleet-Panel hinzugefügt.",
+      "already_configured": "AWTRIX Fleet ist bereits eingerichtet. Die gefundene Uhr wurde in die Panel-Inbox aufgenommen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AWTRIX Fleet Einstellungen",
+        "data": {
+          "mqtt_host": "MQTT-Broker Host (für neue Uhren)",
+          "mqtt_port": "MQTT-Broker Port",
+          "mqtt_user": "MQTT-Benutzername",
+          "mqtt_pass": "MQTT-Passwort",
+          "log_retention_days": "Log-Aufbewahrung (Tage)",
+          "udp_broadcast": "UDP-Broadcast-Adresse",
+          "expert_mode": "Expertenmodus (Rohdaten, Topics & Payloads im Panel zeigen)"
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "clock": {
+      "entry_type": "AWTRIX-Uhr",
+      "initiate_flow": {
+        "user": "AWTRIX-Uhr hinzufügen"
+      },
+      "step": {
+        "user": {
+          "title": "AWTRIX-Uhr hinzufügen",
+          "data": {
+            "uid": "UID (MAC ohne Doppelpunkte)",
+            "host": "IP-Adresse",
+            "port": "HTTP-Port",
+            "room_code": "Raumkürzel (z. B. wz, ki, bu)",
+            "position": "Position (optional, für 2. Uhr im Raum)",
+            "area_id": "Bereich (Area)",
+            "device_name": "Gerätename",
+            "mqtt_prefix": "Name im Netzwerk (MQTT-Prefix)",
+            "hostname": "Hostname",
+            "auth_enabled": "HTTP-Anmeldung aktiv",
+            "auth_user": "HTTP-Benutzername",
+            "auth_pass": "HTTP-Passwort"
+          }
+        }
+      },
+      "error": {
+        "already_configured": "Diese Uhr (UID) wird bereits von AWTRIX Fleet verwaltet."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": { "name": "Online" }
+    },
+    "button": {
+      "next_app": { "name": "Nächste App" },
+      "previous_app": { "name": "Vorherige App" },
+      "dismiss_notification": { "name": "Benachrichtigung schließen" },
+      "reboot": { "name": "Neustart" }
+    },
+    "event": {
+      "button_left": { "name": "Taste Links" },
+      "button_select": { "name": "Taste Mitte" },
+      "button_right": { "name": "Taste Rechts" },
+      "button_knob": { "name": "Drehknopf" }
+    },
+    "light": {
+      "matrix": { "name": "Matrix" },
+      "indicator_1": { "name": "Indikator 1" },
+      "indicator_2": { "name": "Indikator 2" },
+      "indicator_3": { "name": "Indikator 3" }
+    },
+    "number": {
+      "brightness": { "name": "Helligkeit" },
+      "volume": { "name": "Gesamtlautstärke" },
+      "app_volume": { "name": "App-Lautstärke" },
+      "alert_volume": { "name": "Alarm-Lautstärke" }
+    },
+    "select": {
+      "transition_effect": { "name": "Übergangseffekt" }
+    },
+    "sensor": {
+      "mqtt_prefix": { "name": "MQTT Prefix" },
+      "current_app": { "name": "Aktuelle App" },
+      "wifi_strength": { "name": "WLAN-Signal" },
+      "uptime": { "name": "Laufzeit" },
+      "version": { "name": "Firmware-Version" },
+      "light_level": { "name": "Helligkeitssensor" },
+      "temperature": { "name": "Temperatur" },
+      "humidity": { "name": "Luftfeuchtigkeit" },
+      "battery": { "name": "Akku" }
+    },
+    "update": {
+      "firmware": { "name": "Firmware" }
+    }
+  },
+  "issues": {
+    "clock_offline": {
+      "title": "AWTRIX-Uhr {clock_name} ist offline",
+      "description": "Die Uhr **{clock_name}** ({host}) ist seit mehr als 5 Minuten nicht erreichbar. Bitte Stromversorgung und WLAN im IoT-VLAN prüfen."
+    },
+    "firmware_outdated": {
+      "title": "Firmware-Update für {clock_name} verfügbar",
+      "description": "Auf **{clock_name}** läuft AWTRIX NG `{installed}`, verfügbar ist `{latest}`. Das Update kann direkt über die Firmware-Entity oder im AWTRIX-Fleet-Panel gestartet werden."
+    },
+    "repeated_errors": {
+      "title": "Wiederholte Fehler auf {clock_name}",
+      "description": "Die Uhr **{clock_name}** hat in den letzten 15 Minuten {count} Fehler gemeldet. Details findest du im Log-Viewer des AWTRIX-Fleet-Panels."
+    }
+  }
+}

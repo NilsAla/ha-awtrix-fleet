@@ -1,0 +1,29 @@
+{
+  "domain": "awtrix_fleet",
+  "name": "AWTRIX Fleet",
+  "codeowners": [
+    "@NilsAla"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "mqtt",
+    "panel_custom",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/NilsAla/ha-awtrix-fleet",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/NilsAla/ha-awtrix-fleet/issues",
+  "loggers": [
+    "custom_components.awtrix_fleet"
+  ],
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": [
+    {
+      "type": "_awtrixng._tcp.local."
+    }
+  ]
+}
