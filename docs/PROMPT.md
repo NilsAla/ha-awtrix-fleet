@@ -1,4 +1,4 @@
-> Quelle und Änderungshistorie: `NilsAla/ha-config` → `docs/vorhaben/2026-12-awtrix-fleet-manager-prompt.md` (Stand v3.7, 2026-12-09). Bei Abweichungen gilt die Fassung dort.
+> Quelle und Änderungshistorie: `NilsAla/ha-config` → `docs/vorhaben/2026-12-awtrix-fleet-manager-prompt.md` (Stand v3.8, 2026-12-09). Bei Abweichungen gilt die Fassung dort.
 
 # Auftrag: AWTRIX Fleet – Home-Assistant-Integration mit Panel (Phase 0 + 1)
 
@@ -65,6 +65,11 @@ Eine Integration, keine App.
 - **Kein Blockieren des Event-Loops:** alles async, Datei- und DB-Arbeit im Executor.
 
 ## Phase 0 – Spike (zuerst, dann Stopp und Bericht)
+**Ausführung:** Läuft der Agent ohne Zugang zum Heimnetz (Cloud-VM), baut er `scripts/spike.py` fertig und Nils führt
+es lokal aus. Das Script muss dafür ohne Discovery mit einer IP-Liste laufen (`--hosts 192.168.99.157,…`) und
+MQTT-Zugangsdaten nur aus Umgebungsvariablen lesen (`AWTRIX_MQTT_USER`/`AWTRIX_MQTT_PASS`). Fehlen sie, wird der
+MQTT-Teil übersprungen. Abhängigkeiten in `scripts/requirements-spike.txt`. Nils gibt Fixtures und Konsolenausgabe
+zurück. GitHub-Releases und NG-Docs prüft der Agent selbst.
 Script `scripts/spike.py` im Repo, nur lesend:
 - Discovery per Zeroconf `_awtrixng._tcp`, UDP-Broadcast `FIND_AWTRIXNG` an 192.168.99.255:4210 (Antwort auf
   4211) und MQTT `+/state/prefix` (retained).
@@ -92,7 +97,13 @@ Script `scripts/spike.py` im Repo, nur lesend:
      Config-Entry und zeigt sie nie in Logs oder Diagnostics. Dazu die Aktion „Rotieren“.
    - MQTT: Broker-Host, Port, User und Passwort bleiben, wie sie auf der Uhr stehen. Nur Prefix und Hostname
      ändern sich. Neue Uhren bekommen die Broker-Daten aus den Optionen der Integration (`password`-Feld).
-   - Beim Übernehmen `haDiscovery: false` setzen. Die Uhr verschwindet aus der MQTT-Integration.
+   - Beim Übernehmen `haDiscovery: false` setzen. Die Uhr löscht dann ihr retained Discovery-Dokument
+     (`homeassistant/device/<uid>/config`), und HA entfernt Gerät und Entities aus der Registry. Der Wizard
+     **prüft** danach, ob noch Registry-Einträge der alten MQTT-Entities übrig sind (v. a.
+     `sensor.<raum>_awtrix_mqtt_prefix`), entfernt Reste über die Entity-Registry und legt erst dann die neuen
+     Entities an. Retained Discovery-Topics leert die Integration nur als Fallback (Uhr offline) und nur nach OK.
+   - `PUT /api/v1/system` ist ein Teil-Update: nur geänderte Felder senden. Leere Secrets ignoriert die Uhr, ein
+     ausgelassenes `mqttPass` bleibt also erhalten.
    - Bestehende Uhren durchlaufen denselben Wizard als „Übernehmen“, mit Migrationsschritt (s. u.).
 2. **Geräte & Entities** (nur was `capabilities` hergibt): `light` Matrix + Indikator 1–3, `number`
    Helligkeit und Lautstärken, `select` Transition, `sensor` (Lux, Temp, Feuchte, Akku, RSSI, Uptime, aktuelle App,
@@ -112,7 +123,10 @@ Script `scripts/spike.py` im Repo, nur lesend:
    Uptime-Sprung) plus MQTT `event/error`. In SQLite mit Aufbewahrung (Option, Standard 30 Tage). Panel-Ansicht
    mit Filter nach Uhr, Level und Volltext. Fehler zusätzlich ins HA-Log (Logger `custom_components.awtrix_fleet.<raum>`).
    Repairs-Issue bei: Uhr > 5 Min. offline, Firmware veraltet, wiederholte Fehler.
-6. **Bestandsaufnahme (read-only):** Alle HA-Automationen und -Skripte über die Config-API lesen und erkennen,
+6. **Bestandsaufnahme (read-only):** Alle HA-Automationen und -Skripte lesen, über die WebSocket-Commands
+   `automation/config` bzw. `script/config` je Entity. Die liefern die Rohkonfiguration für UI- **und** YAML-Automationen,
+   bei Blueprint-Instanzen `use_blueprint` mit den Inputs. Bei Nils liegen alle AWTRIX-Automationen in
+   `automations.yaml` (UI), das Packages-Verzeichnis enthält keine. Erkennen,
    welche AWTRIX-Uhren ansprechen. Erkennen:
    - `mqtt.publish` auf `<prefix>/cmd/...`, mit literalem Prefix **oder** per Template (z. B. über
      `sensor.*_awtrix_mqtt_prefix`); App-Name, Befehlsart (`apps/pushed/<name>`, `notify`, `notify/dismiss`,
@@ -124,14 +138,15 @@ Script `scripts/spike.py` im Repo, nur lesend:
    App-Namen/Befehle, `last_triggered`, an/aus. Fremde Pushed Apps an der Uhr („aktuelle App“, Rotation)
    zeigen ihre Quelle. Der Onboarding-Migrationsschritt nutzt denselben Scan, um hartkodierte alte Prefixe zu finden.
    Nur lesen, nichts ändern. Neu scannen bei `automation_reloaded`/`script_reloaded`.
-7. **Panel-Gerüst:** Seiten Uhren (Liste + Detail: Status, Firmware, Logs, Wizard) und Einstellungen.
-   Platzhalter-Navigation für Inhalte, Zeitplan, Icons (Phase 2).
+7. **Panel-Gerüst:** Navigation mit sechs Punkten: **Uhren · Inhalte · Notifications · Zeitplan · Icons · Einstellungen**.
+   In Phase 1 mit Leben: Uhren (Liste + Detail: Status, Firmware, Logs, Wizard), Bestandsaufnahme (unter Inhalte)
+   und Einstellungen. Die übrigen Punkte sind Platzhalter für Phase 2.
 8. **Diagnostics** mit Redaction (Zugangsdaten, MQTT-Passwort).
 
 ### Phase 2 (nur zur Einordnung, nicht umsetzen – Architektur darf sie nicht verbauen)
 Inhalte mit Zielen (einfacher Editor wie im UI-Entwurf), **Notifications als Kernfeature** (s. u.), Indikatoren, Ablaufplan pro Uhr,
-Icon-Library (LaMetric-Import, Sync per SHA-256), **Herkunfts-Scan** (HA-Automationen/-Skripte nach
-`…/cmd/apps/pushed/<name>` durchsuchen und an fremde Apps hängen), Zeitplan-Ansicht aus dem Versand-Verlauf.
+Icon-Library (LaMetric-Import, Sync per SHA-256), Zeitplan-Ansicht aus dem Versand-Verlauf, in der auch die
+Quellen aus der Bestandsaufnahme (Phase 1) erscheinen.
 **Migrationsassistent** auf Basis der Bestandsaufnahme: pro Automation einstufen (*direkt übernehmbar*: Zustand →
 Anzeige bzw. Trigger → Notification mit einer Quell-Entity; *teilweise*: Anzeige übernehmbar, Zusatzlogik bleibt
 in HA; *nicht übernehmbar*: bleibt sichtbar als HA-Quelle). Für übernehmbare: Vorschlag als Fleet-Inhalt mit
@@ -193,6 +208,12 @@ Zielgruppe sind **Einsteiger**. Jemand ohne MQTT-Wissen soll eine Uhr einrichten
 - **Prüfung:** Playwright-Screenshots der Kernseiten in hell/dunkel × Handy/Desktop als Teil der Tests.
 
 ## Regeln
+- **Zugriff auf HA:** Lesen über die vorhandenen Zugänge (`$HA_TOKEN`, `$HA_MCP_WEBHOOK`) ist frei. Schreiben
+  (z. B. die zwei Automations-Migrationen, `script.ha_config_sichern`) nur nach Nils' OK.
+- **Installation auf Nils' HAOS:** als Custom Repository im Marketplace (HACS) direkt aus GitHub. Klappt das mit dem
+  privaten Repo nicht, Fallback: Release-ZIP, das Nils nach `/config/custom_components/awtrix_fleet` kopiert.
+- **Doku in `NilsAla/ha-config`:** Laut dessen `CLAUDE.md` dürfen Änderungen unter `docs/` direkt auf `main`
+  gepusht werden. HA-Dateien dort nie direkt ändern.
 - Bevor du an echten Uhren oder in HA etwas **schreibst**, mir Plan + Diff zeigen und auf OK warten.
   Lesen ist frei.
 - Keine Secrets in Git (`.gitignore`, Pre-Commit-Secret-Scan).

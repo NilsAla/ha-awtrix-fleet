@@ -1,0 +1,4 @@
+# Dependencies for full Phase 0 discovery (mDNS + MQTT) in scripts/spike.py.
+# HTTP + UDP broadcast + GitHub release checks work with Python 3 stdlib alone.
+zeroconf>=0.132.0
+paho-mqtt>=2.0.0
