@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>AWTRIX Fleet – Notification-Editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;family=Silkscreen&amp;display=swap">
+<style>
+body{margin:0;background:#111318}
+a{color:#4fc3f7}a:hover{color:#81d4fa}
+button{font-family:inherit;cursor:pointer}
+input[type=range]{accent-color:#03a9f4}
+@keyframes ledscroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.led{display:inline-block;white-space:nowrap;animation:ledscroll 9s linear infinite}
+@media (prefers-reduced-motion: reduce){.led{animation:none}}
+.tok:hover{outline:1px dashed #6b7480}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #111318; color: #e6e8eb; font-family: Roboto, system-ui, sans-serif; font-size: 14px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 14px 28px; background: #1c1f26; border-bottom: 1px solid #2c313a">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03a9f4" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"></rect><path d="M6 11h2M10 11h1M13 11h5"></path></svg>AWTRIX Fleet</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="#" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Uhren</a>
+<a href="Main.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Inhalte</a>
+<a href="#" style="padding: 8px 14px; border-radius: 8px; background: #0b3a52; color: #e6e8eb; text-decoration: none; font-weight: 500">Notifications</a>
+<a href="Zeitplan.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Zeitplan</a>
+<a href="#" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Icons</a>
+</nav>
+</header>
+<main style="max-width: 1360px; margin: 0 auto; padding: 24px 28px 48px">
+<div style="color: #9aa3ad; font-size: 13px">Notifications › Neue Notification</div>
+<h1 style="margin: 6px 0 20px; font-size: 26px; font-weight: 500">Wohnungstür offen gelassen</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">1 · Wann soll sie kommen?</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{triggers}}" as="tr" hint-placeholder-count="4"><button type="button" onClick="{{tr.pick}}" style="{{tr.style}}"><b style="display: block; font-size: 13px">{{tr.title}}</b><span style="font-size: 12px; color: #9aa3ad">{{tr.sub}}</span></button></sc-for>
+</div>
+<sc-if value="{{isState}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px">
+<span style="color: #9aa3ad">Wenn</span>
+<span style="padding: 8px 12px; border-radius: 10px; background: #111318; border: 1px solid #03a9f4">Wohnungstür <span style="font-family: Roboto Mono, monospace; font-size: 11px; color: #9aa3ad">binary_sensor.myggbett_…_tur_6</span></span>
+<span style="color: #9aa3ad">wechselt zu</span>
+<span style="padding: 8px 12px; border-radius: 999px; background: #0b3a52; border: 1px solid #03a9f4">offen</span>
+<span style="color: #9aa3ad">und das mindestens</span>
+<span style="padding: 8px 12px; border-radius: 10px; background: #111318; border: 1px solid #2c313a">5 Minuten</span>
+</div>
+</sc-if>
+<sc-if value="{{isAuto}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px">
+<span style="color: #9aa3ad">Wenn die Automation</span>
+<span style="padding: 8px 12px; border-radius: 10px; background: #111318; border: 1px solid #03a9f4">Wohnungstür AWTRIX – Offen gelassen</span>
+<span style="color: #9aa3ad">läuft. Die Automation bleibt, wie sie ist.</span>
+</div>
+</sc-if>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 500">2 · Was soll draufstehen?</h2>
+<div style="color: #9aa3ad; font-size: 12px; margin-bottom: 12px">Text einfach tippen. Blaue Bausteine sind Live-Werte, ziehe sie an die Stelle, wo sie stehen sollen.</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 52px; padding: 12px; border-radius: 12px; background: #111318; border: 1px solid #03a9f4">
+<sc-for list="{{tokens}}" as="t" hint-placeholder-count="7">
+<span class="tok" draggable="true" onDragStart="{{t.dragStart}}" onDragOver="{{t.dragOver}}" onDrop="{{t.drop}}" style="{{t.style}}">{{t.label}}<sc-if value="{{t.isChip}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Baustein entfernen" onClick="{{t.remove}}" style="margin-left: 6px; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: #0b1b24; color: #e6e8eb; font-size: 11px">×</button></sc-if></span>
+</sc-for>
+<span onDragOver="{{endOver}}" onDrop="{{endDrop}}" style="flex: 1; min-width: 60px; height: 28px; color: #6b7480; font-size: 12px; display: flex; align-items: center">|</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center">
+<label for="word" style="color: #9aa3ad; font-size: 12px">Text anhängen</label>
+<input id="word" value="{{draft}}" onChange="{{setDraft}}" placeholder="z. B. bitte schließen" style="flex: 1; min-width: 160px; padding: 8px 10px; border-radius: 8px; border: 1px solid #2c313a; background: #111318; color: #e6e8eb; font-family: inherit">
+<button type="button" onClick="{{addWord}}" style="padding: 8px 12px; border-radius: 8px; border: 1px solid #2c313a; background: transparent; color: #e6e8eb">Hinzufügen</button>
+</div>
+<div style="color: #9aa3ad; font-size: 12px; margin: 14px 0 8px">Baustein einfügen</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{palette}}" as="p" hint-placeholder-count="6"><button type="button" onClick="{{p.add}}" style="padding: 6px 12px; border-radius: 999px; border: 1px dashed #03a9f4; background: transparent; color: #4fc3f7; font-size: 13px">+ {{p.label}}</button></sc-for>
+</div>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">3 · Wie soll sie aussehen?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="color: #9aa3ad; font-size: 12px; width: 70px">Farbe</span>
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="5"><button type="button" aria-label="{{s.name}}" onClick="{{s.pick}}" style="{{s.style}}"></button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
+<sc-for list="{{toggles}}" as="o" hint-placeholder-count="4"><button type="button" role="switch" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">4 · Wie lange, wie oft, wann weg?</h2>
+<div style="color: #9aa3ad; font-size: 12px; margin-bottom: 8px">Anzeigen</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{showOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div>
+<sc-if value="{{showOnce}}" hint-placeholder-val="{{ true }}">
+<label for="dur" style="display: flex; justify-content: space-between; color: #9aa3ad; font-size: 12px; margin-top: 12px">Dauer <b style="color: #e6e8eb">{{durLabel}}</b></label>
+<input id="dur" type="range" min="5" max="60" value="{{dur}}" onChange="{{setDur}}" style="width: 100%; margin: 6px 0 0">
+</sc-if>
+<div style="color: #9aa3ad; font-size: 12px; margin: 16px 0 8px">Wiederholen</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{repOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div>
+<sc-if value="{{repInterval}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px">alle
+<select aria-label="Intervall" value="{{repMin}}" onChange="{{setRepMin}}" style="padding: 6px 8px; border-radius: 8px; border: 1px solid #2c313a; background: #111318; color: #e6e8eb"><sc-for list="{{repMinOpts}}" as="m" hint-placeholder-count="4"><option value="{{m.v}}">{{m.v}} min</option></sc-for></select>
+höchstens
+<select aria-label="Maximal" value="{{repMax}}" onChange="{{setRepMax}}" style="padding: 6px 8px; border-radius: 8px; border: 1px solid #2c313a; background: #111318; color: #e6e8eb"><sc-for list="{{repMaxOpts}}" as="m" hint-placeholder-count="4"><option value="{{m.v}}">{{m.label}}</option></sc-for></select>
+<span style="color: #9aa3ad">, solange der Auslöser noch zutrifft</span>
+</div>
+</sc-if>
+<div style="color: #9aa3ad; font-size: 12px; margin: 16px 0 8px">Verschwinden</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{goneOpts}}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div>
+<sc-if value="{{goneState}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px">sobald <span style="padding: 6px 10px; border-radius: 8px; background: #111318; border: 1px solid #2c313a">Wohnungstür</span> zu <span style="padding: 6px 10px; border-radius: 999px; background: #0b3a52; border: 1px solid #03a9f4">geschlossen</span> wechselt</div>
+</sc-if>
+<div style="margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #111318; border-left: 3px solid #03a9f4; font-size: 13px; line-height: 1.5">{{summary}}</div>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">5 · Wohin?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{targets}}" as="g" hint-placeholder-count="5"><button type="button" onClick="{{g.pick}}" style="{{g.style}}">{{g.label}}</button></sc-for>
+</div>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<button type="button" onClick="{{toggleAdv}}" style="display: flex; justify-content: space-between; width: 100%; padding: 0; border: 0; background: transparent; color: #e6e8eb; font-size: 16px; font-weight: 500">6 · Ruhe &amp; Sonderfälle <span style="color: #9aa3ad; font-size: 13px">{{advLabel}}</span></button>
+<sc-if value="{{adv}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px; font-size: 13px">
+<div>Nach einer Auslösung mindestens <b>10 Minuten</b> Pause (verhindert Dauerfeuer bei flatternden Sensoren)</div>
+<div>Im <b>Schlafmodus</b>: nur Indikator 1 rot statt Text, Wiederholungen pausieren</div>
+<div>Wichtigkeit <b>hoch</b>: unterbricht laufende Apps, aber nicht den Küchentimer</div>
+</div>
+</sc-if>
+</section>
+</div>
+
+<aside style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 12px; font-size: 16px; font-weight: 500">Vorschau</h2>
+<div style="background: #050506; border-radius: 10px; padding: 14px 0; overflow: hidden; height: 28px">
+<span class="led" style="font-family: Silkscreen, monospace; font-size: 20px; line-height: 28px; color: {{color}}">{{rendered}}</span>
+</div>
+<div style="margin-top: 10px; font-size: 13px; color: #9aa3ad">So mit aktuellen Werten: <b style="color: #e6e8eb">{{rendered}}</b></div>
+<button type="button" style="margin-top: 14px; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #2c313a; background: #111318; color: #e6e8eb">Jetzt testweise senden</button>
+<sc-if value="{{expert}}" hint-placeholder-val="{{ false }}">
+<pre style="margin: 12px 0 0; padding: 10px; background: #111318; border: 1px solid #2c313a; border-radius: 10px; font-family: Roboto Mono, monospace; font-size: 11px; line-height: 1.5; white-space: pre-wrap; color: #c5e1a5">{{jinja}}</pre>
+</sc-if>
+<button type="button" onClick="{{toggleExpert}}" style="margin-top: 10px; padding: 0; border: 0; background: transparent; color: #4fc3f7; font-size: 12px">{{expertLabel}}</button>
+</section>
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 500">Verlauf</h2>
+<div style="color: #9aa3ad; font-size: 12px; margin-bottom: 12px">Zuletzt gefeuert: <b style="color: #e6e8eb">heute 08:17</b> · 14× in 30 Tagen</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{history}}" as="h" hint-placeholder-count="4">
+<div style="padding: 10px 12px; border-radius: 10px; background: #111318; border: 1px solid #2c313a">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #9aa3ad"><span>{{h.when}} · {{h.clocks}}</span><span style="{{h.badge}}">{{h.status}}</span></div>
+<div style="margin-top: 4px">{{h.text}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+<div style="display: flex; gap: 10px">
+<button type="button" style="flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #2c313a; background: transparent; color: #e6e8eb">Abbrechen</button>
+<button type="button" style="flex: 2; padding: 12px; border-radius: 10px; border: 0; background: #03a9f4; color: #0b1b24; font-weight: 700">Notification speichern</button>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1880}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { trig: 'state', color: '#ff9800', dur: 20, adv: false, expert: false, drag: null, draft: '',
+      opt: { sound: true, wake: true, phone: false }, show: 'once', rep: 'interval', repMin: 10, repMax: 3, gone: 'state', tg: { ALL: true, WZ: false, KI: false, BU: false, ME: false },
+      tokens: [['w', 'Wohnungstür'], ['w', 'seit'], ['c', 'dauer'], ['w', 'offen'], ['w', '–'], ['w', 'bitte'], ['w', 'schließen']] };
+  }
+  renderVals() {
+    const s = this.state, set = (o) => () => this.setState(o);
+    const CH = { name: ['Name', 'Wohnungstür', "{{ state_attr(e, 'friendly_name') }}"], zustand: ['Zustand', 'offen', '{{ state_translated(e) }}'], dauer: ['Dauer', '7 min', '{{ relative_time(states[e].last_changed) }}'], uhrzeit: ['Uhrzeit', '22:58', "{{ now().strftime('%H:%M') }}"], vorher: ['Vorher', 'zu', '{{ trigger.from_state.state }}'], wert: ['Wert eines anderen Sensors', '21,4 °C', "{{ states('sensor.…') }}"] };
+    const chip = (on) => 'padding: 8px 14px; border-radius: 999px; font-size: 13px; border: 1px solid ' + (on ? '#03a9f4' : '#2c313a') + '; background: ' + (on ? '#0b3a52' : '#111318') + '; color: #e6e8eb';
+    const move = (from, to) => { const l = s.tokens.slice(); const [x] = l.splice(from, 1); l.splice(to > from ? to - 1 : to, 0, x); this.setState({ tokens: l, drag: null }); };
+    const toks = s.tokens.map(([k, v], i) => ({
+      label: k === 'c' ? CH[v][0] : v, isChip: k === 'c',
+      style: k === 'c' ? 'display: inline-flex; align-items: center; padding: 4px 6px 4px 12px; border-radius: 999px; background: #03a9f4; color: #0b1b24; font-weight: 500; cursor: grab' + (s.drag === i ? '; opacity: .4' : '') : 'padding: 4px 2px; cursor: grab; border-radius: 4px' + (s.drag === i ? '; opacity: .4' : ''),
+      dragStart: () => this.setState({ drag: i }), dragOver: (e) => e.preventDefault(),
+      drop: (e) => { e.preventDefault(); if (s.drag !== null && s.drag !== i) move(s.drag, i); },
+      remove: () => this.setState({ tokens: s.tokens.filter((_, j) => j !== i) })
+    }));
+    const rendered = s.tokens.map(([k, v]) => (k === 'c' ? CH[v][1] : v)).join(' ');
+    const jinja = '{% set e = trigger.entity_id %}\n' + s.tokens.map(([k, v]) => (k === 'c' ? CH[v][2] : v)).join(' ');
+    const TR = [['state', 'Zustand ändert sich', 'z. B. Tür geht auf'], ['value', 'Wert über/unter …', 'z. B. CO₂ über 1200'], ['auto', 'Wenn eine Automation läuft', 'koppelt an Bestehendes'], ['action', 'Nur per Action', 'aus eigenen Automationen']];
+    const OP = [['sound', 'Ton'], ['wake', 'Display aufwecken'], ['phone', 'Auch aufs Handy']];
+    const SHOW = [['once', 'Einmal kurz'], ['hold', 'Stehen lassen, bis ich es wegdrücke'], ['while', 'Solange der Auslöser zutrifft']];
+    const REP = [['no', 'Nein'], ['interval', 'In Abständen erinnern'], ['each', 'Bei jeder neuen Auslösung']];
+    const GONE = [['time', 'Nach der Anzeigedauer'], ['state', 'Wenn sich der Zustand ändert'], ['button', 'Per Taste an der Uhr'], ['other', 'Wenn eine andere Entität …']];
+    const seg = (list, key) => list.map(([k, l]) => ({ label: l, pick: set({ [key]: k }), style: chip(s[key] === k) }));
+    const showTxt = { once: 'Zeigt die Nachricht ' + s.dur + ' s lang', hold: 'Lässt die Nachricht stehen, bis du sie an der Uhr wegdrückst', while: 'Zeigt die Nachricht, solange die Tür offen ist' }[s.show];
+    const repTxt = { no: '', interval: ', erinnert alle ' + s.repMin + ' min' + (s.repMax ? ' (höchstens ' + s.repMax + '×)' : '') + ', solange die Tür offen ist', each: ', jedes Mal neu, wenn die Tür wieder offen gelassen wird' }[s.rep];
+    const goneTxt = { time: ' und verschwindet danach.', state: ' und verschwindet sofort, sobald die Tür geschlossen wird.', button: ' und verschwindet, wenn du die mittlere Taste drückst.', other: ' und verschwindet, wenn die gewählte Entität ihren Zustand ändert.' }[s.gone];
+    const TG = [['ALL', 'Alle Uhren'], ['WZ', 'WZ'], ['KI', 'KI'], ['BU', 'BU'], ['ME', 'Wo ich gerade bin']];
+    const SW = [['Orange', '#ff9800'], ['Rot', '#ff5252'], ['Weiß', '#ffffff'], ['Blau', '#4fc3f7'], ['Grün', '#81c784']];
+    const H = [['heute 08:17', 'Alle Uhren', 'Gesendet', 'Wohnungstür seit 6 min offen – bitte schließen', '#1e4d3a'], ['gestern 19:42', 'Alle Uhren', 'Gesendet', 'Wohnungstür seit 5 min offen – bitte schließen', '#1e4d3a'], ['gestern 02:10', '–', 'Unterdrückt (Schlafmodus)', 'nur Indikator gezeigt', '#3a3f48'], ['07.12. 18:03', 'BU', 'Abgelehnt von BU', 'Uhr offline – erneut gesendet 18:05', '#5c1f1f']];
+    return {
+      triggers: TR.map(([k, t, sub]) => ({ title: t, sub, pick: set({ trig: k }), style: 'text-align: left; padding: 12px; border-radius: 12px; color: #e6e8eb; background: ' + (s.trig === k ? '#0b3a52' : '#111318') + '; border: 1px solid ' + (s.trig === k ? '#03a9f4' : '#2c313a') })),
+      isState: s.trig === 'state' || s.trig === 'value', isAuto: s.trig === 'auto',
+      tokens: toks, rendered, jinja, color: s.color, draft: s.draft,
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      addWord: () => { const w = s.draft.trim(); if (w) this.setState({ tokens: s.tokens.concat(w.split(/\s+/).map((x) => ['w', x])), draft: '' }); },
+      endOver: (e) => e.preventDefault(), endDrop: (e) => { e.preventDefault(); if (s.drag !== null) move(s.drag, s.tokens.length); },
+      palette: Object.keys(CH).map((k) => ({ label: CH[k][0], add: () => this.setState({ tokens: s.tokens.concat([['c', k]]) }) })),
+      swatches: SW.map(([name, hex]) => ({ name, pick: set({ color: hex }), style: 'width: 34px; height: 34px; border-radius: 50%; background: ' + hex + '; border: 3px solid ' + (s.color === hex ? '#e6e8eb' : '#2c313a') })),
+      dur: s.dur, durLabel: s.dur + ' s', setDur: (e) => this.setState({ dur: Number(e.target.value) }),
+      repMin: s.repMin, repMax: s.repMax,
+      showOpts: seg(SHOW, 'show'), repOpts: seg(REP, 'rep'), goneOpts: seg(GONE, 'gone'),
+      showOnce: s.show === 'once', repInterval: s.rep === 'interval', goneState: s.gone === 'state',
+      repMinOpts: [5, 10, 15, 30].map((v) => ({ v, sel: v === s.repMin })), setRepMin: (e) => this.setState({ repMin: Number(e.target.value) }),
+      repMaxOpts: [[0, 'unbegrenzt'], [3, '3×'], [5, '5×'], [10, '10×']].map(([v, label]) => ({ v, label, sel: v === s.repMax })), setRepMax: (e) => this.setState({ repMax: Number(e.target.value) }),
+      summary: showTxt + repTxt + goneTxt,
+      toggles: OP.map(([k, l]) => ({ label: l, on: s.opt[k] ? 'true' : 'false', pick: () => this.setState({ opt: Object.assign({}, s.opt, { [k]: !s.opt[k] }) }), style: chip(s.opt[k]) })),
+      targets: TG.map(([k, l]) => ({ label: l, pick: () => this.setState({ tg: Object.assign({}, s.tg, { [k]: !s.tg[k] }) }), style: chip(s.tg[k]) })),
+      adv: s.adv, advLabel: s.adv ? 'einklappen' : 'erweitert', toggleAdv: set({ adv: !s.adv }),
+      expert: s.expert, expertLabel: s.expert ? 'Expertenansicht ausblenden' : 'Erzeugtes Template zeigen (Experte)', toggleExpert: set({ expert: !s.expert }),
+      history: H.map(([when, clocks, status, text, bg]) => ({ when, clocks, status, text, badge: 'padding: 2px 8px; border-radius: 999px; color: #e6e8eb; background: ' + bg }))
+    };
+  }
+}
+</script>
+</body>
+</html>

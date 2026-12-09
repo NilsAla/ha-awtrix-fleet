@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>AWTRIX Fleet – Feed-Editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#111318}
+a{color:#4fc3f7}a:hover{color:#81d4fa}
+button{font-family:inherit;cursor:pointer}
+input[type=range]{accent-color:#03a9f4}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #111318; color: #e6e8eb; font-family: Roboto, system-ui, sans-serif; font-size: 14px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 14px 28px; background: #1c1f26; border-bottom: 1px solid #2c313a">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03a9f4" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"></rect><path d="M6 11h2M10 11h1M13 11h5"></path></svg>AWTRIX Fleet</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="#" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Geräte</a>
+<a href="#" style="padding: 8px 14px; border-radius: 8px; background: #0b3a52; color: #e6e8eb; text-decoration: none; font-weight: 500">Feeds</a>
+<a href="Zeitplan.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Zeitplan</a>
+<a href="#" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Icons</a>
+<a href="#" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Profile</a>
+</nav>
+</header>
+<main style="max-width: 1360px; margin: 0 auto; padding: 24px 28px 48px">
+<div style="color: #9aa3ad; font-size: 13px">Feeds › Neuer Feed</div>
+<h1 style="margin: 6px 0 20px; font-size: 26px; font-weight: 500">KI Temperatur anzeigen</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">1 · Was soll angezeigt werden?</h2>
+<label for="ent" style="display: block; color: #9aa3ad; font-size: 12px; margin-bottom: 6px">Entität</label>
+<div style="display: flex; align-items: center; gap: 12px; background: #111318; border: 1px solid #03a9f4; border-radius: 10px; padding: 10px 12px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa3ad" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input id="ent" value="KI Thermometer Temperatur" style="flex: 1; min-width: 0; background: transparent; border: 0; color: #e6e8eb; font-size: 14px; font-family: inherit">
+<span style="font-family: Roboto Mono, monospace; font-size: 12px; color: #9aa3ad">sensor.ki_thermometer_temperatur</span>
+<span style="font-weight: 500">21,4 °C</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; align-items: center">
+<span style="color: #9aa3ad; font-size: 12px">Text</span>
+<code style="background: #111318; border: 1px solid #2c313a; border-radius: 8px; padding: 6px 10px; font-family: Roboto Mono, monospace">{Wert}°</code>
+<span style="color: #9aa3ad; font-size: 12px">Nachkommastellen</span>
+<div style="display: flex; gap: 4px">
+<sc-for list="{{decOpts}}" as="d" hint-placeholder-count="3"><button type="button" onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">2 · Wie soll es aussehen?</h2>
+<div style="color: #9aa3ad; font-size: 12px; margin-bottom: 8px">Textfarbe</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="6"><button type="button" aria-label="{{s.name}}" onClick="{{s.pick}}" style="{{s.style}}"></button></sc-for>
+<button type="button" onClick="{{pickAuto}}" style="{{autoStyle}}">Nach Wert färben</button>
+</div>
+<sc-if value="{{isAuto}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12px; color: #9aa3ad">
+<span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #2c313a"><b style="color: #4fc3f7">blau</b> unter 18°</span>
+<span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #2c313a"><b style="color: #81c784">grün</b> 18–24°</span>
+<span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #2c313a"><b style="color: #ffb74d">orange</b> über 24°</span>
+</div>
+</sc-if>
+<div style="color: #9aa3ad; font-size: 12px; margin: 18px 0 8px">Icon aus deiner Library</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{icons}}" as="ic" hint-placeholder-count="6">
+<button type="button" onClick="{{ic.pick}}" style="{{ic.style}}">
+<div style="display: grid; grid-template-columns: repeat(8, 5px); gap: 1px">
+<sc-for list="{{ic.px}}" as="p" hint-placeholder-count="64"><div style="width: 5px; height: 5px; background: {{p.c}}"></div></sc-for>
+</div>
+<span style="font-size: 12px; color: #e6e8eb">{{ic.name}}</span>
+<span style="font-size: 11px; color: #9aa3ad">{{ic.src}}</span>
+</button>
+</sc-for>
+</div>
+<a href="#" style="display: inline-block; margin-top: 10px; font-size: 13px">+ LaMetric durchsuchen · Selbst zeichnen · Mit KI erzeugen</a>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">3 · Wie lange und wie oft?</h2>
+<label for="dur" style="display: flex; justify-content: space-between; color: #9aa3ad; font-size: 12px">Anzeigedauer pro Durchlauf <b style="color: #e6e8eb">{{durLabel}}</b></label>
+<input id="dur" type="range" min="3" max="30" value="{{dur}}" onChange="{{setDur}}" style="width: 100%; margin: 8px 0 18px">
+<div style="color: #9aa3ad; font-size: 12px; margin-bottom: 8px">Aktualisieren</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{updOpts}}" as="u" hint-placeholder-count="3"><button type="button" onClick="{{u.pick}}" style="{{u.style}}">{{u.label}}</button></sc-for>
+</div>
+<div style="color: #9aa3ad; font-size: 12px; margin-top: 10px">Höchstens alle 30 s senden, auch wenn der Sensor öfter meldet.</div>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">4 · Wann sichtbar, wann weg?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="color: #9aa3ad; font-size: 12px">Zeitfenster</span>
+<span style="padding: 6px 12px; border-radius: 8px; background: #111318; border: 1px solid #2c313a">07:00 – 23:00</span>
+<span style="padding: 6px 12px; border-radius: 8px; background: #111318; border: 1px solid #2c313a">Mo – So</span>
+<span style="padding: 6px 12px; border-radius: 8px; background: #111318; border: 1px solid #2c313a">Schlafmodus: ausblenden</span>
+</div>
+<div style="color: #9aa3ad; font-size: 12px; margin: 16px 0 8px">Verschwinden</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{vanOpts}}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{v.pick}}" style="{{v.style}}">{{v.label}}</button></sc-for>
+</div>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 500">5 · Auf welchen Uhren?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{targets}}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+</section>
+
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 500">6 · Ablaufplan: wo in der Rotation?</h2>
+<span style="font-size: 12px; color: #9aa3ad">Ein Durchlauf: <b style="color: #e6e8eb">{{cycle}}</b></span>
+</div>
+<div role="tablist" style="display: flex; gap: 4px; border-bottom: 1px solid #2c313a; margin-bottom: 12px">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="{{tb.style}}">{{tb.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<div draggable="true" onDragStart="{{r.dragStart}}" onDragOver="{{r.dragOver}}" onDrop="{{r.drop}}" style="{{r.style}}">
+<svg width="14" height="18" viewBox="0 0 14 18" fill="#6b7480" aria-hidden="true" style="cursor: grab; flex: none"><circle cx="4" cy="4" r="1.6"></circle><circle cx="10" cy="4" r="1.6"></circle><circle cx="4" cy="9" r="1.6"></circle><circle cx="10" cy="9" r="1.6"></circle><circle cx="4" cy="14" r="1.6"></circle><circle cx="10" cy="14" r="1.6"></circle></svg>
+<span style="width: 22px; color: #9aa3ad; font-size: 12px; text-align: right">{{r.pos}}</span>
+<span style="flex: 1; min-width: 0; font-weight: 500; color: {{r.color}}">{{r.name}}</span>
+<span style="{{r.badgeStyle}}">{{r.kind}}</span>
+<span style="width: 40px; text-align: right; font-size: 12px; color: #9aa3ad">{{r.dur}}</span>
+<button type="button" aria-label="nach oben" onClick="{{r.up}}" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid #2c313a; background: transparent; color: #9aa3ad">↑</button>
+<button type="button" aria-label="nach unten" onClick="{{r.down}}" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid #2c313a; background: transparent; color: #9aa3ad">↓</button>
+<button type="button" role="switch" aria-checked="{{r.on}}" aria-label="aktiv" onClick="{{r.toggle}}" style="{{r.switchStyle}}"><span style="{{r.knobStyle}}"></span></button>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 12px; color: #9aa3ad">
+<span>Ziehen oder Pfeile zum Sortieren. Bedingte Feeds erscheinen nur, solange ihre Bedingung erfüllt ist.</span>
+<span style="font-family: Roboto Mono, monospace">PUT /api/v1/apps/order</span>
+</div>
+</section>
+</div>
+
+<aside style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 500">Vorschau</h2>
+<div style="color: #9aa3ad; font-size: 12px; margin-bottom: 14px">So sieht es auf der KI-Uhr aus (32 × 8)</div>
+<div style="background: #050506; border-radius: 10px; padding: 12px; overflow-x: auto">
+<div role="img" aria-label="Matrix-Vorschau" style="display: grid; grid-template-columns: repeat(32, 9px); gap: 2px; width: max-content">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="256"><div style="width: 9px; height: 9px; border-radius: 2px; background: {{c.c}}"></div></sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 12px; font-size: 12px; color: #9aa3ad"><span>Zeigen auf:</span><b style="color: #e6e8eb">{{targetSummary}}</b></div>
+<button type="button" style="margin-top: 14px; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #2c313a; background: #111318; color: #e6e8eb; font-size: 14px">Jetzt testweise auf KI anzeigen</button>
+</section>
+<section style="background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 500">Was die Engine sendet</h2>
+<div style="font-family: Roboto Mono, monospace; font-size: 12px; color: #9aa3ad; margin-bottom: 8px">ki-awtrix/cmd/apps/pushed/ki_temp</div>
+<pre style="margin: 0; padding: 12px; background: #111318; border: 1px solid #2c313a; border-radius: 10px; font-family: Roboto Mono, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; color: #c5e1a5">{{payload}}</pre>
+</section>
+<div style="display: flex; gap: 10px">
+<button type="button" style="flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #2c313a; background: transparent; color: #e6e8eb; font-size: 14px">Abbrechen</button>
+<button type="button" style="flex: 2; padding: 12px; border-radius: 10px; border: 0; background: #03a9f4; color: #0b1b24; font-size: 14px; font-weight: 700">Feed speichern</button>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1880}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { color: '#ffffff', auto: false, icon: 'thermo', dec: 1, dur: 7, upd: 'change', van: 'cond', tg: { WZ: false, KI: true, BU: false, ALL: false, ME: false }, tab: 'KI', drag: null,
+    order: { WZ: ['time', 'date', 'spotify', 'druck', 'new', 'temp', 'hum', 'bat'], KI: ['time', 'new', 'date', 'klima_h', 'wetter', 'druck', 'temp', 'bat'], BU: ['time', 'date', 'new', 'co2', 'druck', 'spotify', 'bat'] },
+    off: { temp: true, hum: true, bat: true } }; }
+  move(clock, from, to) { const o = Object.assign({}, this.state.order), l = o[clock].slice(); if (to < 0 || to >= l.length) return; const [x] = l.splice(from, 1); l.splice(to, 0, x); o[clock] = l; this.setState({ order: o }); }
+  renderVals() {
+    const s = this.state, set = (o) => () => this.setState(o);
+    const PAL = { w: '#ffffff', r: '#ff3b30', b: '#2196f3', y: '#ffc107', g: '#9e9e9e', p: '#b388ff', o: '#ff9800' };
+    const ICONS = [
+      ['thermo', 'Thermometer', 'LaMetric', ['..www...', '..w.w...', '..w.w...', '..wrw...', '..wrw...', '.wrrrw..', '.wrrrw..', '..www...']],
+      ['drop', 'Tropfen', 'LaMetric', ['...b....', '...b....', '..bbb...', '..bbb...', '.bbbbb..', '.bbwbb..', '.bbbbb..', '..bbb...']],
+      ['bell', 'Glocke', 'eigen', ['...y....', '..yyy...', '.yyyyy..', '.yyyyy..', '.yyyyy..', 'yyyyyyy.', '........', '...y....']],
+      ['print', 'Drucker', 'LaMetric', ['..wwww..', '..w..w..', 'gggggggg', 'gggggggg', 'gg....gg', '..wwww..', '..wwww..', '........']],
+      ['music', 'Musik', 'KI', ['....pppp', '....p..p', '....p..p', '....p..p', '..ppp.pp', '.pppppp.', '..pp....', '........']],
+      ['sun', 'Sonne', 'LaMetric', ['...o....', '.o.o.o..', '..ooo...', 'ooooooo.', '..ooo...', '.o.o.o..', '...o....', '........']]
+    ];
+    const px = (rows) => rows.join('').split('').map((ch) => ({ c: PAL[ch] || '#23262d' }));
+    const chip = (on) => 'padding: 8px 14px; border-radius: 999px; font-size: 13px; border: 1px solid ' + (on ? '#03a9f4' : '#2c313a') + '; background: ' + (on ? '#0b3a52' : '#111318') + '; color: #e6e8eb';
+    const value = 21.4, text = (s.dec ? value.toFixed(1) : String(Math.round(value))) + '°';
+    const tc = s.auto ? (value < 18 ? '#4fc3f7' : value > 24 ? '#ffb74d' : '#81c784') : s.color;
+    const F = { '0': ['111', '101', '101', '101', '111'], '1': ['010', '110', '010', '010', '111'], '2': ['111', '001', '111', '100', '111'], '3': ['111', '001', '111', '001', '111'], '4': ['101', '101', '111', '001', '001'], '5': ['111', '100', '111', '001', '111'], '6': ['111', '100', '111', '101', '111'], '7': ['111', '001', '001', '001', '001'], '8': ['111', '101', '111', '101', '111'], '9': ['111', '101', '111', '001', '111'], '.': ['0', '0', '0', '0', '1'], '°': ['111', '101', '111', '000', '000'] };
+    const grid = Array.from({ length: 8 }, () => Array(32).fill('#1a1b1f'));
+    const icon = ICONS.find((i) => i[0] === s.icon);
+    icon[3].forEach((row, y) => row.split('').forEach((ch, x) => { if (PAL[ch]) grid[y][x] = PAL[ch]; }));
+    let cx = 11;
+    text.split('').forEach((ch) => { const g = F[ch]; if (!g) return; g.forEach((row, y) => row.split('').forEach((b, x) => { if (b === '1') grid[y + 2][cx + x] = tc; })); cx += g[0].length + 1; });
+    const cells = [].concat(...grid).map((c) => ({ c }));
+    const sw = [['Weiß', '#ffffff'], ['Blau', '#03a9f4'], ['Grün', '#81c784'], ['Orange', '#ff9800'], ['Rot', '#ff5252'], ['Lila', '#b388ff']];
+    const tl = [['WZ', 'WZ'], ['KI', 'KI'], ['BU', 'BU'], ['ALL', 'Alle Uhren'], ['ME', 'Wo ich gerade bin']];
+    const sel = tl.filter(([k]) => s.tg[k]).map(([, l]) => l);
+    const tgObj = s.tg;
+    const A = { time: ['Uhrzeit', 'Built-in', 7], date: ['Datum', 'Built-in', 5], new: ['KI Temperatur (dieser Feed)', 'Neu', s.dur], klima_h: ['Raumklima Feuchte', 'Feed', 7], wetter: ['Wetter', 'Script · Hub', 8], spotify: ['Spotify', 'Feed · bedingt', 10], druck: ['Drucker', 'Feed · bedingt', 7], co2: ['Raumklima CO₂', 'Feed', 5], temp: ['Temperatur (intern)', 'Built-in', 5], hum: ['Feuchte (intern)', 'Built-in', 5], bat: ['Batterie', 'Built-in', 5] };
+    const BADGE = { 'Built-in': '#2c313a', 'Neu': '#03a9f4', 'Feed': '#1e4d3a', 'Feed · bedingt': '#4a3512', 'Script · Hub': '#3b2d63' };
+    const tab = s.tab, full = s.order[tab], show = (id) => id !== 'new' || s.tg[tab] || s.tg.ALL;
+    const vis = full.filter(show);
+    const cycle = vis.filter((id) => !s.off[id]).reduce((n, id) => n + A[id][2], 0);
+    const rows = vis.map((id, i) => {
+      const a = A[id], on = !s.off[id], isNew = id === 'new', fi = full.indexOf(id);
+      return {
+        pos: i + 1, name: a[0], kind: a[1], dur: a[2] + ' s', on: on ? 'true' : 'false', color: on ? '#e6e8eb' : '#9aa3ad',
+        badgeStyle: 'padding: 3px 9px; border-radius: 999px; font-size: 11px; white-space: nowrap; color: ' + (isNew ? '#0b1b24' : '#e6e8eb') + '; background: ' + BADGE[a[1]],
+        style: 'display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: ' + (isNew ? '#0b3a52' : '#111318') + '; border: 1px ' + (s.drag === id ? 'dashed #e6e8eb' : 'solid ' + (isNew ? '#03a9f4' : '#2c313a')),
+        dragStart: () => this.setState({ drag: id }), dragOver: (e) => e.preventDefault(),
+        drop: (e) => { e.preventDefault(); const d = s.drag; this.setState({ drag: null }); if (d && d !== id) this.move(tab, full.indexOf(d), fi); },
+        up: () => this.move(tab, fi, fi - 1), down: () => this.move(tab, fi, fi + 1),
+        toggle: () => this.setState({ off: Object.assign({}, s.off, { [id]: on }) }),
+        switchStyle: 'position: relative; width: 44px; height: 26px; flex: none; border-radius: 999px; border: 0; padding: 0; background: ' + (on ? '#03a9f4' : '#3a3f48'),
+        knobStyle: 'position: absolute; top: 3px; left: ' + (on ? '21px' : '3px') + '; width: 20px; height: 20px; border-radius: 50%; background: #ffffff'
+      };
+    });
+    const tabs = ['WZ', 'KI', 'BU'].map((k) => ({ label: k + ' AWTRIX', on: tab === k ? 'true' : 'false', pick: set({ tab: k }), style: 'padding: 8px 14px; border: 0; background: transparent; font-size: 13px; color: ' + (tab === k ? '#e6e8eb' : '#9aa3ad') + '; border-bottom: 2px solid ' + (tab === k ? '#03a9f4' : 'transparent') }));
+    const payload = JSON.stringify({ text, icon: s.icon, textColor: tc.toUpperCase(), durationMs: s.dur * 1000 }, null, 2);
+    return {
+      decOpts: [0, 1].map((d) => ({ label: d === 0 ? 'keine' : '1', pick: set({ dec: d }), style: chip(s.dec === d) })),
+      swatches: sw.map(([name, hex]) => ({ name, pick: set({ color: hex, auto: false }), style: 'width: 36px; height: 36px; border-radius: 50%; background: ' + hex + '; border: 3px solid ' + (!s.auto && s.color === hex ? '#e6e8eb' : '#2c313a') })),
+      pickAuto: set({ auto: true }), autoStyle: chip(s.auto), isAuto: s.auto,
+      icons: ICONS.map(([id, name, src, rows]) => ({ name, src, px: px(rows), pick: set({ icon: id }), style: 'display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 12px; background: #111318; border: 2px solid ' + (s.icon === id ? '#03a9f4' : '#2c313a') })),
+      dur: s.dur, durLabel: s.dur + ' s', setDur: (e) => this.setState({ dur: Number(e.target.value) }),
+      updOpts: [['change', 'Bei jeder Änderung'], ['1m', 'Jede Minute'], ['5m', 'Alle 5 Minuten']].map(([k, l]) => ({ label: l, pick: set({ upd: k }), style: chip(s.upd === k) })),
+      vanOpts: [['never', 'Nie – bleibt in der Rotation'], ['cond', 'Wenn Sensor nicht verfügbar'], ['idle', 'Nach 30 min ohne Update']].map(([k, l]) => ({ label: l, pick: set({ van: k }), style: chip(s.van === k) })),
+      targets: tl.map(([k, l]) => ({ label: l, pick: () => this.setState({ tg: Object.assign({}, tgObj, { [k]: !tgObj[k] }) }), style: chip(s.tg[k]) })),
+      targetSummary: sel.length ? sel.join(', ') : 'keine Uhr gewählt',
+      cells, payload, rows, tabs, cycle: cycle + ' s'
+    };
+  }
+}
+</script>
+</body>
+</html>

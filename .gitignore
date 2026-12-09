@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+# Node / Frontend
+node_modules/
+frontend/.cache/
+# Laufzeitdaten der Integration (gehören nie ins Repo)
+*.db
+*.db-wal
+*.db-shm
+# Secrets & lokale Einstellungen
+.env
+.env.*
+secrets.yaml
+*.local.*
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store

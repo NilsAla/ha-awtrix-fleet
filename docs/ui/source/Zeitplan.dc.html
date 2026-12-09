@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>AWTRIX Fleet – Zeitplan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#111318}
+a{color:#4fc3f7}a:hover{color:#81d4fa}
+button{font-family:inherit;cursor:pointer}
+input[type=range]{accent-color:#03a9f4}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #111318; color: #e6e8eb; font-family: Roboto, system-ui, sans-serif; font-size: 14px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 14px 28px; background: #1c1f26; border-bottom: 1px solid #2c313a">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03a9f4" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"></rect><path d="M6 11h2M10 11h1M13 11h5"></path></svg>AWTRIX Fleet</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="#" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Geräte</a>
+<a href="Main.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Feeds</a>
+<a href="#" style="padding: 8px 14px; border-radius: 8px; background: #0b3a52; color: #e6e8eb; text-decoration: none; font-weight: 500">Zeitplan</a>
+<a href="#" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Icons</a>
+<a href="#" style="padding: 8px 14px; border-radius: 8px; color: #9aa3ad; text-decoration: none">Profile</a>
+</nav>
+</header>
+<main style="max-width: 1360px; margin: 0 auto; padding: 24px 28px 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px">
+<div>
+<h1 style="margin: 0; font-size: 26px; font-weight: 500">Was läuft wann auf welcher Uhr?</h1>
+<div style="color: #9aa3ad; margin-top: 4px">Heute, Mi 9. Dezember · vor jetzt: tatsächlich gesendet · nach jetzt: Prognose</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #9aa3ad">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 10px; border-radius: 3px; background: #0b3a52; border: 1px solid #03a9f4"></span>Dauerhaft</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 10px; border-radius: 3px; background: #3a2a10; border: 1px dashed #ff9800"></span>Nur wenn Bedingung erfüllt</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; transform: rotate(45deg); background: #b388ff"></span>Ereignis</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 10px; border-radius: 3px; background: #22252c"></span>Ruhezeit</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 999 1 700px; min-width: 0; background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px; overflow-x: auto">
+<div style="min-width: 720px">
+<div style="display: flex; margin-left: 72px; position: relative; height: 20px; color: #9aa3ad; font-size: 12px">
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="7"><span style="position: absolute; left: {{h.left}}; transform: translateX(-50%)">{{h.label}}</span></sc-for>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: stretch; border-top: 1px solid #2c313a">
+<div style="width: 72px; flex: none; padding-top: 14px; font-weight: 500">{{r.name}}<div style="font-size: 11px; color: #9aa3ad; font-weight: 400">{{r.sub}}</div></div>
+<div style="position: relative; flex: 1; height: 112px">
+<div style="position: absolute; top: 0; bottom: 0; left: 0; width: 5.56%; background: #22252c"></div>
+<div style="position: absolute; top: 0; bottom: 0; right: 0; width: 5.56%; background: #22252c"></div>
+<sc-for list="{{r.blocks}}" as="b" hint-placeholder-count="2"><button type="button" onClick="{{b.pick}}" style="{{b.style}}">{{b.name}}</button></sc-for>
+<sc-for list="{{r.marks}}" as="m" hint-placeholder-count="2"><button type="button" aria-label="{{m.name}}" onClick="{{m.pick}}" style="{{m.style}}"></button></sc-for>
+<div style="position: absolute; top: 0; bottom: 0; left: 90.4%; width: 2px; background: #ff5252"></div>
+</div>
+</div>
+</sc-for>
+<div style="margin-left: 72px; position: relative; height: 18px; font-size: 11px; color: #ff8a80"><span style="position: absolute; left: 90.4%; transform: translateX(-50%)">jetzt 22:11</span></div>
+</div>
+<h2 style="margin: 22px 0 10px; font-size: 15px; font-weight: 500">Gerade in der Rotation</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{rotation}}" as="ro" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><b style="width: 40px">{{ro.name}}</b>
+<sc-for list="{{ro.apps}}" as="a" hint-placeholder-count="3"><span style="padding: 4px 10px; border-radius: 999px; background: #111318; border: 1px solid #2c313a; font-size: 12px">{{a}}</span></sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+
+<aside style="flex: 1 1 360px; min-width: 0; background: #1c1f26; border: 1px solid #2c313a; border-radius: 14px; padding: 20px">
+<div style="font-size: 12px; color: #9aa3ad">Woher kommt das?</div>
+<h2 style="margin: 4px 0 10px; font-size: 20px; font-weight: 500">{{d.name}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px">
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #111318; border: 1px solid #2c313a">{{d.kind}}</span>
+<span style="{{d.srcStyle}}">{{d.src}}</span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 12px; font-size: 13px">
+<dt style="color: #9aa3ad">Daten aus</dt><dd style="margin: 0; font-family: Roboto Mono, monospace; font-size: 12px; overflow-wrap: anywhere">{{d.entity}}</dd>
+<dt style="color: #9aa3ad">Sichtbar</dt><dd style="margin: 0">{{d.when}}</dd>
+<dt style="color: #9aa3ad">Aussehen</dt><dd style="margin: 0">{{d.look}}</dd>
+<dt style="color: #9aa3ad">Uhren</dt><dd style="margin: 0">{{d.targets}}</dd>
+<dt style="color: #9aa3ad">Zuletzt</dt><dd style="margin: 0">{{d.last}}</dd>
+</dl>
+<sc-if value="{{d.isApp}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #2c313a">
+<label for="qd" style="display: flex; justify-content: space-between; font-size: 12px; color: #9aa3ad">Anzeigedauer <b style="color: #e6e8eb">{{durLabel}}</b></label>
+<input id="qd" type="range" min="3" max="30" value="{{dur}}" onChange="{{setDur}}" style="width: 100%; margin: 8px 0 14px">
+<div style="display: flex; gap: 10px">
+<button type="button" style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #2c313a; background: transparent; color: #e6e8eb">Heute pausieren</button>
+<a href="Main.dc.html" style="flex: 1; padding: 10px; border-radius: 10px; background: #03a9f4; color: #0b1b24; text-decoration: none; text-align: center; font-weight: 700">Im Editor öffnen</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{d.isHa}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #2c313a; font-size: 13px; color: #9aa3ad">Kommt aus einer HA-Automation, die eine <code style="font-family: Roboto Mono, monospace; color: #e6e8eb">awtrix_fleet</code>-Action aufruft. Hier nur sichtbar, gepflegt wird sie in HA.
+<a href="#" style="display: block; margin-top: 12px; padding: 10px; border-radius: 10px; border: 1px solid #2c313a; text-align: center; color: #e6e8eb; text-decoration: none">In Home Assistant öffnen</a>
+</div>
+</sc-if>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":880}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'drucker', dur: { klima_ki: 7, klima_bu: 5, drucker: 7, spotify: 10, airfryer: 7, tuer: 15 } }; }
+  renderVals() {
+    const s = this.state;
+    const F = {
+      klima_ki: ['Raumklima KI', 'Dauerhaft', 'app', 'sensor.ki_thermometer_temperatur', '07:00–23:00, bei Änderung (max. alle 30 s)', 'Thermometer · nach Wert gefärbt', 'KI', '22:09 · 21,4°'],
+      klima_bu: ['Raumklima BU', 'Dauerhaft', 'app', 'sensor.buro_bu_airqualitysensor_* (3 Werte)', '07:00–23:00, bei Änderung', '3 Apps: Temp, Feuchte, CO₂', 'BU', '22:10 · 812 ppm'],
+      drucker: ['Drucker Fortschritt', 'Nur wenn Bedingung erfüllt', 'app', 'sensor.anycubic_kobra_x_job_progress', 'solange binary_sensor.anycubic_kobra_x_job_in_progress an ist', 'Drucker-Icon · Progressbar', 'Alle Uhren', '16:40 · 100 %, danach entfernt'],
+      spotify: ['Spotify', 'Nur wenn Bedingung erfüllt', 'app', 'media_player.spotify_nils_al', 'solange Wiedergabe läuft', 'Lauftext Interpret – Titel', 'WZ, BU', '22:11 · läuft'],
+      airfryer: ['Airfryer Restzeit', 'Nur wenn Bedingung erfüllt', 'app', 'sensor.xiaomi_airfryer_remaining', 'solange Airfryer läuft', 'Restzeit in min', 'KI', '12:25 · fertig'],
+      timer: ['Küchentimer', 'Ereignis', 'ha', 'automation · KI Küchentimer Vordergrund', 'solange ein timer.kuechenuhr* läuft (hold)', 'Restzeit, exklusiv', 'Alle Uhren', '18:22 · abgelaufen'],
+      klingel: ['Klingel · Ding Dong', 'Ereignis', 'ha', 'automation · Klingel AWTRIX – Ding Dong', 'bei binary_sensor.vordereingang_ding → an, 20 s', 'Glocke · weckt Display', 'Alle Uhren', '17:42'],
+      tuer: ['Wohnungstür offen', 'Ereignis', 'app', 'binary_sensor.myggbett_door_window_sensor_tur_6', 'wenn > 5 min offen', 'Warn-Icon · Lauftext', 'Alle Uhren', '08:12']
+    };
+    const pos = (a) => ((a - 6) / 18 * 100).toFixed(2) + '%';
+    const blk = (id, a, b, lane) => {
+      const k = F[id][1], on = s.sel === id, dash = k !== 'Dauerhaft';
+      return { name: F[id][0], pick: () => this.setState({ sel: id }), style: 'position: absolute; top: ' + (lane ? 46 : 10) + 'px; left: ' + pos(a) + '; width: ' + ((b - a) / 18 * 100).toFixed(2) + '%; height: 30px; padding: 0 8px; box-sizing: border-box; border-radius: 6px; font-size: 12px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e6e8eb; background: ' + (dash ? '#3a2a10' : '#0b3a52') + '; border: 1px ' + (dash ? 'dashed #ff9800' : 'solid #03a9f4') + '; outline: ' + (on ? '2px solid #e6e8eb' : 'none') + '; outline-offset: 1px' };
+    };
+    const mk = (id, t) => ({ name: F[id][0], pick: () => this.setState({ sel: id }), style: 'position: absolute; top: 84px; left: calc(' + pos(t) + ' - 8px); width: 16px; height: 16px; padding: 0; border: ' + (s.sel === id ? '2px solid #e6e8eb' : '0') + '; transform: rotate(45deg); background: #b388ff' });
+    const rows = [
+      { name: 'WZ', sub: 'TC001', blocks: [blk('spotify', 18.5, 21.75, 0), blk('drucker', 14.17, 16.67, 1)], marks: [mk('tuer', 8.2), mk('klingel', 17.7)] },
+      { name: 'KI', sub: 'TC001', blocks: [blk('klima_ki', 7, 23, 0), blk('airfryer', 12.08, 12.42, 1), blk('drucker', 14.17, 16.67, 1), blk('timer', 18.17, 18.37, 1)], marks: [mk('tuer', 8.2), mk('klingel', 17.7)] },
+      { name: 'BU', sub: 'TC001', blocks: [blk('klima_bu', 7, 23, 0), blk('drucker', 14.17, 16.67, 1), blk('spotify', 18.5, 21.75, 1)], marks: [mk('tuer', 8.2), mk('klingel', 17.7)] }
+    ];
+    const f = F[s.sel], isApp = f[2] === 'app', durs = s.dur, cur = durs[s.sel] || 7;
+    return {
+      hours: [6, 9, 12, 15, 18, 21, 24].map((h) => ({ label: String(h).padStart(2, '0') + ':00', left: pos(h) })),
+      rows,
+      rotation: [{ name: 'WZ', apps: ['Uhrzeit 7 s', 'Datum 5 s', 'Spotify 10 s'] }, { name: 'KI', apps: ['Uhrzeit 7 s', 'Raumklima KI 7 s'] }, { name: 'BU', apps: ['Uhrzeit 7 s', 'Temp 5 s', 'Feuchte 5 s', 'CO₂ 5 s', 'Spotify 10 s'] }],
+      d: { name: f[0], kind: f[1], src: isApp ? 'Feed in AWTRIX Fleet' : 'HA-Automation', srcStyle: 'padding: 4px 10px; border-radius: 999px; font-size: 12px; color: ' + (isApp ? '#0b1b24' : '#e6e8eb') + '; background: ' + (isApp ? '#4fc3f7' : '#5e35b1'), entity: f[3], when: f[4], look: f[5], targets: f[6], last: f[7], isApp, isHa: !isApp },
+      dur: cur, durLabel: cur + ' s', setDur: (e) => this.setState({ dur: Object.assign({}, durs, { [s.sel]: Number(e.target.value) }) })
+    };
+  }
+}
+</script>
+</body>
+</html>
