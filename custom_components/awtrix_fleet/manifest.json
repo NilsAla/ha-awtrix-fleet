@@ -20,7 +20,7 @@
     "custom_components.awtrix_fleet"
   ],
   "requirements": [],
-  "version": "0.1.0",
+  "version": "0.1.1",
   "zeroconf": [
     {
       "type": "_awtrixng._tcp.local."

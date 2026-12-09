@@ -369,18 +369,6 @@ class OnboardingWizard:
         except ValueError as exc:
             return WizardApplyResult(ok=False, step="plan", error=str(exc))
 
-        # 2. Apply partial PUT /api/v1/system + reboot
-        try:
-            if plan.system_payload:
-                await old_client.put_system(plan.system_payload)
-                await old_client.post_reboot()
-        except AwtrixApiError as exc:
-            rolled = await self._async_rollback(snapshot, new_auth_user, new_auth_pass)
-            return WizardApplyResult(
-                ok=False, step="apply", rolled_back=rolled, error=str(exc)
-            )
-
-        # 3. Verify: new credentials + availability on new prefix
         new_client = AwtrixHttpClient(
             session,
             host,
@@ -388,6 +376,24 @@ class OnboardingWizard:
             auth_user=new_auth_user if enable_auth else current_auth_user,
             auth_pass=new_auth_pass if enable_auth else current_auth_pass,
         )
+
+        # 2. Apply partial PUT /api/v1/system + reboot
+        # Note: AWTRIX NG enforces newly enabled auth immediately on PUT /api/v1/system,
+        # so POST /api/v1/device/reboot must try new_client first, falling back to old_client.
+        try:
+            if plan.system_payload:
+                await old_client.put_system(plan.system_payload)
+                try:
+                    await new_client.post_reboot()
+                except AwtrixApiError:
+                    await old_client.post_reboot()
+        except AwtrixApiError as exc:
+            rolled = await self._async_rollback(snapshot, new_auth_user, new_auth_pass)
+            return WizardApplyResult(
+                ok=False, step="apply", rolled_back=rolled, error=str(exc)
+            )
+
+        # 3. Verify: new credentials + availability on new prefix
 
         try:
             if simulate_verify_failure:

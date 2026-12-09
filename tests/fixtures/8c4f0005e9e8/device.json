@@ -1,0 +1,73 @@
+{
+  "version": "1.1.2",
+  "uid": "8c4f0005e9e8",
+  "boardType": "awtrixng",
+  "soc": "esp32",
+  "updateImage": "firmware-awtrix-ng.bin",
+  "ipAddress": "192.168.99.158",
+  "hostname": "KI AWTRIX",
+  "wifiRssi": -61,
+  "uptimeSeconds": 6478756,
+  "freeHeapBytes": 120472,
+  "minFreeHeapBytes": 86140,
+  "largestFreeBlockBytes": 110580,
+  "scriptingRunning": false,
+  "scriptHeapPool": "internal",
+  "scriptHeapBudgetBytes": 98304,
+  "resetReason": "software",
+  "fps": 42,
+  "brightness": 184,
+  "lightLevel": 0,
+  "ldrRaw": 0,
+  "batteryPercent": 94,
+  "batteryVoltage": 4.14,
+  "batteryPinMillivolts": 2315,
+  "lowBattery": false,
+  "temperature": 24.3,
+  "humidity": 28.3,
+  "matrixPower": false,
+  "currentApp": "Time",
+  "indicators": [
+    {
+      "on": true,
+      "color": "#FFFFFF",
+      "blinkMs": 0,
+      "fadeMs": 0
+    },
+    {
+      "on": true,
+      "color": "#FFFFFF",
+      "blinkMs": 0,
+      "fadeMs": 0
+    },
+    {
+      "on": true,
+      "color": "#FFFFFF",
+      "blinkMs": 0,
+      "fadeMs": 0
+    }
+  ],
+  "messageCount": 197792,
+  "wifi": {
+    "enabled": true,
+    "state": "connected",
+    "host": "Unifi_IoT",
+    "endpoint": "192.168.99.158",
+    "attempts": 0,
+    "retryInMs": 0,
+    "connects": 4,
+    "error": null,
+    "lastError": "lost"
+  },
+  "mqtt": {
+    "enabled": true,
+    "state": "connected",
+    "host": "192.168.42.10",
+    "endpoint": "192.168.42.10:1883",
+    "attempts": 0,
+    "retryInMs": 0,
+    "connects": 12,
+    "error": null,
+    "lastError": "refused"
+  }
+}
