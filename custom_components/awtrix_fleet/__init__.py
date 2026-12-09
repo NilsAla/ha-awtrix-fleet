@@ -12,6 +12,7 @@ from homeassistant.helpers import config_validation as cv, device_registry as dr
 from .const import DOMAIN, PLATFORMS
 from .coordinator import FleetManager
 from .panel import async_register_panel, async_unregister_panel
+from .services import async_register_services
 from .websocket_api import async_register_websocket_commands
 
 _LOGGER = logging.getLogger(__name__)
@@ -19,11 +20,12 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
-    """Set up the AWTRIX Fleet component (WebSocket commands)."""
+    """Set up the AWTRIX Fleet component (WebSocket commands & services)."""
     hass.data.setdefault(DOMAIN, {})
     if not hass.data[DOMAIN].get("ws_registered"):
         async_register_websocket_commands(hass)
         hass.data[DOMAIN]["ws_registered"] = True
+    await async_register_services(hass)
     return True
 
 
@@ -33,6 +35,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if not hass.data[DOMAIN].get("ws_registered"):
         async_register_websocket_commands(hass)
         hass.data[DOMAIN]["ws_registered"] = True
+    await async_register_services(hass)
 
     manager = FleetManager(hass, entry)
     hass.data[DOMAIN]["manager"] = manager

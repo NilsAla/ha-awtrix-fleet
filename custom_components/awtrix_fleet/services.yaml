@@ -1,0 +1,139 @@
+notify:
+  name: Send AWTRIX Fleet notification
+  description: Send a saved AWTRIX Fleet notification by ID or an ad-hoc message to target clocks.
+  fields:
+    notification_id:
+      name: Notification ID
+      description: ID or slug of a saved notification in AWTRIX Fleet.
+      selector:
+        text:
+    text:
+      name: Message text
+      description: Ad-hoc text or override for the saved notification.
+      selector:
+        text:
+    icon:
+      name: Icon ID
+      selector:
+        text:
+    color:
+      name: Text color
+      example: "#F59E0B"
+      selector:
+        text:
+    duration_s:
+      name: Duration (seconds)
+      default: 10
+      selector:
+        number:
+          min: 2
+          max: 120
+    hold:
+      name: Hold until dismissed
+      default: false
+      selector:
+        boolean:
+    wakeup:
+      name: Wake display
+      default: true
+      selector:
+        boolean:
+    target_mode:
+      name: Target mode
+      selector:
+        select:
+          options:
+            - all
+            - presence
+    uids:
+      name: Target clock UIDs
+      selector:
+        object:
+
+push_app:
+  name: Push or remove app
+  description: Push a custom app to target AWTRIX NG clocks or delete it.
+  fields:
+    app_name:
+      name: App name
+      required: true
+      selector:
+        text:
+    text:
+      name: Text
+      selector:
+        text:
+    icon:
+      name: Icon ID
+      selector:
+        text:
+    color:
+      name: Text color
+      selector:
+        text:
+    duration_s:
+      name: Duration (seconds)
+      selector:
+        number:
+          min: 2
+          max: 60
+    progress:
+      name: Progress (0–100)
+      selector:
+        number:
+          min: 0
+          max: 100
+    delete:
+      name: Delete app
+      default: false
+      selector:
+        boolean:
+
+dismiss:
+  name: Dismiss notification
+  description: Dismiss the active or a named notification on target clocks.
+  fields:
+    name:
+      name: Notification name (optional)
+      selector:
+        text:
+
+indicator:
+  name: Set indicator
+  description: Set or clear corner indicator 1–3 on target clocks.
+  fields:
+    indicator:
+      name: Indicator slot (1–3)
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 3
+    color:
+      name: Color
+      default: "#F59E0B"
+      selector:
+        text:
+    blink_ms:
+      name: Blink interval (ms)
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 5000
+    fade_ms:
+      name: Fade interval (ms)
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 5000
+    clear:
+      name: Turn off indicator
+      default: false
+      selector:
+        boolean:
+
+sync_icons:
+  name: Sync icon library to clocks
+  description: Upload missing or updated 8×8 icons from the local library to AWTRIX NG clocks.

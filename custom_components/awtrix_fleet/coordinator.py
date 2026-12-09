@@ -46,7 +46,11 @@ from .const import (
     SIGNAL_LOGS_UPDATED,
     SUBENTRY_TYPE_CLOCK,
 )
+from .feeds import FeedEngine
+from .icons import IconLibraryManager
+from .indicators import IndicatorEngine
 from .inventory import FleetInventoryScanner
+from .migration import MigrationAssistant
 from .models import (
     ClockConfig,
     ClockRuntimeState,
@@ -54,8 +58,10 @@ from .models import (
     LogEntry,
     parse_semver,
 )
+from .notifications import NotificationEngine
 from .repairs import async_clear_clock_repairs, async_update_clock_repairs
 from .storage import FleetStorage
+from .targeting import resolve_target_uids
 from .wizard import OnboardingWizard, WizardApplyResult
 
 _LOGGER = logging.getLogger(__name__)
@@ -138,6 +144,11 @@ class FleetManager:
         self.storage = FleetStorage(hass)
         self.inventory = FleetInventoryScanner(hass)
         self.wizard = OnboardingWizard(hass)
+        self.feeds = FeedEngine(self)
+        self.notifications = NotificationEngine(self)
+        self.indicators = IndicatorEngine(self)
+        self.icons = IconLibraryManager(self)
+        self.migration = MigrationAssistant(self)
 
         self.clocks: dict[str, ClockConfig] = {}
         self.states: dict[str, ClockRuntimeState] = {}
@@ -185,7 +196,7 @@ class FleetManager:
         return _unsub
 
     async def async_start(self) -> None:
-        """Initialize storage, clocks, discovery, timers, and inventory scanner."""
+        """Initialize storage, clocks, discovery, timers, inventory, and Phase 2 engines."""
         await self.storage.async_initialize()
 
         # Load clocks from config subentries
@@ -196,6 +207,11 @@ class FleetManager:
 
         await self.async_sync_config_mirror()
         await self.discovery.async_start()
+
+        # Start Phase 2 runtime engines
+        await self.feeds.async_start()
+        await self.notifications.async_start()
+        await self.indicators.async_start()
 
         # Initial read-only Bestandsaufnahme + event listeners for reloads
         await self.async_refresh_inventory()
@@ -226,11 +242,14 @@ class FleetManager:
         self.hass.async_create_task(self.async_refresh_firmware_releases())
 
     async def async_stop(self) -> None:
-        """Stop all subscriptions, timers, and close storage cleanly."""
+        """Stop all subscriptions, timers, Phase 2 engines, and close storage cleanly."""
         for unsub in self._unsubs:
             unsub()
         self._unsubs.clear()
 
+        await self.feeds.async_stop()
+        await self.notifications.async_stop()
+        await self.indicators.async_stop()
         await self.discovery.async_stop()
         for bridge in list(self.bridges.values()):
             await bridge.async_stop()
@@ -274,7 +293,10 @@ class FleetManager:
         # Assign HA Device Area if configured
         if clock.area_id:
             dev_reg = dr.async_get(self.hass)
-            device = dev_reg.async_get_device(identifiers={(DOMAIN, uid)})
+            if hasattr(dev_reg, "async_get_device_by_identifier"):
+                device = dev_reg.async_get_device_by_identifier((DOMAIN, uid))
+            else:
+                device = dev_reg.async_get_device(identifiers={(DOMAIN, uid)})
             if device is not None and device.area_id != clock.area_id:
                 dev_reg.async_update_device(device.id, area_id=clock.area_id)
 
@@ -377,9 +399,12 @@ class FleetManager:
         """Called after a short delay when a clock reboots (availability/uptime jump)."""
         _LOGGER.info("Detected reboot on AWTRIX clock %s; refreshing state & cursor", uid)
         # Reset log cursor so new post-boot log lines starting at 1 are collected
-        await self.storage.database.async_set_cursor(uid, 0, self.states[uid].last_uptime if uid in self.states else None)
+        await self.storage.database.async_set_cursor(
+            uid, 0, self.states[uid].last_uptime if uid in self.states else None
+        )
         await self.async_refresh_clock_http(uid)
-        # Phase 2 hook: re-push managed fleet feeds/apps in a single debounced batch here.
+        await self.feeds.async_resync_clock(uid)
+        await self.indicators.async_resync_clock(uid)
 
     async def async_refresh_clock_http(self, uid: str) -> dict[str, Any] | None:
         """Fetch live device, capabilities, settings, and apps via HTTP for a clock."""
@@ -646,20 +671,34 @@ class FleetManager:
         """Serialize a clock's public config + live state + pushed-app sources for the panel."""
         clock = self.clocks[uid]
         state = self.states[uid]
-        active_sources = (
-            self.inventory.get_app_sources(state.active_app) if state.active_app else []
-        )
+        fleet_feeds_by_app = {f["app_name"].lower(): f for f in self.feeds.list_feeds()}
+
+        def _sources_for_app(app_name: str | None) -> list[dict[str, Any]]:
+            if not app_name:
+                return []
+            sources = list(self.inventory.get_app_sources(app_name))
+            mf = fleet_feeds_by_app.get(app_name.lower())
+            if mf:
+                sources.insert(
+                    0,
+                    {
+                        "entity_id": mf["entity_id"],
+                        "name": mf["name"],
+                        "kind": "fleet_feed",
+                        "feed_id": mf["id"],
+                        "edit_url": None,
+                        "enabled": mf["enabled"],
+                    },
+                )
+            return sources
+
+        active_sources = _sources_for_app(state.active_app)
         enriched_apps: list[dict[str, Any]] = []
         for app in state.apps:
             if not isinstance(app, dict):
                 continue
             name = str(app.get("name", ""))
-            enriched_apps.append(
-                {
-                    **app,
-                    "sources": self.inventory.get_app_sources(name) if name else [],
-                }
-            )
+            enriched_apps.append({**app, "sources": _sources_for_app(name)})
         ota_asset = resolve_ota_asset_name(state)
         update_available = bool(
             self.latest_release
@@ -694,4 +733,154 @@ class FleetManager:
             "command_errors": state.command_errors,
             "reboot_count": state.reboot_count,
             "web_ui_url": f"http://{clock.host}" if clock.port == 80 else f"http://{clock.host}:{clock.port}",
+        }
+
+    async def async_build_timeline(self) -> dict[str, Any]:
+        """Build 24h Zeitplan view combining SQLite deliveries, feed schedules, and HA Bestandsaufnahme."""
+        from homeassistant.util import dt as dt_util
+
+        local_now = dt_util.now()
+        day_start = local_now.replace(hour=0, minute=0, second=0, microsecond=0)
+        since_iso = day_start.astimezone(UTC).isoformat()
+        deliveries, _ = await self.storage.database.async_query_deliveries(
+            since=since_iso, limit=400
+        )
+
+        feeds = self.feeds.list_feeds()
+        notifs = {n["id"]: n for n in self.notifications.list_notifications()}
+        now_minute = local_now.hour * 60 + local_now.minute
+
+        def _hhmm_to_min(s: str, default_m: int) -> int:
+            try:
+                h, m = s.split(":", 1)
+                return max(0, min(1440, int(h) * 60 + int(m)))
+            except (ValueError, AttributeError):
+                return default_m
+
+        lanes: list[dict[str, Any]] = []
+        for uid in sorted(self.clocks.keys()):
+            clk = self.clocks[uid]
+            st = self.states[uid]
+            blocks: list[dict[str, Any]] = []
+            events: list[dict[str, Any]] = []
+
+            # 1. Managed Fleet Feeds (continuous or conditional bars)
+            for feed in feeds:
+                if not feed["enabled"]:
+                    continue
+                if uid not in resolve_target_uids(self, feed["targets"]):
+                    continue
+                tw = feed["time_window"]
+                start_m = _hhmm_to_min(tw["start"], 0) if tw.get("enabled") else 0
+                end_m = _hhmm_to_min(tw["end"], 1440) if tw.get("enabled") else 1440
+                if end_m <= start_m:
+                    end_m = 1440
+                conditional = bool(
+                    feed.get("visibility_state")
+                    or feed.get("disappear_mode") in ("zero", "stale")
+                )
+                blocks.append(
+                    {
+                        "id": f"feed:{feed['id']}",
+                        "source_kind": "fleet_feed",
+                        "feed_id": feed["id"],
+                        "name": feed["name"],
+                        "app_name": feed["app_name"],
+                        "entity_id": feed["entity_id"],
+                        "start_min": start_m,
+                        "end_min": end_m,
+                        "conditional": conditional,
+                        "duration_s": feed["duration_s"],
+                        "paused_until": feed.get("paused_until"),
+                        "icon": feed.get("icon"),
+                        "targets": feed["targets"],
+                    }
+                )
+
+            # 2. Existing HA automations from Bestandsaufnahme targeting this clock
+            room_upper = clk.room_code.upper()
+            for inv in self.inventory.items:
+                if not inv.enabled:
+                    continue
+                if "all" not in inv.target_clocks and room_upper not in [
+                    c.upper() for c in inv.target_clocks
+                ]:
+                    continue
+                if "apps/pushed" in inv.commands:
+                    conditional = any(
+                        k in inv.name.lower()
+                        for k in ("drucker", "airfryer", "spotify", "tür", "tuer", "timer")
+                    )
+                    blocks.append(
+                        {
+                            "id": f"ha:{inv.entity_id}",
+                            "source_kind": "ha_automation",
+                            "entity_id": inv.entity_id,
+                            "edit_url": inv.edit_url,
+                            "name": inv.name,
+                            "app_name": ", ".join(inv.pushed_apps),
+                            "start_min": 0,
+                            "end_min": 1440,
+                            "conditional": conditional,
+                            "duration_s": None,
+                            "last_triggered": inv.last_triggered,
+                        }
+                    )
+
+            # 3. Actual notification events from SQLite delivery_history today
+            for d in deliveries:
+                if d["item_type"] != "notification":
+                    continue
+                if uid not in d.get("target_uids", []):
+                    continue
+                try:
+                    dt_local = dt_util.as_local(datetime.fromisoformat(d["timestamp"]))
+                    ev_min = dt_local.hour * 60 + dt_local.minute
+                except ValueError:
+                    ev_min = now_minute
+                nobj = notifs.get(d["item_id"])
+                events.append(
+                    {
+                        "id": f"ev:{d['id']}",
+                        "record_id": d["id"],
+                        "notification_id": d["item_id"],
+                        "name": nobj["name"] if nobj else d["item_id"],
+                        "minute": ev_min,
+                        "time_label": f"{ev_min // 60:02d}:{ev_min % 60:02d}",
+                        "rendered_text": d.get("rendered_text"),
+                        "status": d.get("status"),
+                        "reason": d.get("reason"),
+                    }
+                )
+
+            # 4. Currently active rotation pills on this clock
+            rotation = [
+                {
+                    "name": str(app.get("name", "")),
+                    "origin": str(app.get("origin", "builtin")),
+                    "in_loop": bool(app.get("inLoop", app.get("enabled", True))),
+                }
+                for app in st.apps
+                if isinstance(app, dict) and app.get("inLoop", app.get("enabled", True))
+            ]
+
+            lanes.append(
+                {
+                    "uid": uid,
+                    "room_code": clk.room_code.upper(),
+                    "device_name": clk.device_name or clk.hostname or uid,
+                    "board_type": str(st.device.get("boardType") or "TC001").upper(),
+                    "online": st.online,
+                    "blocks": blocks,
+                    "events": events,
+                    "rotation": rotation,
+                }
+            )
+
+        return {
+            "date": local_now.strftime("%Y-%m-%d"),
+            "now_minute": now_minute,
+            "now_label": local_now.strftime("%H:%M"),
+            "lanes": lanes,
+            "deliveries_today": len(deliveries),
         }

@@ -46,6 +46,9 @@ class FleetConfigStore:
             "settings": {},
             "feeds": [],
             "notifications": [],
+            "indicators": [],
+            "icon_sets": [],
+            "migrations": [],
         }
 
     @property
@@ -57,6 +60,9 @@ class FleetConfigStore:
         loaded = await self._store.async_load()
         if isinstance(loaded, dict):
             self._data.update(loaded)
+        for list_key in ("feeds", "notifications", "indicators", "icon_sets", "migrations"):
+            if not isinstance(self._data.get(list_key), list):
+                self._data[list_key] = []
         return self._data
 
     async def async_save(self, data: dict[str, Any]) -> None:
