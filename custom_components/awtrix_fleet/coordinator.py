@@ -165,13 +165,30 @@ class FleetManager:
         self._unsubs: list[Callable[[], None]] = []
         self._last_prune: datetime | None = None
 
-    def is_clock_managed(self, uid: str | None, mqtt_prefix: str | None) -> bool:
-        """Check if a clock UID or MQTT prefix is already managed by this fleet."""
+    def is_clock_managed(
+        self,
+        uid: str | None,
+        mqtt_prefix: str | None,
+        host: str | None = None,
+        hostname: str | None = None,
+    ) -> bool:
+        """Check if a clock UID, MQTT prefix, IP host, or hostname is already managed."""
         if uid and uid.lower() in self.clocks:
             return True
-        if mqtt_prefix:
-            for clk in self.clocks.values():
-                if clk.mqtt_prefix and clk.mqtt_prefix.lower() == mqtt_prefix.lower():
+        norm_prefix = mqtt_prefix.strip().lower() if mqtt_prefix else None
+        norm_host = host.strip().lower() if host else None
+        norm_hostname = (
+            hostname.strip().lower().removesuffix(".local").rstrip(".") if hostname else None
+        )
+        for clk in self.clocks.values():
+            if norm_prefix and clk.mqtt_prefix and clk.mqtt_prefix.lower() == norm_prefix:
+                return True
+            if norm_host and clk.host and clk.host.strip().lower() == norm_host:
+                return True
+            if norm_hostname:
+                clk_hn = clk.hostname.strip().lower().removesuffix(".local").rstrip(".")
+                clk_px = clk.mqtt_prefix.strip().lower()
+                if norm_hostname in (clk_hn, clk_px):
                     return True
         return False
 

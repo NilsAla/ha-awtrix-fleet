@@ -34,6 +34,7 @@ export class AwtrixFleetPanel extends LitElement {
   @state() private _wizardClock: DiscoveredClock | null = null;
   @state() private _toast: { message: string; isError: boolean } | null = null;
   @state() private _confirm: { message: string; onConfirm: () => void } | null = null;
+  @state() private _screens: Record<string, number[]> = {};
 
   private _toastTimer?: number;
 
@@ -197,10 +198,48 @@ export class AwtrixFleetPanel extends LitElement {
     this._loading = true;
     try {
       this._fleet = await this.hass.callWS<FleetData>({ type: "awtrix_fleet/fleet/get" });
+      void this._loadLiveScreens();
     } catch (err: unknown) {
       this._showToast(err instanceof Error ? err.message : String(err), true);
     } finally {
       this._loading = false;
+    }
+  }
+
+  private async _loadLiveScreens(): Promise<void> {
+    if (!this.hass || !this._fleet) return;
+    const online = this._fleet.clocks.filter(
+      (c) => c.online && c.settings?.matrixPower !== false
+    );
+    await Promise.all(
+      online.map(async (clk) => {
+        try {
+          const res = await this.hass.callWS<{ pixels?: number[] }>({
+            type: "awtrix_fleet/clock/screen",
+            uid: clk.uid,
+          });
+          if (Array.isArray(res?.pixels) && res.pixels.length > 0) {
+            this._screens = { ...this._screens, [clk.uid]: res.pixels };
+          }
+        } catch {
+          // ignore offline/unreachable transient screen fetch
+        }
+      })
+    );
+  }
+
+  private async _dismissInboxItem(item: DiscoveredClock): Promise<void> {
+    try {
+      await this.hass.callWS({
+        type: "awtrix_fleet/discovery/dismiss",
+        uid: item.uid,
+        host: item.host,
+        mqtt_prefix: item.mqtt_prefix,
+        clear_retained_mqtt: Boolean(item.mqtt_prefix && !item.host),
+      });
+      await this._loadFleet();
+    } catch (err: unknown) {
+      this._showToast(err instanceof Error ? err.message : String(err), true);
     }
   }
 
@@ -327,15 +366,25 @@ export class AwtrixFleetPanel extends LitElement {
                             .join(" · ")}
                         </p>
                       </div>
-                      <button
-                        class="btn-primary"
-                        @click=${() => {
-                          this._wizardClock = item;
-                          this._wizardOpen = true;
-                        }}
-                      >
-                        ${item.mqtt_prefix ? t(this._lang, "adopt_btn") : t(this._lang, "setup_btn")}
-                      </button>
+                      <div class="row">
+                        <button
+                          class="btn-primary"
+                          @click=${() => {
+                            this._wizardClock = item;
+                            this._wizardOpen = true;
+                          }}
+                        >
+                          ${item.mqtt_prefix ? t(this._lang, "adopt_btn") : t(this._lang, "setup_btn")}
+                        </button>
+                        <button
+                          class="btn-ghost"
+                          aria-label=${this._lang === "de" ? "Ausblenden" : "Dismiss"}
+                          title=${this._lang === "de" ? "Ausblenden" : "Dismiss"}
+                          @click=${() => void this._dismissInboxItem(item)}
+                        >
+                          ×
+                        </button>
+                      </div>
                     </div>
                   `
                 )}
@@ -390,6 +439,8 @@ export class AwtrixFleetPanel extends LitElement {
                         .width=${clock.display_size?.[0] ?? 32}
                         .height=${clock.display_size?.[1] ?? 8}
                         .online=${clock.online}
+                        .matrixOff=${clock.settings?.matrixPower === false}
+                        .pixels=${this._screens[clock.uid] ?? null}
                         .text=${clock.active_app || "Time"}
                         .label=${clock.active_app || ""}
                       ></awtrix-pixel-preview>

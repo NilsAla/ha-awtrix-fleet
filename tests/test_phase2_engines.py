@@ -336,3 +336,48 @@ async def test_icons_migration_and_phase2_websockets(
         assert len(tl_res["result"]["lanes"]) == 1
 
         await hass.config_entries.async_unload(entry.entry_id)
+
+
+@pytest.mark.asyncio
+async def test_discovery_deduplicates_managed_host_hostname_and_stale_prefix(
+    hass: HomeAssistant, patch_mqtt
+) -> None:
+    """Managed clocks with auth must never re-appear via Zeroconf host/hostname or stale MQTT prefixes."""
+    entry = make_fleet_entry(
+        subentries=[
+            make_clock_subentry_data(
+                uid="e8db841e8148", host="192.168.99.157", room_code="bu", mqtt_prefix="bu-awtrix"
+            )
+        ]
+    )
+    entry.add_to_hass(hass)
+
+    with patch(
+        "custom_components.awtrix_fleet.coordinator.FleetManager.async_refresh_firmware_releases",
+        new_callable=AsyncMock,
+    ):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        manager = hass.data[DOMAIN]["manager"]
+
+        # 1. Zeroconf advertises bu-awtrix.local on 192.168.99.157 without uid -> must be ignored!
+        res = await manager.discovery.async_register_host(
+            "192.168.99.157", 80, source="zeroconf", hostname="bu-awtrix.local"
+        )
+        assert res is None
+        assert manager.discovery.inbox == []
+
+        # 2. Stale retained MQTT prefix BU_AWTRIX arrives, then its device payload shows managed uid -> pruned!
+        class _Msg:
+            def __init__(self, topic: str, payload: str) -> None:
+                self.topic = topic
+                self.payload = payload
+
+        manager.discovery._handle_mqtt_prefix(_Msg("BU_AWTRIX/state/prefix", "BU_AWTRIX"))
+        assert len(manager.discovery.inbox) == 1
+        manager.discovery._handle_mqtt_device(
+            _Msg("BU_AWTRIX/state/device", '{"uid":"e8db841e8148","ipAddress":"192.168.99.157"}')
+        )
+        assert manager.discovery.inbox == []
+
+        await hass.config_entries.async_unload(entry.entry_id)
