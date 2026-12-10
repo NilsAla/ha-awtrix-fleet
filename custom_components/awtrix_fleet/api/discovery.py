@@ -78,7 +78,7 @@ class FleetDiscoveryManager:
         self,
         hass: HomeAssistant,
         *,
-        is_managed: Callable[[str | None, str | None], bool],
+        is_managed: Callable[..., bool],
         on_inbox_changed: Callable[[], None],
     ) -> None:
         self._hass = hass
@@ -86,15 +86,31 @@ class FleetDiscoveryManager:
         self._on_inbox_changed = on_inbox_changed
         self._inbox: dict[str, DiscoveredClock] = {}  # key: uid or "ip:<host>" or "prefix:<prefix>"
         self._retained_prefixes: set[str] = set()
+        self._stale_managed_prefixes: set[str] = set()
+        self._dismissed_keys: set[str] = set()
         self._mqtt_unsubs: list[Callable[[], None]] = []
+
+    def _check_managed(
+        self,
+        uid: str | None,
+        mqtt_prefix: str | None,
+        host: str | None = None,
+        hostname: str | None = None,
+    ) -> bool:
+        try:
+            return bool(self._is_managed(uid, mqtt_prefix, host, hostname))
+        except TypeError:
+            return bool(self._is_managed(uid, mqtt_prefix))
 
     @property
     def inbox(self) -> list[DiscoveredClock]:
         """Return currently unmanaged discovered clocks."""
         return [
             item
-            for item in self._inbox.values()
-            if not self._is_managed(item.uid, item.mqtt_prefix)
+            for key, item in self._inbox.items()
+            if key not in self._dismissed_keys
+            and not (item.mqtt_prefix and item.mqtt_prefix in self._stale_managed_prefixes)
+            and not self._check_managed(item.uid, item.mqtt_prefix, item.host, item.hostname)
         ]
 
     @property
@@ -120,11 +136,24 @@ class FleetDiscoveryManager:
             unsub()
         self._mqtt_unsubs.clear()
 
-    def remove_from_inbox(self, uid: str | None = None, host: str | None = None, prefix: str | None = None) -> None:
+    def remove_from_inbox(
+        self,
+        uid: str | None = None,
+        host: str | None = None,
+        prefix: str | None = None,
+        hostname: str | None = None,
+    ) -> None:
         """Remove a newly onboarded clock from the inbox and dismiss its HA notification."""
         keys_to_remove = []
+        norm_hn = hostname.strip().lower().removesuffix(".local") if hostname else None
         for key, item in self._inbox.items():
-            if (uid and item.uid == uid) or (host and item.host == host) or (prefix and item.mqtt_prefix == prefix):
+            item_hn = item.hostname.strip().lower().removesuffix(".local") if item.hostname else None
+            if (
+                (uid and item.uid == uid)
+                or (host and item.host == host)
+                or (prefix and item.mqtt_prefix == prefix)
+                or (norm_hn and item_hn and item_hn == norm_hn)
+            ):
                 keys_to_remove.append(key)
         for key in keys_to_remove:
             self._inbox.pop(key, None)
@@ -132,13 +161,48 @@ class FleetDiscoveryManager:
         if keys_to_remove:
             self._on_inbox_changed()
 
+    async def async_dismiss_item(
+        self,
+        *,
+        uid: str | None = None,
+        host: str | None = None,
+        prefix: str | None = None,
+        clear_retained_mqtt: bool = False,
+    ) -> None:
+        """Dismiss an inbox item and optionally clear stale retained MQTT discovery topics."""
+        if prefix:
+            self._stale_managed_prefixes.add(prefix)
+            if clear_retained_mqtt:
+                for suffix in ("state/prefix", "state/device", "availability"):
+                    with contextlib.suppress(Exception):
+                        await mqtt.async_publish(
+                            self._hass, f"{prefix}/{suffix}", "", qos=0, retain=True
+                        )
+        for key in list(self._inbox.keys()):
+            item = self._inbox[key]
+            if (
+                (uid and item.uid == uid)
+                or (host and item.host == host)
+                or (prefix and item.mqtt_prefix == prefix)
+            ):
+                self._dismissed_keys.add(key)
+                self._inbox.pop(key, None)
+                persistent_notification.async_dismiss(self._hass, f"{DOMAIN}_discovered_{key}")
+        self._on_inbox_changed()
+
     @callback
     def _handle_mqtt_prefix(self, msg: Any) -> None:
         prefix = str(msg.payload).strip()
         if not prefix:
+            # Retained topic cleared -> remove from inbox if present
+            topic = str(getattr(msg, "topic", ""))
+            old_prefix = topic[: -len("/state/prefix")] if topic.endswith("/state/prefix") else ""
+            if old_prefix:
+                self._retained_prefixes.discard(old_prefix)
+                self.remove_from_inbox(prefix=old_prefix)
             return
         self._retained_prefixes.add(prefix)
-        if self._is_managed(None, prefix):
+        if prefix in self._stale_managed_prefixes or self._check_managed(None, prefix):
             return
         now = datetime.now(UTC).isoformat()
         existing = self._find_by_prefix(prefix)
@@ -148,6 +212,8 @@ class FleetDiscoveryManager:
                 existing.sources.append("mqtt")
             return
         key = f"prefix:{prefix}"
+        if key in self._dismissed_keys:
+            return
         self._inbox[key] = DiscoveredClock(
             uid=None,
             host=None,
@@ -173,9 +239,14 @@ class FleetDiscoveryManager:
             return
         uid = str(data.get("uid", "")).lower() or None
         ip = data.get("ipAddress")
+        hostname = data.get("hostname")
         if prefix:
             self._retained_prefixes.add(prefix)
-        if self._is_managed(uid, prefix):
+        if self._check_managed(uid, prefix, ip, hostname):
+            # If an old retained prefix belongs to an already-managed clock, prune the zombie entry!
+            if prefix:
+                self._stale_managed_prefixes.add(prefix)
+                self.remove_from_inbox(uid=uid, host=ip, prefix=prefix, hostname=hostname)
             return
 
         now = datetime.now(UTC).isoformat()
@@ -225,6 +296,9 @@ class FleetDiscoveryManager:
         hostname: str | None = None,
     ) -> DiscoveredClock | None:
         """Probe an IP via HTTP GET /api/v1/device and add to inbox if unmanaged."""
+        if self._check_managed(None, None, host, hostname):
+            return None
+
         session = async_get_clientsession(self._hass)
         client = AwtrixHttpClient(session, host, port, timeout=5.0)
         uid: str | None = None
@@ -252,7 +326,7 @@ class FleetDiscoveryManager:
             _LOGGER.debug("Discovery probe failed for %s:%s (%s)", host, port, exc)
             return None
 
-        if self._is_managed(uid, mqtt_prefix):
+        if self._check_managed(uid, mqtt_prefix, host, hostname):
             return None
 
         now = datetime.now(UTC).isoformat()

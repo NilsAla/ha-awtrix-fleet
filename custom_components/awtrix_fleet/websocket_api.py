@@ -41,6 +41,7 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     commands = [
         ws_fleet_get,
         ws_discovery_scan,
+        ws_discovery_dismiss,
         ws_clock_detail,
         ws_clock_screen,
         ws_clock_identify,
@@ -176,6 +177,36 @@ async def ws_discovery_scan(
             "inbox": [item.to_dict() for item in manager.discovery.inbox],
         },
     )
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "awtrix_fleet/discovery/dismiss",
+        vol.Optional("uid"): vol.Any(str, None),
+        vol.Optional("host"): vol.Any(str, None),
+        vol.Optional("mqtt_prefix"): vol.Any(str, None),
+        vol.Optional("clear_retained_mqtt", default=False): bool,
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_discovery_dismiss(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Dismiss a discovered clock from the inbox and optionally clear stale retained MQTT topics."""
+    manager = _get_manager(hass)
+    if manager is None:
+        connection.send_error(msg["id"], "not_loaded", "AWTRIX Fleet is not loaded")
+        return
+    await manager.discovery.async_dismiss_item(
+        uid=msg.get("uid") or None,
+        host=msg.get("host") or None,
+        prefix=msg.get("mqtt_prefix") or None,
+        clear_retained_mqtt=bool(msg.get("clear_retained_mqtt", False)),
+    )
+    connection.send_result(msg["id"], {"ok": True})
 
 
 @websocket_api.websocket_command(
