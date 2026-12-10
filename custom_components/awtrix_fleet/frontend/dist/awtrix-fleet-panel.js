@@ -45,7 +45,7 @@ const Vt = (e) => new Rt(typeof e == "string" ? e : e + "", void 0, wt), W = (e,
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Gt, defineProperty: Xt, getOwnPropertyDescriptor: Jt, getOwnPropertyNames: Qt, getOwnPropertySymbols: Kt, getPrototypeOf: Yt } = Object, H = globalThis, Et = H.trustedTypes, te = Et ? Et.emptyScript : "", mt = H.reactiveElementPolyfillSupport, st = (e, t) => e, ht = { toAttribute(e, t) {
+const { is: Gt, defineProperty: Xt, getOwnPropertyDescriptor: Jt, getOwnPropertyNames: Kt, getOwnPropertySymbols: Qt, getPrototypeOf: Yt } = Object, H = globalThis, Et = H.trustedTypes, te = Et ? Et.emptyScript : "", mt = H.reactiveElementPolyfillSupport, st = (e, t) => e, ht = { toAttribute(e, t) {
   switch (t) {
     case Boolean:
       e = e ? te : null;
@@ -75,7 +75,7 @@ const { is: Gt, defineProperty: Xt, getOwnPropertyDescriptor: Jt, getOwnProperty
   return i;
 } }, xt = (e, t) => !Gt(e, t), zt = { attribute: !0, type: String, converter: ht, reflect: !1, useDefault: !1, hasChanged: xt };
 Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), H.litPropertyMetadata ?? (H.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
-let K = class extends HTMLElement {
+let Q = class extends HTMLElement {
   static addInitializer(t) {
     this._$Ei(), (this.l ?? (this.l = [])).push(t);
   }
@@ -110,7 +110,7 @@ let K = class extends HTMLElement {
   static finalize() {
     if (this.hasOwnProperty(st("finalized"))) return;
     if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(st("properties"))) {
-      const i = this.properties, s = [...Qt(i), ...Kt(i)];
+      const i = this.properties, s = [...Kt(i), ...Qt(i)];
       for (const a of s) this.createProperty(a, i[a]);
     }
     const t = this[Symbol.metadata];
@@ -278,7 +278,7 @@ let K = class extends HTMLElement {
   firstUpdated(t) {
   }
 };
-K.elementStyles = [], K.shadowRootOptions = { mode: "open" }, K[st("elementProperties")] = /* @__PURE__ */ new Map(), K[st("finalized")] = /* @__PURE__ */ new Map(), mt == null || mt({ ReactiveElement: K }), (H.reactiveElementVersions ?? (H.reactiveElementVersions = [])).push("2.1.2");
+Q.elementStyles = [], Q.shadowRootOptions = { mode: "open" }, Q[st("elementProperties")] = /* @__PURE__ */ new Map(), Q[st("finalized")] = /* @__PURE__ */ new Map(), mt == null || mt({ ReactiveElement: Q }), (H.reactiveElementVersions ?? (H.reactiveElementVersions = [])).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
@@ -521,7 +521,7 @@ const ce = (e, t, i) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const Z = globalThis;
-class P extends K {
+class N extends Q {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -547,9 +547,9 @@ class P extends K {
   }
 }
 var Ot;
-P._$litElement$ = !0, P.finalized = !0, (Ot = Z.litElementHydrateSupport) == null || Ot.call(Z, { LitElement: P });
+N._$litElement$ = !0, N.finalized = !0, (Ot = Z.litElementHydrateSupport) == null || Ot.call(Z, { LitElement: N });
 const $t = Z.litElementPolyfillSupport;
-$t == null || $t({ LitElement: P });
+$t == null || $t({ LitElement: N });
 (Z.litElementVersions ?? (Z.litElementVersions = [])).push("4.2.2");
 /**
  * @license
@@ -1189,7 +1189,7 @@ const dt = {
 function ve(e) {
   return e.replace(/Ä|ä/g, "AE").replace(/Ö|ö/g, "OE").replace(/Ü|ü/g, "UE").replace(/ß/g, "SS").replace(/₂/g, "2").toUpperCase();
 }
-let M = class extends P {
+let M = class extends N {
   constructor() {
     super(...arguments), this.width = 32, this.height = 8, this.text = "", this.textColor = "", this.color = "", this.online = !0, this.matrixOff = !1, this.pixels = null, this.label = "";
   }
@@ -1222,8 +1222,8 @@ let M = class extends P {
         for (let b = 0; b < t; b++) {
           const D = this.pixels[g * t + b] ?? 0;
           if (D === 0) continue;
-          const gt = D >> 16 & 255, et = D >> 8 & 255, Q = D & 255;
-          r.fillStyle = `rgb(${gt},${et},${Q})`, r.fillRect(b * s + 1, g * s + 1, s - a, s - a);
+          const gt = D >> 16 & 255, et = D >> 8 & 255, K = D & 255;
+          r.fillStyle = `rgb(${gt},${et},${K})`, r.fillRect(b * s + 1, g * s + 1, s - a, s - a);
         }
       return;
     }
@@ -1244,10 +1244,10 @@ let M = class extends P {
       for (let D = 0; D < 5; D++) {
         const gt = b.rows[D], et = l + D;
         if (!(et < 0 || et >= i))
-          for (let Q = 0; Q < b.w; Q++) {
-            const vt = _ + Q;
+          for (let K = 0; K < b.w; K++) {
+            const vt = _ + K;
             if (vt < 0 || vt >= t) continue;
-            const jt = 1 << b.w - 1 - Q;
+            const jt = 1 << b.w - 1 - K;
             gt & jt && r.fillRect(vt * s + 1, et * s + 1, s - a, s - a);
           }
       }
@@ -1333,14 +1333,14 @@ O([
 M = O([
   F("awtrix-pixel-preview")
 ], M);
-var me = Object.defineProperty, be = Object.getOwnPropertyDescriptor, N = (e, t, i, s) => {
+var me = Object.defineProperty, be = Object.getOwnPropertyDescriptor, I = (e, t, i, s) => {
   for (var a = s > 1 ? void 0 : s ? be(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (a = (s ? o(t, i, a) : o(a)) || a);
   return s && a && me(t, i, a), a;
 };
-let E = class extends P {
+let k = class extends N {
   constructor() {
-    super(...arguments), this.lang = "de", this.expertMode = !1, this._testText = "", this._sendingTest = !1, this._updatingFw = !1, this._rotatingAuth = !1, this._logs = [], this._logsTotal = 0, this._logLevel = "", this._logSearch = "", this._logLimit = 50;
+    super(...arguments), this.lang = "de", this.expertMode = !1, this._testText = "", this._sendingTest = !1, this._updatingFw = !1, this._rotatingAuth = !1, this._creds = null, this._loadingCreds = !1, this._logs = [], this._logsTotal = 0, this._logLevel = "", this._logSearch = "", this._logLimit = 50;
   }
   updated(e) {
     e.has("clock") && this.clock && this._loadLogs();
@@ -1421,11 +1421,35 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
       await this.hass.callWS({
         type: "awtrix_fleet/clock/rotate_auth",
         uid: this.clock.uid
-      }), this._toast("✓ Zugangsdaten erneuert");
+      }), this._creds = null, this._toast("✓ Zugangsdaten erneuert");
     } catch (e) {
       this._toast(e instanceof Error ? e.message : String(e), !0);
     } finally {
       this._rotatingAuth = !1;
+    }
+  }
+  async _toggleCredentials() {
+    if (this._creds) {
+      this._creds = null;
+      return;
+    }
+    this._loadingCreds = !0;
+    try {
+      this._creds = await this.hass.callWS({
+        type: "awtrix_fleet/clock/credentials",
+        uid: this.clock.uid
+      });
+    } catch (e) {
+      this._toast(e instanceof Error ? e.message : String(e), !0);
+    } finally {
+      this._loadingCreds = !1;
+    }
+  }
+  async _copyText(e, t) {
+    try {
+      await navigator.clipboard.writeText(e), this._toast(`✓ ${t} kopiert`);
+    } catch {
+      this._toast(`${t}: ${e}`);
     }
   }
   _toast(e, t = !1) {
@@ -1544,6 +1568,14 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
                 </span>
               </div>
               <div class="row">
+                ${e.auth_enabled ? n`
+                      <button
+                        ?disabled=${this._loadingCreds}
+                        @click=${this._toggleCredentials}
+                      >
+                        ${this._creds ? this.lang === "de" ? "🙈 Login ausblenden" : "🙈 Hide login" : this.lang === "de" ? "👁️ Web-UI Login anzeigen" : "👁️ Show Web-UI login"}
+                      </button>
+                    ` : ""}
                 <button
                   ?disabled=${this._rotatingAuth || !e.online}
                   @click=${this._confirmRotateAuth}
@@ -1551,6 +1583,34 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
                   🔑 ${d(this.lang, "rotate_auth")}
                 </button>
               </div>
+              ${this._creds && this._creds.auth_enabled ? n`
+                    <div class="stack" style="gap:8px; padding:12px; border-radius:10px; background:var(--af-surface); border:1px solid var(--af-border);">
+                      <div class="between">
+                        <span>
+                          <span class="muted">${this.lang === "de" ? "Benutzer:" : "User:"}</span>
+                          <code>${this._creds.auth_user}</code>
+                        </span>
+                        <button
+                          style="min-height:34px; padding:0 10px;"
+                          @click=${() => this._copyText(this._creds.auth_user, "Benutzername")}
+                        >
+                          📋 ${this.lang === "de" ? "Kopieren" : "Copy"}
+                        </button>
+                      </div>
+                      <div class="between">
+                        <span>
+                          <span class="muted">${this.lang === "de" ? "Passwort:" : "Password:"}</span>
+                          <code>${this._creds.auth_pass}</code>
+                        </span>
+                        <button
+                          style="min-height:34px; padding:0 10px;"
+                          @click=${() => this._copyText(this._creds.auth_pass, "Passwort")}
+                        >
+                          📋 ${this.lang === "de" ? "Kopieren" : "Copy"}
+                        </button>
+                      </div>
+                    </div>
+                  ` : ""}
             </div>
           </div>
         </div>
@@ -1648,7 +1708,7 @@ Firmware auf ${this.clock.latest_version} aktualisieren?` : `Firmware auf ${this
     `;
   }
 };
-E.styles = [
+k.styles = [
   B,
   W`
       .detail-grid {
@@ -1704,48 +1764,54 @@ E.styles = [
       }
     `
 ];
-N([
+I([
   v({ attribute: !1 })
-], E.prototype, "hass", 2);
-N([
+], k.prototype, "hass", 2);
+I([
   v({ type: String })
-], E.prototype, "lang", 2);
-N([
+], k.prototype, "lang", 2);
+I([
   v({ attribute: !1 })
-], E.prototype, "clock", 2);
-N([
+], k.prototype, "clock", 2);
+I([
   v({ type: Boolean })
-], E.prototype, "expertMode", 2);
-N([
+], k.prototype, "expertMode", 2);
+I([
   c()
-], E.prototype, "_testText", 2);
-N([
+], k.prototype, "_testText", 2);
+I([
   c()
-], E.prototype, "_sendingTest", 2);
-N([
+], k.prototype, "_sendingTest", 2);
+I([
   c()
-], E.prototype, "_updatingFw", 2);
-N([
+], k.prototype, "_updatingFw", 2);
+I([
   c()
-], E.prototype, "_rotatingAuth", 2);
-N([
+], k.prototype, "_rotatingAuth", 2);
+I([
   c()
-], E.prototype, "_logs", 2);
-N([
+], k.prototype, "_creds", 2);
+I([
   c()
-], E.prototype, "_logsTotal", 2);
-N([
+], k.prototype, "_loadingCreds", 2);
+I([
   c()
-], E.prototype, "_logLevel", 2);
-N([
+], k.prototype, "_logs", 2);
+I([
   c()
-], E.prototype, "_logSearch", 2);
-N([
+], k.prototype, "_logsTotal", 2);
+I([
   c()
-], E.prototype, "_logLimit", 2);
-E = N([
+], k.prototype, "_logLevel", 2);
+I([
+  c()
+], k.prototype, "_logSearch", 2);
+I([
+  c()
+], k.prototype, "_logLimit", 2);
+k = I([
   F("awtrix-clock-detail-view")
-], E);
+], k);
 var fe = Object.defineProperty, $e = Object.getOwnPropertyDescriptor, w = (e, t, i, s) => {
   for (var a = s > 1 ? void 0 : s ? $e(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (a = (s ? o(t, i, a) : o(a)) || a);
@@ -1786,7 +1852,7 @@ function ct() {
     targets: { mode: "all", uids: [], area_ids: [] }
   };
 }
-let $ = class extends P {
+let $ = class extends N {
   constructor() {
     super(...arguments), this.lang = "de", this.clocks = [], this.expertMode = !1, this.editFeedId = null, this._subtab = "feeds", this._feeds = [], this._templates = [], this._icons = [], this._indicators = [], this._migrations = [], this._migSummary = { direct: 0, partial: 0, manual: 0, migrated: 0 }, this._loading = !0, this._editing = null, this._preview = null, this._saving = !1, this._orderClockUid = null, this._clockApps = [], this._dragIndex = null, this._migModal = null, this._newIndicator = null, this._initialized = !1;
   }
@@ -2892,12 +2958,12 @@ w([
 $ = w([
   F("awtrix-feeds-view")
 ], $);
-var ye = Object.defineProperty, we = Object.getOwnPropertyDescriptor, I = (e, t, i, s) => {
+var ye = Object.defineProperty, we = Object.getOwnPropertyDescriptor, C = (e, t, i, s) => {
   for (var a = s > 1 ? void 0 : s ? we(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (a = (s ? o(t, i, a) : o(a)) || a);
   return s && a && ye(t, i, a), a;
 };
-let k = class extends P {
+let A = class extends N {
   constructor() {
     super(...arguments), this.lang = "de", this._tab = "library", this._icons = [], this._search = "", this._lmQuery = "", this._lmPage = 0, this._lmTotal = 0, this._lmItems = [], this._lmLoading = !1, this._syncing = !1, this._syncReport = null, this._uploadId = "", this._uploadAlias = "", this._uploadB64 = "", this._initialized = !1;
   }
@@ -3189,7 +3255,7 @@ let k = class extends P {
     `;
   }
 };
-k.styles = [
+A.styles = [
   B,
   W`
       .icon-grid {
@@ -3234,60 +3300,60 @@ k.styles = [
       }
     `
 ];
-I([
+C([
   v({ attribute: !1 })
-], k.prototype, "hass", 2);
-I([
+], A.prototype, "hass", 2);
+C([
   v({ type: String })
-], k.prototype, "lang", 2);
-I([
+], A.prototype, "lang", 2);
+C([
   c()
-], k.prototype, "_tab", 2);
-I([
+], A.prototype, "_tab", 2);
+C([
   c()
-], k.prototype, "_icons", 2);
-I([
+], A.prototype, "_icons", 2);
+C([
   c()
-], k.prototype, "_search", 2);
-I([
+], A.prototype, "_search", 2);
+C([
   c()
-], k.prototype, "_lmQuery", 2);
-I([
+], A.prototype, "_lmQuery", 2);
+C([
   c()
-], k.prototype, "_lmPage", 2);
-I([
+], A.prototype, "_lmPage", 2);
+C([
   c()
-], k.prototype, "_lmTotal", 2);
-I([
+], A.prototype, "_lmTotal", 2);
+C([
   c()
-], k.prototype, "_lmItems", 2);
-I([
+], A.prototype, "_lmItems", 2);
+C([
   c()
-], k.prototype, "_lmLoading", 2);
-I([
+], A.prototype, "_lmLoading", 2);
+C([
   c()
-], k.prototype, "_syncing", 2);
-I([
+], A.prototype, "_syncing", 2);
+C([
   c()
-], k.prototype, "_syncReport", 2);
-I([
+], A.prototype, "_syncReport", 2);
+C([
   c()
-], k.prototype, "_uploadId", 2);
-I([
+], A.prototype, "_uploadId", 2);
+C([
   c()
-], k.prototype, "_uploadAlias", 2);
-I([
+], A.prototype, "_uploadAlias", 2);
+C([
   c()
-], k.prototype, "_uploadB64", 2);
-k = I([
+], A.prototype, "_uploadB64", 2);
+A = C([
   F("awtrix-icons-view")
-], k);
+], A);
 var xe = Object.defineProperty, ke = Object.getOwnPropertyDescriptor, X = (e, t, i, s) => {
   for (var a = s > 1 ? void 0 : s ? ke(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (a = (s ? o(t, i, a) : o(a)) || a);
   return s && a && xe(t, i, a), a;
 };
-let R = class extends P {
+let R = class extends N {
   constructor() {
     super(...arguments), this.lang = "de", this._items = [], this._hardcodedCount = 0, this._loading = !1, this._query = "", this._initialized = !1;
   }
@@ -3431,7 +3497,7 @@ X([
 R = X([
   F("awtrix-inventory-view")
 ], R);
-var Ae = Object.defineProperty, Se = Object.getOwnPropertyDescriptor, C = (e, t, i, s) => {
+var Ae = Object.defineProperty, Se = Object.getOwnPropertyDescriptor, T = (e, t, i, s) => {
   for (var a = s > 1 ? void 0 : s ? Se(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (a = (s ? o(t, i, a) : o(a)) || a);
   return s && a && Ae(t, i, a), a;
@@ -3489,7 +3555,7 @@ function Ft() {
     }
   };
 }
-let A = class extends P {
+let S = class extends N {
   constructor() {
     super(...arguments), this.lang = "de", this.clocks = [], this.expertMode = !1, this._items = [], this._history = [], this._loading = !0, this._editing = null, this._preview = null, this._showJinja = !1, this._appendText = "", this._dragTokenIdx = null, this._selectedTokenIdx = null, this._saving = !1, this._initialized = !1;
   }
@@ -4336,7 +4402,7 @@ let A = class extends P {
     `;
   }
 };
-A.styles = [
+S.styles = [
   B,
   W`
       .editor-layout {
@@ -4470,57 +4536,57 @@ A.styles = [
       }
     `
 ];
-C([
+T([
   v({ attribute: !1 })
-], A.prototype, "hass", 2);
-C([
+], S.prototype, "hass", 2);
+T([
   v({ type: String })
-], A.prototype, "lang", 2);
-C([
+], S.prototype, "lang", 2);
+T([
   v({ attribute: !1 })
-], A.prototype, "clocks", 2);
-C([
+], S.prototype, "clocks", 2);
+T([
   v({ type: Boolean })
-], A.prototype, "expertMode", 2);
-C([
+], S.prototype, "expertMode", 2);
+T([
   c()
-], A.prototype, "_items", 2);
-C([
+], S.prototype, "_items", 2);
+T([
   c()
-], A.prototype, "_history", 2);
-C([
+], S.prototype, "_history", 2);
+T([
   c()
-], A.prototype, "_loading", 2);
-C([
+], S.prototype, "_loading", 2);
+T([
   c()
-], A.prototype, "_editing", 2);
-C([
+], S.prototype, "_editing", 2);
+T([
   c()
-], A.prototype, "_preview", 2);
-C([
+], S.prototype, "_preview", 2);
+T([
   c()
-], A.prototype, "_showJinja", 2);
-C([
+], S.prototype, "_showJinja", 2);
+T([
   c()
-], A.prototype, "_appendText", 2);
-C([
+], S.prototype, "_appendText", 2);
+T([
   c()
-], A.prototype, "_dragTokenIdx", 2);
-C([
+], S.prototype, "_dragTokenIdx", 2);
+T([
   c()
-], A.prototype, "_selectedTokenIdx", 2);
-C([
+], S.prototype, "_selectedTokenIdx", 2);
+T([
   c()
-], A.prototype, "_saving", 2);
-A = C([
+], S.prototype, "_saving", 2);
+S = T([
   F("awtrix-notifications-view")
-], A);
-var Ie = Object.defineProperty, Ce = Object.getOwnPropertyDescriptor, T = (e, t, i, s) => {
+], S);
+var Ie = Object.defineProperty, Ce = Object.getOwnPropertyDescriptor, P = (e, t, i, s) => {
   for (var a = s > 1 ? void 0 : s ? Ce(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (a = (s ? o(t, i, a) : o(a)) || a);
   return s && a && Ie(t, i, a), a;
 };
-let S = class extends P {
+let E = class extends N {
   constructor() {
     super(...arguments), this.lang = "de", this.storage = { yaml_mirror: "", database: "", icons_dir: "" }, this._retention = 30, this._expertMode = !1, this._mqttHost = "", this._mqttPort = 1883, this._mqttUser = "", this._mqttPass = "", this._udpBroadcast = "192.168.99.255", this._sleepModeEntity = "input_boolean.schlafmodus", this._dirty = !1, this._saving = !1;
   }
@@ -4705,7 +4771,7 @@ let S = class extends P {
     `;
   }
 };
-S.styles = [
+E.styles = [
   B,
   W`
       .toggle-row {
@@ -4721,57 +4787,57 @@ S.styles = [
       }
     `
 ];
-T([
+P([
   v({ attribute: !1 })
-], S.prototype, "hass", 2);
-T([
+], E.prototype, "hass", 2);
+P([
   v({ type: String })
-], S.prototype, "lang", 2);
-T([
+], E.prototype, "lang", 2);
+P([
   v({ attribute: !1 })
-], S.prototype, "options", 2);
-T([
+], E.prototype, "options", 2);
+P([
   v({ attribute: !1 })
-], S.prototype, "storage", 2);
-T([
+], E.prototype, "storage", 2);
+P([
   c()
-], S.prototype, "_retention", 2);
-T([
+], E.prototype, "_retention", 2);
+P([
   c()
-], S.prototype, "_expertMode", 2);
-T([
+], E.prototype, "_expertMode", 2);
+P([
   c()
-], S.prototype, "_mqttHost", 2);
-T([
+], E.prototype, "_mqttHost", 2);
+P([
   c()
-], S.prototype, "_mqttPort", 2);
-T([
+], E.prototype, "_mqttPort", 2);
+P([
   c()
-], S.prototype, "_mqttUser", 2);
-T([
+], E.prototype, "_mqttUser", 2);
+P([
   c()
-], S.prototype, "_mqttPass", 2);
-T([
+], E.prototype, "_mqttPass", 2);
+P([
   c()
-], S.prototype, "_udpBroadcast", 2);
-T([
+], E.prototype, "_udpBroadcast", 2);
+P([
   c()
-], S.prototype, "_sleepModeEntity", 2);
-T([
+], E.prototype, "_sleepModeEntity", 2);
+P([
   c()
-], S.prototype, "_dirty", 2);
-T([
+], E.prototype, "_dirty", 2);
+P([
   c()
-], S.prototype, "_saving", 2);
-S = T([
+], E.prototype, "_saving", 2);
+E = P([
   F("awtrix-settings-view")
-], S);
+], E);
 var Te = Object.defineProperty, Pe = Object.getOwnPropertyDescriptor, J = (e, t, i, s) => {
   for (var a = s > 1 ? void 0 : s ? Pe(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (a = (s ? o(t, i, a) : o(a)) || a);
   return s && a && Te(t, i, a), a;
 };
-let L = class extends P {
+let L = class extends N {
   constructor() {
     super(...arguments), this.lang = "de", this._data = null, this._loading = !0, this._selectedBlock = null, this._selectedEvent = null, this._initialized = !1;
   }
@@ -5140,7 +5206,7 @@ var Ne = Object.defineProperty, Ue = Object.getOwnPropertyDescriptor, y = (e, t,
     (o = e[r]) && (a = (s ? o(t, i, a) : o(a)) || a);
   return s && a && Ne(t, i, a), a;
 };
-let f = class extends P {
+let f = class extends N {
   constructor() {
     super(...arguments), this.lang = "de", this.areas = [], this.initialClock = null, this._step = 0, this._host = "", this._port = 80, this._currentAuthUser = "", this._currentAuthPass = "", this._inspecting = !1, this._inspectData = null, this._areaId = "", this._position = "", this._roomCode = "", this._deviceName = "", this._hostname = "", this._mqttPrefix = "", this._enableAuth = !0, this._suggestion = null, this._diff = null, this._applying = !1, this._applyResult = null, this._error = "";
   }
@@ -5632,7 +5698,7 @@ var De = Object.defineProperty, Me = Object.getOwnPropertyDescriptor, U = (e, t,
     (o = e[r]) && (a = (s ? o(t, i, a) : o(a)) || a);
   return s && a && De(t, i, a), a;
 };
-let z = class extends P {
+let z = class extends N {
   constructor() {
     super(...arguments), this.narrow = !1, this._tab = "clocks", this._fleet = null, this._loading = !0, this._scanning = !1, this._selectedClockUid = null, this._editFeedId = null, this._wizardOpen = !1, this._wizardClock = null, this._toast = null, this._confirm = null, this._screens = {}, this._initialized = !1;
   }

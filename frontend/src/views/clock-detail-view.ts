@@ -16,6 +16,9 @@ export class AwtrixClockDetailView extends LitElement {
   @state() private _sendingTest = false;
   @state() private _updatingFw = false;
   @state() private _rotatingAuth = false;
+  @state() private _creds: { auth_user: string; auth_pass: string; auth_enabled: boolean } | null =
+    null;
+  @state() private _loadingCreds = false;
   @state() private _logs: LogEntry[] = [];
   @state() private _logsTotal = 0;
   @state() private _logLevel = "";
@@ -172,11 +175,43 @@ export class AwtrixClockDetailView extends LitElement {
         type: "awtrix_fleet/clock/rotate_auth",
         uid: this.clock.uid,
       });
+      this._creds = null;
       this._toast("✓ Zugangsdaten erneuert");
     } catch (err: unknown) {
       this._toast(err instanceof Error ? err.message : String(err), true);
     } finally {
       this._rotatingAuth = false;
+    }
+  }
+
+  private async _toggleCredentials(): Promise<void> {
+    if (this._creds) {
+      this._creds = null;
+      return;
+    }
+    this._loadingCreds = true;
+    try {
+      this._creds = await this.hass.callWS<{
+        auth_user: string;
+        auth_pass: string;
+        auth_enabled: boolean;
+      }>({
+        type: "awtrix_fleet/clock/credentials",
+        uid: this.clock.uid,
+      });
+    } catch (err: unknown) {
+      this._toast(err instanceof Error ? err.message : String(err), true);
+    } finally {
+      this._loadingCreds = false;
+    }
+  }
+
+  private async _copyText(value: string, label: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(value);
+      this._toast(`✓ ${label} kopiert`);
+    } catch {
+      this._toast(`${label}: ${value}`);
     }
   }
 
@@ -315,6 +350,22 @@ export class AwtrixClockDetailView extends LitElement {
                 </span>
               </div>
               <div class="row">
+                ${c.auth_enabled
+                  ? html`
+                      <button
+                        ?disabled=${this._loadingCreds}
+                        @click=${this._toggleCredentials}
+                      >
+                        ${this._creds
+                          ? this.lang === "de"
+                            ? "🙈 Login ausblenden"
+                            : "🙈 Hide login"
+                          : this.lang === "de"
+                            ? "👁️ Web-UI Login anzeigen"
+                            : "👁️ Show Web-UI login"}
+                      </button>
+                    `
+                  : ""}
                 <button
                   ?disabled=${this._rotatingAuth || !c.online}
                   @click=${this._confirmRotateAuth}
@@ -322,6 +373,36 @@ export class AwtrixClockDetailView extends LitElement {
                   🔑 ${t(this.lang, "rotate_auth")}
                 </button>
               </div>
+              ${this._creds && this._creds.auth_enabled
+                ? html`
+                    <div class="stack" style="gap:8px; padding:12px; border-radius:10px; background:var(--af-surface); border:1px solid var(--af-border);">
+                      <div class="between">
+                        <span>
+                          <span class="muted">${this.lang === "de" ? "Benutzer:" : "User:"}</span>
+                          <code>${this._creds.auth_user}</code>
+                        </span>
+                        <button
+                          style="min-height:34px; padding:0 10px;"
+                          @click=${() => this._copyText(this._creds!.auth_user, "Benutzername")}
+                        >
+                          📋 ${this.lang === "de" ? "Kopieren" : "Copy"}
+                        </button>
+                      </div>
+                      <div class="between">
+                        <span>
+                          <span class="muted">${this.lang === "de" ? "Passwort:" : "Password:"}</span>
+                          <code>${this._creds.auth_pass}</code>
+                        </span>
+                        <button
+                          style="min-height:34px; padding:0 10px;"
+                          @click=${() => this._copyText(this._creds!.auth_pass, "Passwort")}
+                        >
+                          📋 ${this.lang === "de" ? "Kopieren" : "Copy"}
+                        </button>
+                      </div>
+                    </div>
+                  `
+                : ""}
             </div>
           </div>
         </div>

@@ -46,6 +46,7 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
         ws_clock_screen,
         ws_clock_identify,
         ws_clock_rotate_auth,
+        ws_clock_credentials,
         ws_clock_test_message,
         ws_clock_update_firmware,
         ws_wizard_inspect,
@@ -324,6 +325,40 @@ async def ws_clock_rotate_auth(
         connection.send_result(msg["id"], {"ok": True})
     except AwtrixApiError as exc:
         connection.send_error(msg["id"], "rotate_failed", str(exc))
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "awtrix_fleet/clock/credentials",
+        vol.Required("uid"): str,
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_clock_credentials(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Return Web-UI Basic Auth credentials on explicit admin request (never logged/mirrored)."""
+    manager = _get_manager(hass)
+    uid = msg["uid"].lower()
+    if manager is None or uid not in manager.clocks:
+        connection.send_error(msg["id"], "not_found", f"Clock {uid} not found")
+        return
+    clock = manager.clocks[uid]
+    connection.send_result(
+        msg["id"],
+        {
+            "uid": uid,
+            "auth_enabled": clock.auth_enabled,
+            "auth_user": clock.auth_user if clock.auth_enabled else "",
+            "auth_pass": clock.auth_pass if clock.auth_enabled else "",
+            "web_ui_url": (
+                f"http://{clock.host}" if clock.port == 80 else f"http://{clock.host}:{clock.port}"
+            ),
+        },
+    )
 
 
 @websocket_api.websocket_command(
